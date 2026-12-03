@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Lampen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lampen">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#000;--off:#1c1c1e;--offring:#2c2c2e;--on:#ffd60a;--ink:#f2f2f7;--dim:#8e8e93}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:13px -apple-system,"SF Pro Text",Roboto,sans-serif;user-select:none}
+#veld{position:absolute;inset:0}
+.bol{position:absolute;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:radial-gradient(circle at 35% 30%,#3a3a3c,var(--off) 70%);box-shadow:inset 0 0 0 1.5px var(--offring);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s;cursor:pointer;text-align:center}
+.bol:active{transform:scale(.92)}
+.bol svg{width:38%;height:38%;fill:none;stroke:var(--dim);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.bol.on{background:radial-gradient(circle at 35% 30%,#fff3a8,var(--on) 45%,#d9a300 100%);box-shadow:0 0 26px 4px rgba(255,214,10,.45)}
+.bol.on svg{stroke:#3d2e00}
+.naam{position:absolute;white-space:nowrap;color:var(--dim);font-weight:500;transform:translateX(-50%);text-align:center}
+.naam.on{color:var(--ink)}
+.bol.bezig{animation:puls 1s ease-in-out infinite}@keyframes puls{50%{opacity:.6}}
+#st{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:11px}
+#toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);background:#2c2c2e;color:var(--ink);padding:8px 14px;border-radius:16px;opacity:0;transition:opacity .3s;font-size:13px}
+#toast.zie{opacity:1}
+
+#code{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;padding:24px;text-align:center}
+#code.zie{display:flex}#code input{font-size:18px;padding:10px 14px;border-radius:12px;border:1px solid #3a3a3c;background:#1c1c1e;color:#fff;width:min(320px,90vw)}
+#code button{font-size:16px;padding:10px 22px;border-radius:12px;border:0;background:#ffd60a;color:#000;font-weight:600}
+#code p{color:#8e8e93;max-width:320px}</style></head><body>
+<div id="veld"></div><div id="st">laden…</div><div id="toast"></div>
+<div id="code"><b>Lampen</b><p>Vul de schakelcode in die je van Rik hebt gekregen. Je hoeft dit maar één keer te doen.</p>
+<input id="ci" type="password" autocomplete="off" placeholder="schakelcode"><button id="cb">Opslaan</button></div>
+<script>
+// Geen Homey-sleutel in deze pagina: standen en schakelen lopen via de eigen Homey-app,
+// die alleen deze lampen kent en een schakelcode vraagt.
+const APP="https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld";
+const L=[{"k": "eettafel", "naam": "Eettafel", "q": 0, "r": 0}, {"k": "wandBoven", "naam": "Wandlamp", "q": 2, "r": -1}, {"k": "wkGroep1", "naam": "Woonkamer 1", "q": 1, "r": -1}, {"k": "wkGroep2", "naam": "Woonkamer 2", "q": 1, "r": 0}, {"k": "ekGroep1", "naam": "Eetkamer 1", "q": -1, "r": 1}, {"k": "ekGroep2", "naam": "Eetkamer 2", "q": -1, "r": 0}, {"k": "keuken", "naam": "Keuken", "q": 0, "r": -1}, {"k": "wandlampen", "naam": "Wandlampen", "q": 0, "r": 1}, {"k": "slaapkamer", "naam": "Slaapkamer", "q": -1, "r": 2}, {"k": "kast", "naam": "Kast", "q": 0, "r": 2}, {"k": "logeer", "naam": "Logeerkamer", "q": -2, "r": 2}];
+const veld=document.getElementById("veld"); const st={};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+// code uit de deellink (…/#code=XYZ) overnemen en uit de adresbalk halen
+(function(){const m=location.hash.match(/code=([^&]+)/); if(m){ls.set("schakelcode",decodeURIComponent(m[1])); history.replaceState(null,"",location.pathname);}})();
+let code=ls.get("schakelcode");
+const lampIcoon='<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
+let els={};
+function teken(){
+  veld.innerHTML=""; els={};
+  const W=innerWidth,H=innerHeight-40;
+  const ringOf=l=>Math.max(Math.abs(l.q),Math.abs(l.r),Math.abs(-l.q-l.r));
+  const fac=r=>r===0?1.32:r===1?0.98:0.78;
+  const P=L.map(l=>({x:Math.sqrt(3)*(l.q+l.r/2),y:1.5*l.r,h:fac(ringOf(l))/2}));
+  const x0=Math.min(...P.map(p=>p.x-p.h)),x1=Math.max(...P.map(p=>p.x+p.h)),y0=Math.min(...P.map(p=>p.y-p.h)),y1=Math.max(...P.map(p=>p.y+p.h+0.25));
+  const R=Math.min(W*0.94/(x1-x0),H*0.94/(y1-y0));
+  const cx=W/2-R*(x0+x1)/2, cy=H/2+10-R*(y0+y1)/2;
+  for(const l of L){
+    const x=cx+R*Math.sqrt(3)*(l.q+l.r/2), y=cy+R*1.5*l.r, ring=ringOf(l), d=R*fac(ring)*0.92;
+    const b=document.createElement("div"); b.className="bol"; b.style.cssText=`width:${d}px;height:${d}px;left:${x-d/2}px;top:${y-d/2}px`;
+    b.innerHTML=lampIcoon; b.onclick=()=>schakel(l);
+    const n=document.createElement("div"); n.className="naam"; n.textContent=l.naam; n.style.cssText=`left:${x}px;top:${y+d/2+4}px;font-size:${ring===0?14:ring===1?12:11}px`;
+    veld.append(b,n); els[l.k]={b,n};
+  }
+  toon();
+}
+function toon(){ for(const l of L){ const e=els[l.k]; if(!e)continue; const on=!!st[l.k]; e.b.classList.toggle("on",on); e.n.classList.toggle("on",on);} }
+function vraagCode(){ document.getElementById("code").classList.add("zie"); }
+document.getElementById("cb").onclick=()=>{ const v=document.getElementById("ci").value.trim(); if(!v)return; code=v; ls.set("schakelcode",v); document.getElementById("code").classList.remove("zie"); lees(); };
+async function lees(){
+  if(!code){ vraagCode(); return; }
+  try{
+    const r=await fetch(APP+"/lampen?code="+encodeURIComponent(code),{cache:"no-store"});
+    if(r.status===400||r.status===401||r.status===403||r.status===500){ const t=await r.text(); if(/toegang/.test(t)){ vraagCode(); return; } }
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const d=await r.json(); for(const [k,v] of Object.entries(d.lampen||{})) st[k]=!!v.aan;
+    toon(); document.getElementById("st").textContent="bijgewerkt "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
+  }catch(e){ document.getElementById("st").textContent="geen verbinding met Homey"; }
+}
+function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("zie");clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove("zie"),2200);}
+async function schakel(l){
+  if(!code){ vraagCode(); return; }
+  const e=els[l.k]; e.b.classList.add("bezig");
+  try{
+    const r=await fetch(APP+"/lamp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k:l.k,aan:!st[l.k],code})});
+    if(!r.ok) throw new Error(r.status);
+    st[l.k]=!st[l.k]; toon();
+  }catch(err){ toast("Schakelen lukt niet"); }
+  finally{ e.b.classList.remove("bezig"); }
+}
+addEventListener("resize",teken); teken(); lees(); setInterval(()=>{ if(document.visibilityState==="visible") lees(); },15e3);
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") lees(); });
+if("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
