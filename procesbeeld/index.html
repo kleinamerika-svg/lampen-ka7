@@ -159,7 +159,7 @@ function render(s){
   const SPk = v.spark || SP; drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 22, "l"); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 22, "l");
   const hz = (v.compHz||0) > 0;
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
-    $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":"€ "+nf(x,2), r=(l,a,fm)=>`<span>${l}</span>`+a.map(x=>`<b>${fm(x)}</b>`).join(""), z=[null,null,null];
+    $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), r=(l,a,fm)=>`<span>${l}</span>`+a.map(x=>`<b>${fm(x)}</b>`).join(""), z=[null,null,null];
       return `<span>WP</span><i>totaal</i><i>SWW</i><i>verwarmen</i>`+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c)+r("maand €",E.maand,e)+`<span>prijs nu</span><b style="grid-column:span 3">${v.prijs!=null?"€ "+nf(allIn(v.prijs),2)+" /kWh":"–"}</b>`; })(); }
   const al = [], sh = [], A = (l,s) => { al.push(l); sh.push(s); };
   if(v.modbusOk===false) A("Modbus weg: herstart Modbus-app","Modbus weg");
