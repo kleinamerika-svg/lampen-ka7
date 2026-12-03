@@ -29,11 +29,23 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);background:#2c2c2e;color:var(--ink);padding:8px 14px;border-radius:16px;opacity:0;transition:opacity .3s;font-size:13px}
 #toast.zie{opacity:1}
 
+.bol{-webkit-touch-callout:none}
+.bol .ring{position:absolute;inset:-7px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:conic-gradient(from 0deg,#fff6c2 calc(var(--d,1)*360deg),rgba(255,255,255,.13) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+.bol.on .ring.ja{opacity:1}
+#schuif{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:5}
+#schuif.zie{display:flex}
+#schuif b{font-size:20px}#schuif span{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
+#baan{position:relative;width:118px;height:min(380px,58vh);border-radius:30px;background:#2c2c2e;overflow:hidden;touch-action:none;cursor:ns-resize}
+#vul{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#fff3a8,var(--on));transition:height .08s}
+#schuif small{color:var(--dim);font-size:12px}
 #code{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;padding:24px;text-align:center}
 #code.zie{display:flex}#code input{font-size:18px;padding:10px 14px;border-radius:12px;border:1px solid #3a3a3c;background:#1c1c1e;color:#fff;width:min(320px,90vw)}
 #code button{font-size:16px;padding:10px 22px;border-radius:12px;border:0;background:#ffd60a;color:#000;font-weight:600}
 #code p{color:#8e8e93;max-width:320px}</style></head><body>
 <div id="veld"></div><div id="st">laden…</div><div id="toast"></div>
+<div id="schuif"><b id="sn"></b><div id="baan"><div id="vul"></div></div><span id="sp"></span><small>Tik ernaast om te sluiten</small></div>
 <div id="code"><b>Lampen</b><p>Vul de schakelcode in die je van Rik hebt gekregen. Je hoeft dit maar één keer te doen.</p>
 <input id="ci" type="password" autocomplete="off" placeholder="schakelcode"><button id="cb">Opslaan</button></div>
 <script>
@@ -41,7 +53,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 // die alleen deze lampen kent en een schakelcode vraagt.
 const APP="https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld";
 const L=[{"k": "eettafel", "naam": "Eettafel", "q": 0, "r": 0}, {"k": "wandBoven", "naam": "Wandlamp", "q": 2, "r": -1}, {"k": "wkGroep1", "naam": "Woonkamer 1", "q": 1, "r": -1}, {"k": "wkGroep2", "naam": "Woonkamer 2", "q": 1, "r": 0}, {"k": "ekGroep1", "naam": "Eetkamer 1", "q": -1, "r": 1}, {"k": "ekGroep2", "naam": "Eetkamer 2", "q": -1, "r": 0}, {"k": "keuken", "naam": "Keuken", "q": 0, "r": -1}, {"k": "wandlampen", "naam": "Wandlampen", "q": 0, "r": 1}, {"k": "slaapkamer", "naam": "Slaapkamer", "q": -1, "r": 2}, {"k": "kast", "naam": "Kast", "q": 0, "r": 2}, {"k": "logeer", "naam": "Logeerkamer", "q": -2, "r": 2}];
-const veld=document.getElementById("veld"); const st={};
+const veld=document.getElementById("veld"); const st={}, dv={};
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 // code uit de deellink (…/#code=XYZ) overnemen en uit de adresbalk halen
 (function(){const m=location.hash.match(/code=([^&]+)/); if(m){ls.set("schakelcode",decodeURIComponent(m[1])); history.replaceState(null,"",location.pathname);}})();
@@ -60,13 +72,14 @@ function teken(){
   for(const l of L){
     const x=cx+R*Math.sqrt(3)*(l.q+l.r/2), y=cy+R*1.5*l.r, ring=ringOf(l), d=R*fac(ring)*0.92;
     const b=document.createElement("div"); b.className="bol"; b.style.cssText=`width:${d}px;height:${d}px;left:${x-d/2}px;top:${y-d/2}px`;
-    b.innerHTML=lampIcoon; b.onclick=()=>schakel(l);
+    b.innerHTML=lampIcoon+'<i class="ring"></i>'; houd(b,l);
     const n=document.createElement("div"); n.className="naam"; n.textContent=l.naam; n.style.cssText=`left:${x}px;top:${y+d/2+4}px;font-size:${ring===0?14:ring===1?12:11}px`;
     veld.append(b,n); els[l.k]={b,n};
   }
   toon();
 }
-function toon(){ for(const l of L){ const e=els[l.k]; if(!e)continue; const on=!!st[l.k]; e.b.classList.toggle("on",on); e.n.classList.toggle("on",on);} }
+function toon(){ for(const l of L){ const e=els[l.k]; if(!e)continue; const on=!!st[l.k]; e.b.classList.toggle("on",on); e.n.classList.toggle("on",on);
+  const r=e.b.querySelector(".ring"); const d=dv[l.k]; r.classList.toggle("ja",typeof d==="number"); if(typeof d==="number") r.style.setProperty("--d",d); } }
 function vraagCode(){ document.getElementById("code").classList.add("zie"); }
 document.getElementById("cb").onclick=()=>{ const v=document.getElementById("ci").value.trim(); if(!v)return; code=v; ls.set("schakelcode",v); document.getElementById("code").classList.remove("zie"); lees(); };
 async function lees(){
@@ -75,7 +88,7 @@ async function lees(){
     const r=await fetch(APP+"/lampen?code="+encodeURIComponent(code),{cache:"no-store"});
     if(r.status===400||r.status===401||r.status===403||r.status===500){ const t=await r.text(); if(/toegang/.test(t)){ vraagCode(); return; } }
     if(!r.ok) throw new Error("HTTP "+r.status);
-    const d=await r.json(); for(const [k,v] of Object.entries(d.lampen||{})) if(!wacht[k]||Date.now()-wacht[k]>8000) st[k]=!!v.aan;
+    const d=await r.json(); for(const [k,v] of Object.entries(d.lampen||{})) if(!wacht[k]||Date.now()-wacht[k]>8000){ st[k]=!!v.aan; if(v.dim!==undefined) dv[k]=v.dim; }
     toon(); document.getElementById("st").textContent="bijgewerkt "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
   }catch(e){ document.getElementById("st").textContent="geen verbinding met Homey"; }
 }
@@ -96,6 +109,40 @@ async function schakel(l){
   if(ok){ delete wacht[l.k]; return; }
   // geen nette bevestiging: na 3 s de echte stand ophalen
   setTimeout(async()=>{ delete wacht[l.k]; await lees(); if(st[l.k]!==doel) toast("Schakelen lukt niet"); },3000);
+}
+
+// tikken = aan/uit, vasthouden (0,45 s) = dimschuif
+function houd(b,l){
+  let t=null, lang=false;
+  b.addEventListener("pointerdown",()=>{ lang=false; clearTimeout(t); t=setTimeout(()=>{ lang=true; openSchuif(l); },450); });
+  for(const ev of ["pointerup","pointerleave","pointercancel"]) b.addEventListener(ev,()=>clearTimeout(t));
+  b.addEventListener("contextmenu",e=>e.preventDefault());
+  b.addEventListener("click",()=>{ if(lang){ lang=false; return; } schakel(l); });
+}
+const sch=document.getElementById("schuif"), baan=document.getElementById("baan"), vul=document.getElementById("vul");
+let sl=null, sv=1, sleep=false;
+function zetSchuif(v){ sv=Math.min(1,Math.max(0.01,v)); vul.style.height=(sv*100)+"%"; document.getElementById("sp").textContent=Math.round(sv*100)+" %"; }
+function openSchuif(l){
+  if(typeof dv[l.k]!=="number"){ toast(dv[l.k]===undefined?"Dimmen werkt na de update van de Homey-app":"Deze lamp kan alleen aan en uit"); return; }
+  if(navigator.vibrate) navigator.vibrate(12);
+  sl=l; document.getElementById("sn").textContent=l.naam; zetSchuif(st[l.k]?dv[l.k]:0.01); sch.classList.add("zie");
+}
+function uitY(e){ const r=baan.getBoundingClientRect(); return 1-(e.clientY-r.top)/r.height; }
+baan.addEventListener("pointerdown",e=>{ sleep=true; baan.setPointerCapture(e.pointerId); zetSchuif(uitY(e)); e.stopPropagation(); });
+baan.addEventListener("pointermove",e=>{ if(sleep) zetSchuif(uitY(e)); });
+baan.addEventListener("pointerup",e=>{ if(!sleep)return; sleep=false; zetSchuif(uitY(e)); if(sl) dim(sl,Math.round(sv*100)/100); });
+sch.addEventListener("click",e=>{ if(e.target===sch){ sch.classList.remove("zie"); sl=null; } });
+async function dim(l,v){
+  const oud={aan:st[l.k],d:dv[l.k]}; st[l.k]=true; dv[l.k]=v; wacht[l.k]=Date.now(); toon();
+  let ok=false;
+  try{
+    const ac=new AbortController(); const t=setTimeout(()=>ac.abort(),4000);
+    const r=await fetch(APP+"/dim",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k:l.k,dim:v,code}),signal:ac.signal});
+    clearTimeout(t); ok=r.ok;
+    if(!ok){ const x=await r.text(); if(/toegang/.test(x)){ st[l.k]=oud.aan; dv[l.k]=oud.d; delete wacht[l.k]; toon(); vraagCode(); return; } }
+  }catch(err){}
+  if(ok){ delete wacht[l.k]; return; }
+  setTimeout(async()=>{ delete wacht[l.k]; await lees(); if(Math.abs((dv[l.k]??-1)-v)>0.03) toast("Dimmen lukt niet"); },3000);
 }
 addEventListener("resize",teken); teken(); lees(); setInterval(()=>{ if(document.visibilityState==="visible") lees(); },15e3);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") lees(); });
