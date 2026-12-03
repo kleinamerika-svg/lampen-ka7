@@ -75,20 +75,27 @@ async function lees(){
     const r=await fetch(APP+"/lampen?code="+encodeURIComponent(code),{cache:"no-store"});
     if(r.status===400||r.status===401||r.status===403||r.status===500){ const t=await r.text(); if(/toegang/.test(t)){ vraagCode(); return; } }
     if(!r.ok) throw new Error("HTTP "+r.status);
-    const d=await r.json(); for(const [k,v] of Object.entries(d.lampen||{})) st[k]=!!v.aan;
+    const d=await r.json(); for(const [k,v] of Object.entries(d.lampen||{})) if(!wacht[k]||Date.now()-wacht[k]>8000) st[k]=!!v.aan;
     toon(); document.getElementById("st").textContent="bijgewerkt "+new Date().toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
   }catch(e){ document.getElementById("st").textContent="geen verbinding met Homey"; }
 }
 function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.add("zie");clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove("zie"),2200);}
+// Direct omzetten op het scherm; Homey bevestigt op de achtergrond.
+// Een trage of mislukte bevestiging telt niet als fout: we lezen de echte stand na en melden alleen als die afwijkt.
+const wacht={};
 async function schakel(l){
   if(!code){ vraagCode(); return; }
-  const e=els[l.k]; e.b.classList.add("bezig");
+  const doel=!st[l.k]; st[l.k]=doel; wacht[l.k]=Date.now(); toon();
+  let ok=false;
   try{
-    const r=await fetch(APP+"/lamp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k:l.k,aan:!st[l.k],code})});
-    if(!r.ok) throw new Error(r.status);
-    st[l.k]=!st[l.k]; toon();
-  }catch(err){ toast("Schakelen lukt niet"); }
-  finally{ e.b.classList.remove("bezig"); }
+    const ac=new AbortController(); const t=setTimeout(()=>ac.abort(),4000);
+    const r=await fetch(APP+"/lamp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k:l.k,aan:doel,code}),signal:ac.signal});
+    clearTimeout(t); ok=r.ok;
+    if(!ok){ const x=await r.text(); if(/toegang/.test(x)){ st[l.k]=!doel; delete wacht[l.k]; toon(); vraagCode(); return; } }
+  }catch(err){}
+  if(ok){ delete wacht[l.k]; return; }
+  // geen nette bevestiging: na 3 s de echte stand ophalen
+  setTimeout(async()=>{ delete wacht[l.k]; await lees(); if(st[l.k]!==doel) toast("Schakelen lukt niet"); },3000);
 }
 addEventListener("resize",teken); teken(); lees(); setInterval(()=>{ if(document.visibilityState==="visible") lees(); },15e3);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") lees(); });
