@@ -97,7 +97,7 @@ function build(){
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.0.0 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.0.1 · laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="4"/>
   <text class="h" x="12" y="20">Airwell WP</text>
@@ -159,8 +159,8 @@ function render(s){
   const SPk = v.spark || SP; drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 22, "l"); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 22, "l");
   const hz = (v.compHz||0) > 0;
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
-    $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), r=(l,a,fm)=>`<span>${l}</span>`+a.map(x=>`<b>${fm(x)}</b>`).join(""), z=[null,null,null];
-      return `<span>WP</span><i>totaal</i><i>SWW</i><i>verwarmen</i>`+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c)+r("maand €",E.maand,e)+`<span>prijs nu</span><b style="grid-column:span 3">${v.prijs!=null?"€ "+nf(allIn(v.prijs),2)+" /kWh":"–"}</b>`; })(); }
+    $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), r=(l,a,fm)=>`<span>${l}</span>`+[a[1],a[2],a[0]].map(x=>`<b>${fm(x)}</b>`).join(""), z=[null,null,null];
+      return `<span>WP</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c)+r("maand €",E.maand,e)+`<span>prijs nu</span><b style="grid-column:span 3">${v.prijs!=null?"€ "+nf(allIn(v.prijs),2)+" /kWh":"–"}</b>`; })(); }
   const al = [], sh = [], A = (l,s) => { al.push(l); sh.push(s); };
   if(v.modbusOk===false) A("Modbus weg: herstart Modbus-app","Modbus weg");
   if(v.tAanW!=null && v.tAanW>33) A("Vloeraanvoer woning > 33 °C","Vloer > 33°");
@@ -301,7 +301,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 })();
 </script>
 <script>
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.0.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.0.1 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
