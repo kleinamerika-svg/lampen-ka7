@@ -96,6 +96,19 @@ function toast(t){const x=document.getElementById("toast");x.textContent=t;x.cla
 // Direct omzetten op het scherm; Homey bevestigt op de achtergrond.
 // Een trage of mislukte bevestiging telt niet als fout: we lezen de echte stand na en melden alleen als die afwijkt.
 const wacht={};
+// Sommige lampen (groepen, via de andere Homey) melden hun nieuwe stand pas na enkele seconden.
+// Daarom tot drie keer nalezen (na 3, 7 en 13 s) en pas melden als het dan nog steeds niet klopt.
+function controleer(k,klopt,melding){
+  const pogingen=[3000,4000,6000]; let i=0;
+  const stap=async()=>{
+    let x=null;
+    try{ const r=await fetch(APP+"/lampen?code="+encodeURIComponent(code),{cache:"no-store"}); if(r.ok) x=((await r.json()).lampen||{})[k]; }catch(e){}
+    if(x && klopt(x)){ delete wacht[k]; lees(); return; }
+    if(++i<pogingen.length){ wacht[k]=Date.now(); setTimeout(stap,pogingen[i]); }
+    else { delete wacht[k]; lees(); toast(melding); }
+  };
+  setTimeout(stap,pogingen[0]);
+}
 async function schakel(l){
   if(!code){ vraagCode(); return; }
   const doel=!st[l.k]; st[l.k]=doel; wacht[l.k]=Date.now(); toon();
@@ -108,7 +121,7 @@ async function schakel(l){
   }catch(err){}
   if(ok){ delete wacht[l.k]; return; }
   // geen nette bevestiging: na 3 s de echte stand ophalen
-  setTimeout(async()=>{ delete wacht[l.k]; await lees(); if(st[l.k]!==doel) toast("Schakelen lukt niet"); },3000);
+  controleer(l.k,x=>!!x.aan===doel,"Schakelen lukt niet");
 }
 
 // tikken = aan/uit, vasthouden (0,45 s) = dimschuif
@@ -142,7 +155,7 @@ async function dim(l,v){
     if(!ok){ const x=await r.text(); if(/toegang/.test(x)){ st[l.k]=oud.aan; dv[l.k]=oud.d; delete wacht[l.k]; toon(); vraagCode(); return; } }
   }catch(err){}
   if(ok){ delete wacht[l.k]; return; }
-  setTimeout(async()=>{ delete wacht[l.k]; await lees(); if(Math.abs((dv[l.k]??-1)-v)>0.03) toast("Dimmen lukt niet"); },3000);
+  controleer(l.k,x=>typeof x.dim==="number"&&Math.abs(x.dim-v)<=0.06,"Dimmen lukt niet");
 }
 addEventListener("resize",teken); teken(); lees(); setInterval(()=>{ if(document.visibilityState==="visible") lees(); },15e3);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") lees(); });
