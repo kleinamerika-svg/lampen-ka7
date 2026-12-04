@@ -42,7 +42,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 @keyframes fl{to{stroke-dashoffset:-28}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.flow.on{animation:none}}
-.kwh .sep{border-top:3px solid var(--dim)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px;flex-shrink:0;font-size:11px}.kwh>*{background:var(--bg);padding:3px 6px;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}
+.kwh .sep{border-top:3px solid var(--dim)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:var(--bg);padding:2px 5px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}
 .alarms{display:flex;flex-wrap:wrap;gap:4px;margin:0;flex-shrink:1;min-width:0}.alarm{font-size:11px;line-height:1.3;padding:2px 6px;border-left:3px solid var(--warn);background:#2a2110;color:var(--warn)}.alarm.ok{border-color:var(--run);background:#10261c;color:var(--run)}
 #msg{color:var(--warn);font-size:12px;padding:4px 2px;flex-shrink:0}
 html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:none;height:100%;flex:1;min-height:0}html.wand svg{flex:1 1 0;height:0;min-height:120px}
@@ -89,7 +89,7 @@ function build(){
   <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c28"/><stop offset="1" stop-color="#1d2a33"/></linearGradient></defs>
   ${P("retvat","M180,396 L180,280 L232,280")}
   <path id="p_koel" d="M216,90 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
-  <path id="p_routeA" d="M190,330 L214,330 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
+  <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
   ${P("uit","M146,96 L232,96")}
   ${P("in","M232,236 L146,236")}
   ${P("vatout","M300,110 L338,110 L338,372")}
@@ -97,7 +97,7 @@ function build(){
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.0.2 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.0.3 · laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="4"/>
   <text class="h" x="12" y="20">Sjakie</text>
@@ -301,7 +301,10 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 })();
 </script>
 <script>
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.0.2 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+// tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
+(function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; const m=g.getScreenCTM(); if(!m) return;
+  k.style.width=Math.round(352*m.a)+"px"; }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.0.3 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
