@@ -88,18 +88,16 @@ function build(){
     <g id="sp_${k}"></g>
     ${row(x,540,"Aanvoer","v_"+k+"aan")}${row(x,557,"Retour","v_"+k+"ret")}${row(x,574,"ΔT vloer","v_"+k+"dt")}${row(x,591,"Warmte","v_"+k+"q")}`;
   $("mimic").innerHTML = `
-  <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop id="vg0" offset="0" stop-color="#5a3a34"/><stop id="vg1" offset=".45" stop-color="#3a3a44"/><stop id="vg2" offset="1" stop-color="#1d3a4d"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4302a"/><stop offset=".333" stop-color="#d4302a"/><stop offset=".6" stop-color="#f2c84b"/><stop id="vg2" offset="1" stop-color="#2bb3c0"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>
   ${P("retvat","M180,396 L180,280 L232,280")}
-  <path id="p_koel" d="M216,90 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
-  <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
-  ${P("uit","M146,96 L232,96")}
+  ${P("uit","M146,135 L232,135")}
   ${P("in","M232,236 L146,236")}
-  ${P("vatout","M300,110 L338,110 L338,372")}
+  ${P("vatout","M300,135 L338,135 L338,372")}
   ${P("aanW","M338,372 L30,372 L30,432")}
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.1.0 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.2.0 · laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
   <text class="h" x="12" y="20">Sjakie</text>
@@ -108,7 +106,7 @@ function build(){
   <text id="v_modus" x="75" y="47" text-anchor="middle" class="v">–</text>
   ${[["Compressor","hz"],["Elektrisch","pel"],["Warmte","pth"],["COP","cop"],["Debiet","deb"],["Setpoint","setp"],["Regeling","curve"]].map(([l,id],i)=>`<text class="l" x="12" y="${78+i*21}">${l}</text><text class="v" id="v_${id}" x="138" y="${78+i*21}" text-anchor="end">–</text>`).join("")}
   <text class="l" x="12" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
-  ${tag(154,66,"wpuit","T uit")}
+  ${tag(154,104,"wpuit","T uit")}
   ${tag(154,208,"wpin","T in")}
   <!-- vat -->
   <rect id="vat" x="232" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.4"/>
@@ -116,18 +114,22 @@ function build(){
   <text class="l" x="266" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="v" id="v_t5" x="266" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="266" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
   <rect class="box" x="226" y="298" width="104" height="64" rx="9"/>
   <text class="l" x="232" y="313">Boilerrun</text><text class="v" id="v_plan" x="232" y="332" style="font-size:12px">–</text><text class="l" id="v_plant" x="232" y="351">–</text>
-  ${valve("k3",338,170,90)}<text class="l" x="332" y="152" text-anchor="end">Klep 3</text><text class="l" id="v_k3" x="332" y="196" text-anchor="end">–</text>
-  <g id="k_kv" transform="translate(216,96)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
-  <text class="l" x="230" y="118" text-anchor="end">K/V</text><text class="l" x="282" y="35" text-anchor="middle">koelbypass</text>
-  <g id="k_k4" transform="translate(180,320)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g><text class="l" x="174" y="306" text-anchor="end">Klep 4</text><text class="l" id="v_k4" x="186" y="352">–</text>
+  ${valve("k3",338,170,90)}
+  <g id="k_kv" transform="translate(216,135)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
+  
+  <g id="k_k4" transform="translate(180,320)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
   <!-- buiten -->
-  <rect class="box" x="4" y="272" width="132" height="92" rx="9"/>
-  <text class="h" x="12" y="290">Buiten</text><text class="v" id="v_buiten" x="128" y="290" text-anchor="end">–</text>
-  <text class="l" x="12" y="308">Airwell T4</text><text class="v" id="v_t4" x="128" y="308" text-anchor="end">–</text>
-  <text class="l" x="12" y="325">Wind</text><text class="v" id="v_wind" x="128" y="325" text-anchor="end">–</text>
-  <text class="l" x="12" y="342">Bewolking</text><text class="v" id="v_cloud" x="128" y="342" text-anchor="end">–</text>
-  <text class="l" x="12" y="359">Zon ramen</text><text class="v" id="v_zon" x="128" y="359" text-anchor="end" style="font-size:10px">–</text>
-  ${bld("w",4,"Woning",8)}
+  <rect class="box" x="4" y="248" width="142" height="118" rx="9"/>
+  <text class="h" x="12" y="266">Buiten</text><text class="v" id="v_buiten" x="138" y="266" text-anchor="end">–</text>
+  <g transform="translate(40,295) scale(.84)"><circle r="20" fill="#0c1418" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
+    <text y="-22.5" text-anchor="middle" class="l" style="font-size:7px">N</text><text x="23" y="2.5" class="l" style="font-size:7px">O</text><text y="29" text-anchor="middle" class="l" style="font-size:7px">Z</text><text x="-29" y="2.5" class="l" style="font-size:7px">W</text>
+    <g id="windpijl" style="display:none"><path d="M0,-17 L4.5,-6 L0,-9 L-4.5,-6 Z M0,-9 L0,15" fill="var(--run)" stroke="var(--run)" stroke-width="1.6" stroke-linejoin="round"/></g></g>
+  <text class="l" x="138" y="284" text-anchor="end">Wind</text><text class="v" id="v_wind" x="138" y="300" text-anchor="end">–</text>
+  <text class="l" x="138" y="314" text-anchor="end" id="v_windr" style="font-size:10px">–</text>
+  <text class="l" x="12" y="332">Airwell T4</text><text class="v" id="v_t4" x="138" y="332" text-anchor="end">–</text>
+  <text class="l" x="12" y="347">Bewolking</text><text class="v" id="v_cloud" x="138" y="347" text-anchor="end">–</text>
+  <text class="l" x="12" y="362">Zon ramen</text><text class="v" id="v_zon" x="138" y="362" text-anchor="end" style="font-size:10px">–</text>
+  ${bld("w",4,"Woning",10)}
   ${bld("b",188,"Bijgebouw",9)}
   ${pump("pw",154,414)}${pump("pb",210,414)}`;
 }
@@ -185,7 +187,7 @@ function render(s){
     $("c_stat").setAttribute("cx", w>0 ? 138-w-7 : 128);
     let tt=se.querySelector("title"); if(!tt){ tt=document.createElementNS("http://www.w3.org/2000/svg","title"); } tt.textContent = ok ? "Geen afwijkingen" : al.join("\n"); se.appendChild(tt); }
   const mode = v.defrost ? "Ontdooien" : (v.modus || "–");
-  const qW = on(v.pompW) && v.tAanW!=null && v.tRetW!=null ? 8/60*4.18*(v.tAanW-v.tRetW) : null;
+  const qW = on(v.pompW) && v.tAanW!=null && v.tRetW!=null ? 10/60*4.18*(v.tAanW-v.tRetW) : null;
   const qB = on(v.pompB) && v.tAanB!=null && v.tRetB!=null ? 9/60*4.18*(v.tAanB-v.tRetB) : null;
   const k = [[hz?mode:(v.modus||"–"),"WP",v.defrost],[v.pTh!=null?nf(v.pTh,1)+" kW":"–","warmte"],[v.cop!=null&&hz?nf(v.cop,1):"–","COP"],[v.prijs!=null?"€"+nf(allIn(v.prijs),2):"–","prijs/kWh"]];
   $("kpis").innerHTML = k.map(([b,l,w]) => `<div class="kpi${w?" warn":""}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
@@ -206,6 +208,8 @@ function render(s){
   setT("v_buiten", v.tBuiten!=null ? nf(v.tBuiten)+" °C" : "–");
   setT("v_t4", v.t4!=null ? nf(v.t4,0)+" °C" : "–");
   setT("v_wind", v.wind!=null ? nf(v.wind,0)+" km/u" : "–");
+  { const a=v.windDir, wp=$("windpijl"); if(a!=null && !isNaN(a)){ wp.style.display=""; wp.setAttribute("transform",`rotate(${(+a+180)%360})`);
+      setT("v_windr","uit het "+["N","NO","O","ZO","Z","ZW","W","NW"][Math.round(((+a%360)+360)%360/45)%8]); } else { wp.style.display="none"; setT("v_windr",""); } }
   setT("v_cloud", v.cloud!=null ? nf(v.cloud,0)+" %" : "–");
   setT("v_zon", v.zonNu!=null ? nf(v.zonNu/1000,0)+"% → "+(v.zon3!=null&&v.zon2!=null ? nf(v.zon3-v.zon2,0)+"%" : "–") : "–");
   const func = v.defrost ? "ONTDOOIEN" : on(v.sww) ? "SWW" : v.modus==="Koelen" ? "KOELEN" : v.modus ? "VERWARMEN" : "–";
@@ -220,9 +224,7 @@ function render(s){
     $("m_p"+p).querySelectorAll("circle,path").forEach(e => { e.setAttribute("stroke", pomp?"var(--run)":"var(--dim)"); if(e.tagName==="circle") e.setAttribute("fill", pomp?"#123826":"#0a0f11"); }); $("m_p"+p).style.filter = pomp ? "drop-shadow(0 0 4px #3ddc9799)" : "none";
   }
   [["k3",v.klep3],["k4",v.klep4]].forEach(([id,o]) => $("k_"+id).querySelectorAll("path").forEach(e => e.setAttribute("stroke", o==null?"var(--dim)":o?"var(--run)":"var(--ink)")));
-  setT("v_k3", v.klep3==null ? "–" : v.klep3 ? "open" : "dicht");
-  setT("v_k4", v.klep4==null ? "–" : v.klep4 ? "route B" : "route A");
-  { const top=v.t5!=null?tcol(v.t5):"#5a3a34", bot=v.tWpIn!=null?tcol(v.tWpIn):"#1d3a4d"; $("vg0").setAttribute("stop-color",top); $("vg1").setAttribute("stop-color",top); $("vg2").setAttribute("stop-color",bot); $("vat").style.filter=`drop-shadow(0 0 6px ${top}66)`; }
+  { const bot=v.tWpIn!=null?tcol(v.tWpIn):"#2bb3c0"; $("vg2").setAttribute("stop-color",bot); $("vat").style.filter="drop-shadow(0 0 6px #d4302a55)"; }
   setT("v_t5", v.t5!=null ? nf(v.t5,0)+" °C" : "–"); setT("v_t5s", v.t5s!=null ? "set "+nf(v.t5s,0) : "set –");
   setT("v_plan", planTxt(v.planStart)); setT("v_plant", v.planTemp!=null && v.planStart ? "naar "+nf(v.planTemp,0)+" °C" : "");
   const wpRun = hz || (v.debiet||0) > 3, anyPump = on(v.pompW) || on(v.pompB);
@@ -232,10 +234,8 @@ function render(s){
   pipe("retvat", v.tRetW, anyPump && v.klep4!==false, v.klep4!==false);
   pipe("aanW", v.tAanW, on(v.pompW)); pipe("retW", v.tRetW, on(v.pompW));
   pipe("aanB", v.tAanB, on(v.pompB)); pipe("retB", v.tRetB, on(v.pompB));
-  $("p_routeA").setAttribute("opacity", v.klep4===false ? "1" : ".45");
   const koel = v.modus==="Koelen";
-  $("p_koel").setAttribute("opacity", koel ? "1" : ".45"); $("p_koel").style.stroke = koel ? tcol(v.tWpUit) : "var(--pipe)";
-  $("k_kv").querySelectorAll("path").forEach(e => e.setAttribute("stroke", koel ? "#5aa0ff" : "var(--ink)"));
+  $("k_kv").querySelectorAll("path").forEach(e => e.setAttribute("stroke", v.modus==null ? "var(--dim)" : koel ? "var(--ink)" : "var(--run)"));
   const sEl = $("src"); sEl.textContent = "live · " + hhmm(s.ts); sEl.className = "live";
 }
 
@@ -309,7 +309,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.1.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.2.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
