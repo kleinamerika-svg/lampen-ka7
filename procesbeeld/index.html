@@ -90,6 +90,8 @@ function build(){
   $("mimic").innerHTML = `
   <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4302a"/><stop offset=".333" stop-color="#d4302a"/><stop offset=".6" stop-color="#f2c84b"/><stop id="vg2" offset="1" stop-color="#2bb3c0"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>
   ${P("retvat","M180,396 L180,280 L232,280")}
+  <path id="p_koel" d="M216,126 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
+  <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
   ${P("uit","M146,135 L232,135")}
   ${P("in","M232,236 L146,236")}
   ${P("vatout","M300,135 L338,135 L338,372")}
@@ -97,7 +99,7 @@ function build(){
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.2.0 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.2.1 · laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
   <text class="h" x="12" y="20">Sjakie</text>
@@ -235,6 +237,8 @@ function render(s){
   pipe("aanW", v.tAanW, on(v.pompW)); pipe("retW", v.tRetW, on(v.pompW));
   pipe("aanB", v.tAanB, on(v.pompB)); pipe("retB", v.tRetB, on(v.pompB));
   const koel = v.modus==="Koelen";
+  $("p_routeA").setAttribute("opacity", v.klep4===false ? "1" : ".45");
+  $("p_koel").setAttribute("opacity", koel ? "1" : ".45"); $("p_koel").style.stroke = koel ? tcol(v.tWpUit) : "var(--pipe)";
   $("k_kv").querySelectorAll("path").forEach(e => e.setAttribute("stroke", v.modus==null ? "var(--dim)" : koel ? "var(--ink)" : "var(--run)"));
   const sEl = $("src"); sEl.textContent = "live · " + hhmm(s.ts); sEl.className = "live";
 }
@@ -309,7 +313,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.2.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.2.1 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
