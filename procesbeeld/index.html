@@ -34,6 +34,8 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 .h{font-size:13px;font-weight:700;fill:var(--val)}
 .v{font:600 13px ui-monospace,Menlo,monospace;fill:var(--val)}
 .big{font:600 26px -apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--val);letter-spacing:-.5px}.big tspan{font-size:13px;font-weight:500;fill:var(--dim)}
+.ic{fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sepl{stroke:#ffffff12;stroke-width:1}
+.kwh svg.ti,#prijstegel svg.ti{display:inline-block;flex:none;min-height:0;max-height:none;width:12px;height:12px;vertical-align:-2px;margin-right:5px;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .box{fill:url(#pg);stroke:#2c3d45;stroke-width:1}
 .glow{filter:drop-shadow(0 0 3px var(--gc,#fff))}
 .tag{fill:#0c1418;stroke:#3a4d56}
@@ -44,7 +46,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 @keyframes fl{to{stroke-dashoffset:-28}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.flow.on{animation:none}}
-.kwh .sep{border-top:3px solid var(--dim)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:1px;background:#24333a;border:1px solid #2c3d45;border-radius:9px;overflow:hidden;margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:#121b20;padding:2px 5px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}.kwh b:nth-child(4n){color:var(--run)}
+.kwh .sep{border-top:2px solid #5d6f78}.kwh .kop{color:var(--val);font-weight:700;font-size:12px}.kwh .kop .ti{stroke:var(--val)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:2px 6px;overflow:hidden;margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:none;border-bottom:1px solid #ffffff12;padding:3px 4px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}.kwh b:nth-child(4n){color:var(--run)}
 .alarms{display:flex;flex-wrap:wrap;gap:4px;margin:0;flex-shrink:1;min-width:0}.alarm{font-size:11px;line-height:1.3;padding:2px 6px;border-left:3px solid var(--warn);background:#2a2110;color:var(--warn)}.alarm.ok{border-color:var(--run);background:#10261c;color:var(--run)}
 #msg{color:var(--warn);font-size:12px;padding:4px 2px;flex-shrink:0}
 html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:none;height:100%;flex:1;min-height:0}html.wand svg{flex:1 1 0;height:0;min-height:120px}
@@ -56,7 +58,7 @@ html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:n
   <span id="src" hidden>laden…</span>
   <div class="kpis" id="kpis" style="display:none"></div>
   <svg id="mimic" viewBox="0 0 360 611" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
-  <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
+  <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="border-left:1px solid #ffb02055;padding-left:14px;font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
   <div id="msg" hidden></div>
 </div>
 <script>
@@ -80,15 +82,17 @@ function build(){
   const tag = (x,y,id,lbl,w=50) => `<text class="l" x="${x}" y="${y-4}">${lbl}</text><rect class="tag" x="${x}" y="${y}" width="${w}" height="20" rx="6"/><text class="v" id="v_${id}" x="${x+w-5}" y="${y+15}" text-anchor="end">–</text>`;
   const valve = (id,x,y,rot) => `<g id="k_${id}" transform="translate(${x},${y}) rotate(${rot||0})"><path d="M-10,-7 L10,7 L10,-7 L-10,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>`;
   const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(-90)"><circle r="10" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/><path d="M-5,-7.5 L8,0 L-5,7.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/></g>`;
-  const row = (x,y,l,id) => `<text class="l" x="${x+8}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+160}" y="${y}" text-anchor="end">–</text>`;
+  const I = (n,x,y,sz=11) => `<use href="#i-${n}" class="ic" x="${x}" y="${y-sz+2}" width="${sz}" height="${sz}"/>`;
+  const row = (x,y,l,id,ic) => `${I(ic,x+8,y)}<text class="l" x="${x+24}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+160}" y="${y}" text-anchor="end">–</text><line class="sepl" x1="${x+8}" y1="${y+5}" x2="${x+160}" y2="${y+5}"/>`;
+  const row0 = (x,y,l,id) => `<text class="l" x="${x+8}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+160}" y="${y}" text-anchor="end">–</text>`;
   const coil = (x,y) => { let d=`M${x},${y}`; for(let i=0;i<7;i++) d+=` q${152/14},-10 ${152/7},0`; return `<path d="${d}" fill="none" stroke="#a67c52" stroke-width="2"/>`; };
-  const bld = (k,x,name,flow) => `<rect class="box" x="${x}" y="432" width="168" height="177" rx="9"/>
-    <text class="h" x="${x+8}" y="450">${name}</text><text class="l" x="${x+160}" y="450" text-anchor="end">${flow} l/min</text>
+  const bld = (k,x,name,flow) => `<rect class="box" id="box_${k}" x="${x}" y="432" width="168" height="177" rx="9"/>
+    <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="${x+8}" y="439" width="14" height="14"/><text class="h" x="${x+27}" y="450">${name}</text><text class="l" x="${x+160}" y="450" text-anchor="end">${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="${x+8}" y="482">–</text><text class="l" id="v_${k}rv" x="${x+8}" y="497">kamer</text>
     <g id="sp_${k}"></g>
-    ${row(x,540,"Aanvoer","v_"+k+"aan")}${row(x,557,"Retour","v_"+k+"ret")}${row(x,574,"ΔT vloer","v_"+k+"dt")}${row(x,591,"Warmte","v_"+k+"q")}`;
+    ${row(x,538,"Aanvoer","v_"+k+"aan","heat")}${row(x,556,"Retour","v_"+k+"ret","back")}${row(x,574,"ΔT vloer","v_"+k+"dt","delta")}${row(x,592,"Warmte","v_"+k+"q","flame")}`;
   $("mimic").innerHTML = `
-  <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4302a"/><stop offset=".333" stop-color="#d4302a"/><stop offset=".6" stop-color="#f2c84b"/><stop id="vg2" offset="1" stop-color="#2bb3c0"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>
+  <defs><symbol id="i-mod" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol><symbol id="i-comp" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 18h7"/></symbol><symbol id="i-heat" viewBox="0 0 24 24"><path d="M7 4c-2 3 2 5 0 8s2 5 0 8M12 4c-2 3 2 5 0 8s2 5 0 8M17 4c-2 3 2 5 0 8s2 5 0 8"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M10 6l-6 6 6 6"/></symbol><symbol id="i-delta" viewBox="0 0 24 24"><path d="M12 4L3 20h18z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3s1-3 0-7z"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></symbol><symbol id="i-bldg" viewBox="0 0 24 24"><path d="M2 10l10-6 10 6M4 9v11h16V9M7 13h10M7 16.5h10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3 3 7 3s7-1.3 7-3v-4"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V9M15 20v-5M20 20V5"/></symbol><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4302a"/><stop offset=".333" stop-color="#d4302a"/><stop offset=".6" stop-color="#f2c84b"/><stop id="vg2" offset="1" stop-color="#2bb3c0"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>
   ${P("retvat","M180,396 L180,280 L232,280")}
   <path id="p_koel" d="M216,126 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
   <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
@@ -99,16 +103,16 @@ function build(){
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.3.1 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.4.0 · laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
   <text class="h" x="12" y="20">Sjakie</text>
   <g transform="translate(130,15)"><circle r="10" fill="none" stroke="var(--line)" stroke-width="1.6"/><g id="fan"><path d="M0,0 L0,-8 A8,8 0 0 1 6.5,-4.5 Z M0,0 L7,4 A8,8 0 0 1 0,8 Z M0,0 L-7,4 A8,8 0 0 1 -6.5,-4.5 Z" fill="var(--dim)"/></g></g>
-  <text class="l" x="12" y="99">Modus</text><rect id="r_modus" x="54" y="86" width="84" height="18" rx="9" fill="#0c1418" stroke="var(--line)" stroke-width="1.2"/>
-  <circle id="c_modus" cx="65" cy="95" r="3" fill="var(--run)"/><text id="v_modus" x="101" y="99" text-anchor="middle" style="font:600 11px -apple-system,Roboto,sans-serif">–</text>
+  ${I("mod",12,99)}<text class="l" x="27" y="99">Modus</text><rect id="r_modus" x="65" y="86" width="73" height="18" rx="9" fill="#0c1418" stroke="var(--line)" stroke-width="1.2"/>
+  <circle id="c_modus" cx="72.5" cy="95" r="2.5" fill="var(--run)"/><text id="v_modus" x="79" y="98.5" style="font:600 9.5px -apple-system,Roboto,sans-serif">–</text>
   ${[["Elektrisch","pel","kW","#ffb020"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#3ddc97"]].map(([l,id,u,c],i)=>`<rect x="${10+i*44}" y="30" width="42" height="44" rx="7" fill="#0c1418" stroke="#2c3d45"/><text x="${31+i*44}" y="43" text-anchor="middle" class="l" style="font-size:8.5px;fill:${c}">${l}</text><text id="v_${id}" x="${31+i*44}" y="61" text-anchor="middle" style="font:700 14px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${31+i*44}" y="70" text-anchor="middle" class="l" style="font-size:7.5px">${u}</text>`).join("")}
-  ${[["Compressor","hz"],["Debiet","deb"],["Setpoint","setp"],["Regeling","curve"]].map(([l,id],i)=>`<text class="l" x="12" y="${125+i*24}">${l}</text><text class="v" id="v_${id}" x="138" y="${125+i*24}" text-anchor="end">–</text>`).join("")}
-  <text class="l" x="12" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
+  ${[["Compressor","hz","comp"],["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="12" y1="${109+i*24}" x2="138" y2="${109+i*24}"/>${I(ic,12,125+i*24)}<text class="l" x="27" y="${125+i*24}">${l}</text><text class="v" id="v_${id}" x="138" y="${125+i*24}" text-anchor="end">–</text>`).join("")}<line class="sepl" x1="12" y1="205" x2="138" y2="205"/>
+  ${I("check",12,225)}<text class="l" x="27" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
   ${tag(154,104,"wpuit","T uit")}
   ${tag(154,208,"wpin","T in")}
   <!-- vat -->
@@ -116,7 +120,7 @@ function build(){
   <rect x="234" y="58" width="64" height="232" rx="28" fill="url(#vgl)" pointer-events="none"/>
     <text class="l" x="266" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="v" id="v_t5" x="266" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="266" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
   <rect class="box" x="226" y="298" width="104" height="64" rx="9"/>
-  <text class="l" x="232" y="313">Boilerrun</text><text class="v" id="v_plan" x="232" y="332" style="font-size:12px">–</text><text class="l" id="v_plant" x="232" y="351">–</text>
+  ${I("cal",232,314)}<text class="l" x="247" y="313">Boilerrun</text><text class="v" id="v_plan" x="232" y="332" style="font-size:12px">–</text><text class="l" id="v_plant" x="232" y="351">–</text>
   ${valve("k3",338,170,90)}
   <g id="k_kv" transform="translate(216,135)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
   
@@ -127,11 +131,11 @@ function build(){
   <g transform="translate(40,295) scale(.84)"><circle r="20" fill="#0c1418" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
     <text y="-22.5" text-anchor="middle" class="l" style="font-size:7px">N</text><text x="23" y="2.5" class="l" style="font-size:7px">O</text><text y="29" text-anchor="middle" class="l" style="font-size:7px">Z</text><text x="-29" y="2.5" class="l" style="font-size:7px">W</text>
     <g id="windpijl" style="display:none"><path d="M0,-17 L4.5,-6 L0,-9 L-4.5,-6 Z M0,-9 L0,15" fill="var(--run)" stroke="var(--run)" stroke-width="1.6" stroke-linejoin="round"/></g></g>
-  <text class="l" x="138" y="284" text-anchor="end">Wind</text><text class="v" id="v_wind" x="138" y="300" text-anchor="end">–</text>
+  ${I("wind",100,284,10)}<text class="l" x="138" y="284" text-anchor="end">Wind</text><text class="v" id="v_wind" x="138" y="300" text-anchor="end">–</text>
   <text class="l" x="138" y="314" text-anchor="end" id="v_windr" style="font-size:10px">–</text>
-  <text class="l" x="12" y="332">Airwell T4</text><text class="v" id="v_t4" x="138" y="332" text-anchor="end">–</text>
-  <text class="l" x="12" y="347">Bewolking</text><text class="v" id="v_cloud" x="138" y="347" text-anchor="end">–</text>
-  <text class="l" x="12" y="362">Zon ramen</text><text class="v" id="v_zon" x="138" y="362" text-anchor="end" style="font-size:10px">–</text>
+  ${I("therm",12,332)}<text class="l" x="27" y="332">Airwell T4</text><text class="v" id="v_t4" x="138" y="332" text-anchor="end">–</text>
+  ${I("cloud",12,347)}<text class="l" x="27" y="347">Bewolking</text><text class="v" id="v_cloud" x="138" y="347" text-anchor="end">–</text>
+  ${I("sun",12,362)}<text class="l" x="27" y="362">Zon ramen</text><text class="v" id="v_zon" x="138" y="362" text-anchor="end" style="font-size:10px">–</text>
   ${bld("w",4,"Woning",10)}
   ${bld("b",188,"Bijgebouw",9)}
   ${pump("pw",154,414)}${pump("pb",210,414)}`;
@@ -167,8 +171,8 @@ function render(s){
   const SPk = v.spark || SP; drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 22, "l"); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 22, "l");
   const hz = (v.compHz||0) > 0;
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
-    $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), r=(l,a,fm,s="")=>`<span class="${s}">${l}</span>`+[a[1],a[2],a[0]].map(x=>`<b class="${s}">${fm(x)}</b>`).join(""), z=[null,null,null];
-      return `<span>WP</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
+    $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), ti=n=>`<svg class="ti"><use href="#i-${n}"/></svg>`, r=(l,a,fm,s="")=>`<span class="${s}">${ti(/€/.test(l)?"coins":"cal")}${l}</span>`+[a[1],a[2],a[0]].map(x=>`<b class="${s}">${fm(x)}</b>`).join(""), z=[null,null,null];
+      return `<span class="kop">${ti("bars")}Energieverbruik</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
   const al = [], sh = [], A = (l,s) => { al.push(l); sh.push(s); };
   if(v.modbusOk===false) A("Modbus weg: herstart Modbus-app","Modbus weg");
   if(v.tAanW!=null && v.tAanW>33) A("Vloeraanvoer woning > 33 °C","Vloer > 33°");
@@ -225,6 +229,7 @@ function render(s){
     setT(`v_${p}q`, q!=null ? nf(q,2)+" kW" : "pomp uit");
     setT(`v_${p}pw`, pomp==null ? "–" : (pomp?"aan":"uit"));
     $("m_p"+p).querySelectorAll("circle,path").forEach(e => { e.setAttribute("stroke", pomp?"var(--run)":"var(--dim)"); if(e.tagName==="circle") e.setAttribute("fill", pomp?"#123826":"#0a0f11"); }); $("m_p"+p).style.filter = pomp ? "drop-shadow(0 0 4px #3ddc9799)" : "none";
+    $("box_"+p).style.stroke = pomp ? "#3ddc9766" : ""; $("ic_"+p).style.stroke = pomp ? "var(--run)" : "";
   }
   [["k3",v.klep3],["k4",v.klep4]].forEach(([id,o]) => $("k_"+id).querySelectorAll("path").forEach(e => e.setAttribute("stroke", o==null?"var(--dim)":o?"var(--run)":"var(--ink)")));
   { const bot=v.tWpIn!=null?tcol(v.tWpIn):"#2bb3c0"; $("vg2").setAttribute("stop-color",bot); $("vat").style.filter="drop-shadow(0 0 6px #d4302a55)"; }
@@ -322,7 +327,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.3.1 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.4.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
