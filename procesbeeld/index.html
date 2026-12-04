@@ -10,9 +10,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
-:root{--bg:#0d1316;--panel:#141c20;--line:#2b3940;--ink:#d6e0e4;--dim:#8a9ba3;--val:#f1f6f8;--run:#3ddc97;--warn:#ffb020;--pipe:#5b6a71}
+:root{--bg:#0a1114;--panel:#141c20;--line:#2a3940;--ink:#d6e0e4;--dim:#8a9ba3;--val:#f1f6f8;--run:#3ddc97;--warn:#ffb020;--pipe:#5b6a71}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{background:radial-gradient(120% 60% at 50% 0%,#14242b 0%,#0a1114 70%) fixed,var(--bg)}
 @media (display-mode: standalone), (display-mode: fullscreen){html,body{height:100vh;height:100dvh;overflow:hidden}}
 body{font:13px/1.35 -apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 #wrap{max-width:480px;width:100%;margin:0 auto;padding:8px;display:flex;flex-direction:column}
@@ -32,17 +33,18 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 .l{font-size:11px;fill:var(--dim)}
 .h{font-size:13px;font-weight:700;fill:var(--val)}
 .v{font:600 13px ui-monospace,Menlo,monospace;fill:var(--val)}
-.big{font:600 24px ui-monospace,Menlo,monospace;fill:var(--val)}
-.box{fill:var(--panel);stroke:var(--line);stroke-width:1.2}
-.tag{fill:#0a0f11;stroke:#33444c}
-.pipe{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke:var(--pipe)}
-.flow{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:#ffffffb0;stroke-dasharray:2 12;opacity:0}
+.big{font:600 26px -apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--val);letter-spacing:-.5px}.big tspan{font-size:13px;font-weight:500;fill:var(--dim)}
+.box{fill:url(#pg);stroke:#2c3d45;stroke-width:1}
+.glow{filter:drop-shadow(0 0 3px var(--gc,#fff))}
+.tag{fill:#0c1418;stroke:#3a4d56}
+.pipe{fill:none;stroke-width:6;transition:stroke .6s;stroke-linecap:round;stroke-linejoin:round;stroke:var(--pipe)}
+.flow{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:#ffffffd0;stroke-dasharray:4 10;opacity:0}
 .flow.on{opacity:1;animation:fl 1.6s linear infinite}
 .off{opacity:.35}
 @keyframes fl{to{stroke-dashoffset:-28}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.flow.on{animation:none}}
-.kwh .sep{border-top:3px solid var(--dim)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:var(--bg);padding:2px 5px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}
+.kwh .sep{border-top:3px solid var(--dim)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:1px;background:#24333a;border:1px solid #2c3d45;border-radius:9px;overflow:hidden;margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:#121b20;padding:2px 5px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}.kwh b:nth-child(4n){color:var(--run)}
 .alarms{display:flex;flex-wrap:wrap;gap:4px;margin:0;flex-shrink:1;min-width:0}.alarm{font-size:11px;line-height:1.3;padding:2px 6px;border-left:3px solid var(--warn);background:#2a2110;color:var(--warn)}.alarm.ok{border-color:var(--run);background:#10261c;color:var(--run)}
 #msg{color:var(--warn);font-size:12px;padding:4px 2px;flex-shrink:0}
 html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:none;height:100%;flex:1;min-height:0}html.wand svg{flex:1 1 0;height:0;min-height:120px}
@@ -75,18 +77,18 @@ function tcol(t){
 const planTxt = p => { if(p==null||p==="") return "niet gepland"; const m=String(p).match(/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/); if(!m) return String(p); const d=new Date(+m[1],m[2]-1,+m[3]); const t=new Date(); t.setHours(0,0,0,0); const dd=Math.round((d-t)/864e5); return (dd===0?"vandaag ":dd===1?"morgen ":dd<0?m[3]+"-"+m[2]+" ":m[3]+"-"+m[2]+" ")+m[4]+":"+m[5]; };
 function build(){
   const P = (id,d) => `<path id="p_${id}" class="pipe" d="${d}"/><path id="f_${id}" class="flow" d="${d}"/>`;
-  const tag = (x,y,id,lbl,w=50) => `<text class="l" x="${x}" y="${y-4}">${lbl}</text><rect class="tag" x="${x}" y="${y}" width="${w}" height="20" rx="3"/><text class="v" id="v_${id}" x="${x+w-5}" y="${y+15}" text-anchor="end">–</text>`;
+  const tag = (x,y,id,lbl,w=50) => `<text class="l" x="${x}" y="${y-4}">${lbl}</text><rect class="tag" x="${x}" y="${y}" width="${w}" height="20" rx="6"/><text class="v" id="v_${id}" x="${x+w-5}" y="${y+15}" text-anchor="end">–</text>`;
   const valve = (id,x,y,rot) => `<g id="k_${id}" transform="translate(${x},${y}) rotate(${rot||0})"><path d="M-10,-7 L10,7 L10,-7 L-10,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>`;
   const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(-90)"><circle r="10" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/><path d="M-5,-7.5 L8,0 L-5,7.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/></g>`;
   const row = (x,y,l,id) => `<text class="l" x="${x+8}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+160}" y="${y}" text-anchor="end">–</text>`;
   const coil = (x,y) => { let d=`M${x},${y}`; for(let i=0;i<7;i++) d+=` q${152/14},-10 ${152/7},0`; return `<path d="${d}" fill="none" stroke="#a67c52" stroke-width="2"/>`; };
-  const bld = (k,x,name,flow) => `<rect class="box" x="${x}" y="432" width="168" height="177" rx="4"/>
+  const bld = (k,x,name,flow) => `<rect class="box" x="${x}" y="432" width="168" height="177" rx="9"/>
     <text class="h" x="${x+8}" y="450">${name}</text><text class="l" x="${x+160}" y="450" text-anchor="end">${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="${x+8}" y="482">–</text><text class="l" id="v_${k}rv" x="${x+8}" y="497">kamer</text>
     <g id="sp_${k}"></g>
     ${row(x,540,"Aanvoer","v_"+k+"aan")}${row(x,557,"Retour","v_"+k+"ret")}${row(x,574,"ΔT vloer","v_"+k+"dt")}${row(x,591,"Warmte","v_"+k+"q")}`;
   $("mimic").innerHTML = `
-  <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2c28"/><stop offset="1" stop-color="#1d2a33"/></linearGradient></defs>
+  <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop id="vg0" offset="0" stop-color="#5a3a34"/><stop id="vg1" offset=".45" stop-color="#3a3a44"/><stop id="vg2" offset="1" stop-color="#1d3a4d"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>
   ${P("retvat","M180,396 L180,280 L232,280")}
   <path id="p_koel" d="M216,90 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
   <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
@@ -97,30 +99,29 @@ function build(){
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.0.3 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.1.0 · laden…</text>
   <!-- WP -->
-  <rect class="box" x="4" y="2" width="142" height="236" rx="4"/>
+  <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
   <text class="h" x="12" y="20">Sjakie</text>
   <g transform="translate(130,15)"><circle r="10" fill="none" stroke="var(--line)" stroke-width="1.6"/><g id="fan"><path d="M0,0 L0,-8 A8,8 0 0 1 6.5,-4.5 Z M0,0 L7,4 A8,8 0 0 1 0,8 Z M0,0 L-7,4 A8,8 0 0 1 -6.5,-4.5 Z" fill="var(--dim)"/></g></g>
-  <rect id="r_modus" x="12" y="30" width="126" height="24" rx="3" fill="#0a0f11" stroke="var(--line)"/>
+  <rect id="r_modus" x="12" y="30" width="126" height="24" rx="12" fill="#0c1418" stroke="var(--line)" stroke-width="1.4"/>
   <text id="v_modus" x="75" y="47" text-anchor="middle" class="v">–</text>
   ${[["Compressor","hz"],["Elektrisch","pel"],["Warmte","pth"],["COP","cop"],["Debiet","deb"],["Setpoint","setp"],["Regeling","curve"]].map(([l,id],i)=>`<text class="l" x="12" y="${78+i*21}">${l}</text><text class="v" id="v_${id}" x="138" y="${78+i*21}" text-anchor="end">–</text>`).join("")}
   <text class="l" x="12" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
   ${tag(154,66,"wpuit","T uit")}
   ${tag(154,208,"wpin","T in")}
   <!-- vat -->
-  <rect x="232" y="56" width="68" height="236" rx="28" fill="url(#vg)" stroke="var(--ink)" stroke-width="1.6"/>
-  <text class="h" x="266" y="150" text-anchor="middle">Vat</text>
-  <text class="v" x="266" y="168" text-anchor="middle">1000 L</text>
-  <text class="l" x="266" y="200" text-anchor="middle">SWW</text><text class="v" id="v_t5" x="266" y="217" text-anchor="middle">–</text><text class="l" id="v_t5s" x="266" y="232" text-anchor="middle">set –</text>
-  <rect class="box" x="226" y="298" width="104" height="64" rx="4"/>
+  <rect id="vat" x="232" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.4"/>
+  <rect x="234" y="58" width="64" height="232" rx="28" fill="url(#vgl)" pointer-events="none"/>
+  <text class="l" x="266" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="v" id="v_t5" x="266" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="266" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
+  <rect class="box" x="226" y="298" width="104" height="64" rx="9"/>
   <text class="l" x="232" y="313">Boilerrun</text><text class="v" id="v_plan" x="232" y="332" style="font-size:12px">–</text><text class="l" id="v_plant" x="232" y="351">–</text>
   ${valve("k3",338,170,90)}<text class="l" x="332" y="152" text-anchor="end">Klep 3</text><text class="l" id="v_k3" x="332" y="196" text-anchor="end">–</text>
   <g id="k_kv" transform="translate(216,96)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
   <text class="l" x="230" y="118" text-anchor="end">K/V</text><text class="l" x="282" y="35" text-anchor="middle">koelbypass</text>
   <g id="k_k4" transform="translate(180,320)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g><text class="l" x="174" y="306" text-anchor="end">Klep 4</text><text class="l" id="v_k4" x="186" y="352">–</text>
   <!-- buiten -->
-  <rect class="box" x="4" y="272" width="132" height="92" rx="4"/>
+  <rect class="box" x="4" y="272" width="132" height="92" rx="9"/>
   <text class="h" x="12" y="290">Buiten</text><text class="v" id="v_buiten" x="128" y="290" text-anchor="end">–</text>
   <text class="l" x="12" y="308">Airwell T4</text><text class="v" id="v_t4" x="128" y="308" text-anchor="end">–</text>
   <text class="l" x="12" y="325">Wind</text><text class="v" id="v_wind" x="128" y="325" text-anchor="end">–</text>
@@ -143,8 +144,10 @@ const drawSpark=(id,pts,x0,y0,w,h,cls)=>{ const g=document.getElementById(id); i
   const vs=pts.map(p=>p[1]), mn=Math.min(...vs), mx=Math.max(...vs); let lo=mn, hi=mx; if(hi-lo<1){ const m=(hi+lo)/2; lo=m-0.5; hi=m+0.5; }
   const d0=new Date(); d0.setHours(0,0,0,0); const wl=w-30, X=t=>(x0+Math.min(1,Math.max(0,(t-d0)/864e5))*wl).toFixed(1), Y=v=>(y0+h-(v-lo)/(hi-lo)*h).toFixed(1);
   const f1=x=>Number(x).toLocaleString("nl-NL",{minimumFractionDigits:1,maximumFractionDigits:1});
-  g.innerHTML=`<rect x="${x0}" y="${y0}" width="${wl}" height="${h}" fill="none" stroke="var(--line)" stroke-dasharray="2 3"/><line x1="${X(d0.getTime()+432e5)}" y1="${y0}" x2="${X(d0.getTime()+432e5)}" y2="${y0+h}" stroke="var(--line)" stroke-dasharray="2 3"/>`
-   +`<polyline points="${pts.map(([t,v])=>X(t)+","+Y(v)).join(" ")}" fill="none" stroke="#e0a458" stroke-width="1.6" stroke-linejoin="round"/>`
+  const pl=pts.map(([t,v])=>X(t)+","+Y(v)).join(" ");
+  g.innerHTML=`<line x1="${x0}" y1="${y0+h}" x2="${x0+wl}" y2="${y0+h}" stroke="var(--line)"/><line x1="${X(d0.getTime()+432e5)}" y1="${y0}" x2="${X(d0.getTime()+432e5)}" y2="${y0+h}" stroke="var(--line)" stroke-dasharray="2 3"/>`
+   +`<polygon points="${X(pts[0][0])},${y0+h} ${pl} ${X(pts[pts.length-1][0])},${y0+h}" fill="url(#spf)"/>`
+   +`<polyline points="${pl}" fill="none" stroke="#f0a040" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 2px #f0a04088)"/>`
    +`<text x="${x0+w}" y="${y0+8}" text-anchor="end" class="${cls}" style="font-size:9px">${f1(mx)}°</text><text x="${x0+w}" y="${y0+h}" text-anchor="end" class="${cls}" style="font-size:9px">${f1(mn)}°</text>`; };
 let SP=null, spAt=0;
 async function loadSpark(g){ if(Date.now()-spAt<300e3) return; spAt=Date.now(); const out={};
@@ -187,7 +190,8 @@ function render(s){
   const k = [[hz?mode:(v.modus||"–"),"WP",v.defrost],[v.pTh!=null?nf(v.pTh,1)+" kW":"–","warmte"],[v.cop!=null&&hz?nf(v.cop,1):"–","COP"],[v.prijs!=null?"€"+nf(allIn(v.prijs),2):"–","prijs/kWh"]];
   $("kpis").innerHTML = k.map(([b,l,w]) => `<div class="kpi${w?" warn":""}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
   setT("v_modus", mode.toUpperCase());
-  $("r_modus").setAttribute("stroke", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--line)");
+  $("r_modus").setAttribute("stroke", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--line)"); $("r_modus").setAttribute("fill", v.defrost ? "#2a2110" : hz ? "#0f2a20" : "#0c1418");
+  $("r_modus").style.filter = v.defrost ? "drop-shadow(0 0 4px #ffb02088)" : hz ? "drop-shadow(0 0 4px #3ddc9788)" : "none";
   $("v_modus").style.fill = v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--val)";
   $("fan").style.transformOrigin = "0 0"; $("fan").style.animation = hz ? "spin 1s linear infinite" : "none";
   setT("v_hz", v.compHz!=null ? nf(v.compHz,0)+" Hz" : "–");
@@ -206,22 +210,23 @@ function render(s){
   setT("v_zon", v.zonNu!=null ? nf(v.zonNu/1000,0)+"% → "+(v.zon3!=null&&v.zon2!=null ? nf(v.zon3-v.zon2,0)+"%" : "–") : "–");
   const func = v.defrost ? "ONTDOOIEN" : on(v.sww) ? "SWW" : v.modus==="Koelen" ? "KOELEN" : v.modus ? "VERWARMEN" : "–";
   for(const [p,kamer,rv,aan,ret,pomp,pw,q] of [["w",v.tKamerW,v.rvW,v.tAanW,v.tRetW,v.pompW,v.pompWp,qW],["b",v.tKamerB,v.rvB,v.tAanB,v.tRetB,v.pompB,v.pompBp,qB]]){
-    setT(`v_${p}kamer`, kamer!=null ? nf(kamer)+"°" : "–");
+    $(`v_${p}kamer`).innerHTML = kamer!=null ? nf(kamer)+"<tspan dx=\"3\">°C</tspan>" : "–";
     setT(`v_${p}rv`, rv!=null ? `kamer · RV ${nf(rv,0)}%` : "kamer");
     setT(`v_${p}aan`, aan!=null ? nf(aan)+" °C" : "–"); $(`v_${p}aan`).style.fill = p==="w" && aan>33 ? "var(--warn)" : "";
     setT(`v_${p}ret`, ret!=null ? nf(ret)+" °C" : "–");
     setT(`v_${p}dt`, on(pomp) && aan!=null && ret!=null ? nf(aan-ret)+" K" : "–");
     setT(`v_${p}q`, q!=null ? nf(q,2)+" kW" : "pomp uit");
     setT(`v_${p}pw`, pomp==null ? "–" : (pomp?"aan":"uit"));
-    $("m_p"+p).querySelectorAll("circle,path").forEach(e => { e.setAttribute("stroke", pomp?"var(--run)":"var(--dim)"); if(e.tagName==="circle") e.setAttribute("fill", pomp?"#123826":"#0a0f11"); });
+    $("m_p"+p).querySelectorAll("circle,path").forEach(e => { e.setAttribute("stroke", pomp?"var(--run)":"var(--dim)"); if(e.tagName==="circle") e.setAttribute("fill", pomp?"#123826":"#0a0f11"); }); $("m_p"+p).style.filter = pomp ? "drop-shadow(0 0 4px #3ddc9799)" : "none";
   }
   [["k3",v.klep3],["k4",v.klep4]].forEach(([id,o]) => $("k_"+id).querySelectorAll("path").forEach(e => e.setAttribute("stroke", o==null?"var(--dim)":o?"var(--run)":"var(--ink)")));
   setT("v_k3", v.klep3==null ? "–" : v.klep3 ? "open" : "dicht");
   setT("v_k4", v.klep4==null ? "–" : v.klep4 ? "route B" : "route A");
+  { const top=v.t5!=null?tcol(v.t5):"#5a3a34", bot=v.tWpIn!=null?tcol(v.tWpIn):"#1d3a4d"; $("vg0").setAttribute("stop-color",top); $("vg1").setAttribute("stop-color",top); $("vg2").setAttribute("stop-color",bot); $("vat").style.filter=`drop-shadow(0 0 6px ${top}66)`; }
   setT("v_t5", v.t5!=null ? nf(v.t5,0)+" °C" : "–"); setT("v_t5s", v.t5s!=null ? "set "+nf(v.t5s,0) : "set –");
   setT("v_plan", planTxt(v.planStart)); setT("v_plant", v.planTemp!=null && v.planStart ? "naar "+nf(v.planTemp,0)+" °C" : "");
   const wpRun = hz || (v.debiet||0) > 3, anyPump = on(v.pompW) || on(v.pompB);
-  const pipe = (id,t,flow,active=true) => { const p=$("p_"+id), f=$("f_"+id); p.style.stroke = active ? tcol(t) : "var(--pipe)"; p.classList.toggle("off",!active); f.classList.toggle("on", !!(flow && active)); };
+  const pipe = (id,t,flow,active=true) => { const p=$("p_"+id), f=$("f_"+id), c=active ? tcol(t) : "var(--pipe)"; p.style.stroke = c; p.style.filter = active && flow ? `drop-shadow(0 0 4px ${c})` : "none"; p.classList.toggle("off",!active); f.classList.toggle("on", !!(flow && active)); };
   pipe("uit", v.tWpUit, wpRun); pipe("in", v.tWpIn, wpRun);
   pipe("vatout", v.tAanW, anyPump && v.klep3!==false, v.klep3!==false);
   pipe("retvat", v.tRetW, anyPump && v.klep4!==false, v.klep4!==false);
@@ -304,7 +309,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.0.3 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.1.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
