@@ -16,7 +16,7 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
 body{background:radial-gradient(120% 60% at 50% 0%,#14242b 0%,#0a1114 70%) fixed,var(--bg)}
 @media (display-mode: standalone), (display-mode: fullscreen){html,body{height:100vh;height:100dvh;overflow:hidden}}
 body{font:13px/1.35 -apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
-#wrap{max-width:480px;width:100%;margin:0 auto;padding:8px;display:flex;flex-direction:column}
+#wrap{max-width:480px;width:100%;margin:0 auto;padding:6px 4px;display:flex;flex-direction:column}
 @media (display-mode: standalone), (display-mode: fullscreen){#wrap{height:100%}}
 .hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:0 0 6px;flex-shrink:0}
 .hdr b{font-size:15px;color:var(--val)}
@@ -28,7 +28,7 @@ body{font:13px/1.35 -apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex
 .kpi span{font-size:11px;color:var(--dim)}
 .kpi.warn b{color:var(--warn)}
 svg{display:block;width:100%;height:auto;max-height:100%;flex:1;min-height:0}
-@media (display-mode: standalone), (display-mode: fullscreen){body{box-sizing:border-box;padding-bottom:max(env(safe-area-inset-bottom),48px)}#wrap{box-sizing:border-box;flex:1;min-height:0;height:auto}svg{flex:1 1 0;height:0;min-height:120px}}
+@media (display-mode: standalone), (display-mode: fullscreen){body{box-sizing:border-box;padding-bottom:max(env(safe-area-inset-bottom),10px)}#wrap{box-sizing:border-box;flex:1;min-height:0;height:auto}svg{flex:1 1 0;height:0;min-height:120px}}
 svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 .l{font-size:11px;fill:var(--dim)}
 .h{font-size:13px;font-weight:700;fill:var(--val)}
@@ -56,7 +56,7 @@ html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:n
   <span id="src" hidden>laden…</span>
   <div class="kpis" id="kpis" style="display:none"></div>
   <svg id="mimic" viewBox="0 0 360 611" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
-  <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:10px 14px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="font:700 20px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
+  <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
   <div id="msg" hidden></div>
 </div>
 <script>
@@ -99,7 +99,7 @@ function build(){
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.3.0 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.3.1 · laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
   <text class="h" x="12" y="20">Sjakie</text>
@@ -322,7 +322,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.3.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.3.1 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
