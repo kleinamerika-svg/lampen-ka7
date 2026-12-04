@@ -46,10 +46,23 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 @keyframes fl{to{stroke-dashoffset:-28}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.flow.on{animation:none}}
-.kwh .sep{border-top:2px solid #5d6f78}.kwh .kop{color:var(--val);font-weight:700;font-size:12px}.kwh .kop .ti{stroke:var(--val)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:2px 6px;overflow:hidden;margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:none;border-bottom:1px solid #ffffff12;padding:3px 4px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}.kwh b:nth-child(4n){color:var(--run)}
+.kwh .sep{border-top:2px solid #5d6f78}.kwh .kop{color:var(--val);font-weight:700;font-size:12px}.kwh .kop .ti{stroke:var(--val)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:2px 6px;overflow:hidden;margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:none;border-bottom:1px solid #ffffff12;padding:3px 4px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}.kwh b.t{color:var(--run)}
 .alarms{display:flex;flex-wrap:wrap;gap:4px;margin:0;flex-shrink:1;min-width:0}.alarm{font-size:11px;line-height:1.3;padding:2px 6px;border-left:3px solid var(--warn);background:#2a2110;color:var(--warn)}.alarm.ok{border-color:var(--run);background:#10261c;color:var(--run)}
 #msg{color:var(--warn);font-size:12px;padding:4px 2px;flex-shrink:0}
 html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:none;height:100%;flex:1;min-height:0}html.wand svg{flex:1 1 0;height:0;min-height:120px}
+html.tab,html.tab body{height:100vh;height:100dvh;overflow:hidden}
+html.tab body{padding:0}
+html.tab #wrap{max-width:none;height:100%;display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-rows:1fr auto;gap:14px;padding:14px 16px}
+html.tab #mimic{grid-row:1/3;grid-column:1;height:100%;width:100%;max-height:none;min-height:0;flex:none}
+html.tab .l{font-size:13.5px}html.tab .h{font-size:18px}html.tab .v{font-size:15px}
+html.tab .big{font-size:44px}html.tab .big tspan{font-size:18px}
+html.tab .pipe{stroke-width:8}
+html.tab .kwh{grid-column:2;grid-row:1;width:auto!important;margin:0;align-self:stretch;grid-auto-rows:auto;align-content:stretch;font-size:13px;padding:12px 14px;border-radius:12px}
+html.tab .kwh>*{padding:6px 3px;display:flex;align-items:center;justify-content:flex-end;white-space:nowrap}html.tab .kwh>span{justify-content:flex-start}
+html.tab .kwh .kop{font-size:17px;padding-bottom:10px}html.tab .kwh b{font-size:16px}html.tab .kwh svg.ti{width:17px;height:17px;margin-right:8px}
+html.tab #prijstegel{grid-column:2;grid-row:2;width:auto!important;max-width:none!important;margin:0!important;flex-direction:column;align-items:flex-start!important;gap:4px;padding:16px 18px!important;border-radius:12px!important;font-size:15px!important}
+html.tab #pt{border-left:none!important;padding-left:0!important;font-size:40px!important;white-space:nowrap}
+html.tab #msg{position:fixed;left:16px;bottom:8px}
 </style>
 <script>if(/[?&]wand\b/.test(location.search))document.documentElement.classList.add("wand");</script>
 </head>
@@ -76,8 +89,14 @@ function tcol(t){
   return `rgb(${STOPS[STOPS.length-1][1]})`;
 }
 
+const DEFS = `<defs><symbol id="i-mod" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol><symbol id="i-comp" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 18h7"/></symbol><symbol id="i-heat" viewBox="0 0 24 24"><path d="M7 4c-2 3 2 5 0 8s2 5 0 8M12 4c-2 3 2 5 0 8s2 5 0 8M17 4c-2 3 2 5 0 8s2 5 0 8"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M10 6l-6 6 6 6"/></symbol><symbol id="i-delta" viewBox="0 0 24 24"><path d="M12 4L3 20h18z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3s1-3 0-7z"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></symbol><symbol id="i-bldg" viewBox="0 0 24 24"><path d="M2 10l10-6 10 6M4 9v11h16V9M7 13h10M7 16.5h10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3 3 7 3s7-1.3 7-3v-4"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V9M15 20v-5M20 20V5"/></symbol><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4302a"/><stop offset=".333" stop-color="#d4302a"/><stop offset=".6" stop-color="#f2c84b"/><stop id="vg2" offset="1" stop-color="#2bb3c0"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>`;
 const planTxt = p => { if(p==null||p==="") return "niet gepland"; const m=String(p).match(/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/); if(!m) return String(p); const d=new Date(+m[1],m[2]-1,+m[3]); const t=new Date(); t.setHours(0,0,0,0); const dd=Math.round((d-t)/864e5); return (dd===0?"vandaag ":dd===1?"morgen ":dd<0?m[3]+"-"+m[2]+" ":m[3]+"-"+m[2]+" ")+m[4]+":"+m[5]; };
+// tablet liggend (breed scherm): ander schema, zelfde ids
+const TAB = !document.documentElement.classList.contains("wand") && matchMedia("(min-width: 900px) and (orientation: landscape)").matches;
+if(TAB) document.documentElement.classList.add("tab");
+(function(){ const mq=matchMedia("(min-width: 900px) and (orientation: landscape)"); const h=()=>{ if(mq.matches!==TAB) location.reload(); }; mq.addEventListener ? mq.addEventListener("change",h) : mq.addListener(h); })();
 function build(){
+  if(TAB) return buildTab();
   const P = (id,d) => `<path id="p_${id}" class="pipe" d="${d}"/><path id="f_${id}" class="flow" d="${d}"/>`;
   const tag = (x,y,id,lbl,w=50) => `<text class="l" x="${x}" y="${y-4}">${lbl}</text><rect class="tag" x="${x}" y="${y}" width="${w}" height="20" rx="6"/><text class="v" id="v_${id}" x="${x+w-5}" y="${y+15}" text-anchor="end">–</text>`;
   const valve = (id,x,y,rot) => `<g id="k_${id}" transform="translate(${x},${y}) rotate(${rot||0})"><path d="M-10,-7 L10,7 L10,-7 L-10,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>`;
@@ -92,7 +111,7 @@ function build(){
     <g id="sp_${k}"></g>
     ${row(x,538,"Aanvoer","v_"+k+"aan","heat")}${row(x,556,"Retour","v_"+k+"ret","back")}${row(x,574,"ΔT vloer","v_"+k+"dt","delta")}${row(x,592,"Warmte","v_"+k+"q","flame")}`;
   $("mimic").innerHTML = `
-  <defs><symbol id="i-mod" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol><symbol id="i-comp" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 18h7"/></symbol><symbol id="i-heat" viewBox="0 0 24 24"><path d="M7 4c-2 3 2 5 0 8s2 5 0 8M12 4c-2 3 2 5 0 8s2 5 0 8M17 4c-2 3 2 5 0 8s2 5 0 8"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M10 6l-6 6 6 6"/></symbol><symbol id="i-delta" viewBox="0 0 24 24"><path d="M12 4L3 20h18z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3s1-3 0-7z"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></symbol><symbol id="i-bldg" viewBox="0 0 24 24"><path d="M2 10l10-6 10 6M4 9v11h16V9M7 13h10M7 16.5h10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3 3 7 3s7-1.3 7-3v-4"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V9M15 20v-5M20 20V5"/></symbol><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4302a"/><stop offset=".333" stop-color="#d4302a"/><stop offset=".6" stop-color="#f2c84b"/><stop id="vg2" offset="1" stop-color="#2bb3c0"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>
+  ${DEFS}
   ${P("retvat","M180,396 L180,280 L232,280")}
   <path id="p_koel" d="M216,126 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
   <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
@@ -103,7 +122,7 @@ function build(){
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.4.0 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
   <text class="h" x="12" y="20">Sjakie</text>
@@ -141,6 +160,51 @@ function build(){
   ${pump("pw",154,414)}${pump("pb",210,414)}`;
 }
 
+function buildTab(){
+  const P = (id,d) => `<path id="p_${id}" class="pipe" d="${d}"/><path id="f_${id}" class="flow" d="${d}"/>`;
+  const I = (n,x,y,sz=14) => `<use href="#i-${n}" class="ic" x="${x}" y="${y-sz+3}" width="${sz}" height="${sz}"/>`;
+  const row = (x,y,w,ic,l,id,sep=true) => `${I(ic,x,y)}<text class="l" x="${x+21}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+w}" y="${y}" text-anchor="end">–</text>`+(sep?`<line class="sepl" x1="${x}" y1="${y+8}" x2="${x+w}" y2="${y+8}"/>`:"");
+  const tag = (x,y,id,l) => `<text class="l" x="${x}" y="${y-6}">${l}</text><rect class="tag" x="${x}" y="${y}" width="58" height="24" rx="8"/><text class="v" id="v_${id}" x="${x+52}" y="${y+17}" text-anchor="end">–</text>`;
+  const v3 = (id,x,y) => `<g id="k_${id}" transform="translate(${x},${y}) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.6"/></g>`;
+  const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(180)"><circle r="13" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/><path d="M-6,-10 L10,0 L-6,10" fill="none" stroke="var(--ink)" stroke-width="1.9"/></g>`;
+  const bld = (k,y,name,flow) => `<rect class="box" id="box_${k}" x="520" y="${y}" width="276" height="340" rx="12"/>
+    <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="534" y="${y+12}" width="19" height="19"/><text class="h" x="560" y="${y+28}">${name}</text><text class="l" x="784" y="${y+28}" text-anchor="end">${flow} l/min</text>
+    <text class="big" id="v_${k}kamer" x="534" y="${y+76}">–</text><text class="l" id="v_${k}rv" x="534" y="${y+97}">kamer</text>
+    ${[0,6,12,18,24].map(h=>`<line x1="${534+h/24*220}" y1="${y+112}" x2="${534+h/24*220}" y2="${y+204}" stroke="#ffffff10"/><text x="${534+h/24*220}" y="${y+217}" text-anchor="middle" class="l" style="font-size:10px">${String(h).padStart(2,"0")}</text>`).join("")}
+    <g id="sp_${k}"></g>
+    ${row(534,y+246,250,"heat","Aanvoer","v_"+k+"aan")}${row(534,y+272,250,"back","Retour","v_"+k+"ret")}${row(534,y+298,250,"delta","ΔT vloer","v_"+k+"dt")}${row(534,y+324,250,"flame","Warmte","v_"+k+"q",false)}`;
+  $("mimic").setAttribute("viewBox","0 -16 800 706");
+  $("mimic").innerHTML = `${DEFS}
+  <path id="p_koel" d="M268,141 L268,18 L440,18 L440,141" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
+  <path id="p_routeA" d="M400,651 L400,560 L270,560 L270,339" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
+  ${P("uit","M230,150 L300,150")}${P("in","M300,330 L230,330")}
+  ${P("vatout","M380,150 L460,150")}${P("aanW","M460,150 L460,80 L520,80")}${P("aanB","M460,150 L460,430 L520,430")}
+  ${P("retW","M520,300 L490,300 L490,660")}${P("retB","M520,640 L490,640")}${P("retvat","M490,660 L340,660 L340,420")}
+  <text class="l" id="v_live" x="796" y="-4" text-anchor="end" style="font-size:11px">laden…</text>
+  <rect class="box" x="4" y="4" width="226" height="330" rx="12"/><text class="h" x="16" y="30">Sjakie</text>
+  <g transform="translate(208,24)"><circle r="12" fill="none" stroke="var(--line)" stroke-width="1.6"/><g id="fan"><path d="M0,0 L0,-9 A9,9 0 0 1 7.5,-5 Z M0,0 L8,4.5 A9,9 0 0 1 0,9 Z M0,0 L-8,4.5 A9,9 0 0 1 -7.5,-5 Z" fill="var(--dim)"/></g></g>
+  ${[["Elektrisch","pel","kW","#ffb020"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#3ddc97"]].map(([l,id,u,c],i)=>`<rect x="${14+i*70}" y="44" width="66" height="66" rx="9" fill="#0c1418" stroke="#2c3d45"/><text x="${47+i*70}" y="61" text-anchor="middle" class="l" style="font-size:11px;fill:${c}">${l}</text><text id="v_${id}" x="${47+i*70}" y="87" text-anchor="middle" style="font:700 22px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${47+i*70}" y="102" text-anchor="middle" class="l" style="font-size:10px">${u}</text>`).join("")}
+  ${I("mod",14,140)}<text class="l" x="35" y="140">Modus</text><rect id="r_modus" x="118" y="124" width="100" height="22" rx="11" fill="#0c1418" stroke="var(--line)" stroke-width="1.2"/>
+  <circle id="c_modus" cx="129" cy="135" r="3" fill="var(--run)"/><text id="v_modus" x="137" y="139.5" style="font:600 12px -apple-system,Roboto,sans-serif">–</text>
+  ${[["Compressor","hz","comp"],["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="14" y1="${158+i*32}" x2="218" y2="${158+i*32}"/>`+row(14,180+i*32,204,ic,l,"v_"+id,false)).join("")}
+  <line class="sepl" x1="14" y1="286" x2="218" y2="286"/>${I("check",14,314)}<text class="l" x="35" y="314">Status</text><circle id="c_stat" cx="192" cy="309" r="5" fill="var(--dim)"/><text class="v" id="v_stat" x="218" y="314" text-anchor="end">–</text>
+  ${tag(236,104,"wpuit","T uit")}${tag(236,284,"wpin","T in")}
+  <rect id="vat" x="300" y="40" width="80" height="380" rx="38" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.5"/><rect x="302" y="42" width="76" height="376" rx="36" fill="url(#vgl)" pointer-events="none"/>
+  <text class="l" x="340" y="82" text-anchor="middle" style="fill:#e8eef0;font-size:13px">SWW</text><text class="v" id="v_t5" x="340" y="108" text-anchor="middle" style="font:700 24px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="340" y="126" text-anchor="middle" style="fill:#e8eef0">set –</text>
+  ${v3("kv",268,150)}
+  <g id="k_k3" transform="translate(420,150)"><path d="M-12,-9 L12,9 L12,-9 L-12,9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/></g>
+  ${v3("k4",400,660)}
+  ${pump("pw",506,300)}${pump("pb",506,640)}
+  <rect class="box" x="4" y="348" width="226" height="226" rx="12"/><text class="h" x="16" y="374">Buiten</text><text class="v" id="v_buiten" x="218" y="374" text-anchor="end" style="font-size:19px">–</text>
+  <g transform="translate(62,436) scale(1.6)"><circle r="20" fill="#0c1418" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
+    <text y="-22.5" text-anchor="middle" class="l" style="font-size:6px">N</text><text x="23" y="2" class="l" style="font-size:6px">O</text><text y="28.5" text-anchor="middle" class="l" style="font-size:6px">Z</text><text x="-28" y="2" class="l" style="font-size:6px">W</text>
+    <g id="windpijl" style="display:none"><path d="M0,-17 L4.5,-6 L0,-9 L-4.5,-6 Z M0,-9 L0,15" fill="var(--run)" stroke="var(--run)" stroke-width="1.4" stroke-linejoin="round"/></g></g>
+  ${I("wind",162,414)}<text class="l" x="218" y="414" text-anchor="end">Wind</text><text class="v" id="v_wind" x="218" y="438" text-anchor="end" style="font-size:18px">–</text><text class="l" id="v_windr" x="218" y="456" text-anchor="end">–</text>
+  ${row(14,504,204,"therm","Airwell T4","v_t4")}${row(14,530,204,"cloud","Bewolking","v_cloud")}${row(14,556,204,"sun","Zon ramen","v_zon",false)}
+  <rect class="box" x="4" y="588" width="226" height="96" rx="12"/>${I("cal",16,616)}<text class="l" x="38" y="616">Boilerrun</text><text class="v" id="v_plan" x="16" y="644" style="font-size:17px">–</text><text class="l" id="v_plant" x="16" y="668">–</text>
+  ${bld("w",4,"Woning",10)}${bld("b",352,"Bijgebouw",9)}`;
+}
+
 const setT = (id,t) => { const e=$(id); if(e) e.textContent = t; };
 // all-in prijs zoals Tibber: (kale beursprijs + energiebelasting/inkoopvergoeding) x btw. Gekalibreerd op Tibber 3 dec 2026.
 const allIn = p => p==null ? null : (p + 0.11) * 1.21;
@@ -168,11 +232,11 @@ window.loadSpark=loadSpark; window.getSP=()=>SP;
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
 function render(s){
   const v = s.v || {}, on = x => x === true;
-  const SPk = v.spark || SP; drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 22, "l"); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 22, "l");
+  const SPk = v.spark || SP; if(TAB){ drawSpark("sp_w", SPk&&SPk.w, 534, 116, 250, 88, "l"); drawSpark("sp_b", SPk&&SPk.b, 534, 464, 250, 88, "l"); } else { drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 22, "l"); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 22, "l"); }
   const hz = (v.compHz||0) > 0;
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
-    $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), ti=n=>`<svg class="ti"><use href="#i-${n}"/></svg>`, r=(l,a,fm,s="")=>`<span class="${s}">${ti(/€/.test(l)?"coins":"cal")}${l}</span>`+[a[1],a[2],a[0]].map(x=>`<b class="${s}">${fm(x)}</b>`).join(""), z=[null,null,null];
-      return `<span class="kop">${ti("bars")}Energieverbruik</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
+    $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), ti=n=>`<svg class="ti"><use href="#i-${n}"/></svg>`, r=(l,a,fm,s="")=>`<span class="${s}">${ti(/€/.test(l)?"coins":"cal")}${l}</span>`+[a[1],a[2],a[0]].map((x,i)=>`<b class="${s}${i===2?" t":""}">${fm(x)}</b>`).join(""), z=[null,null,null];
+      return (TAB ? `<span class="kop" style="grid-column:1/-1">${ti("bars")}Energieverbruik Sjakie</span><span></span><i>SWW</i><i>verw.</i><i>totaal</i>` : `<span class="kop">${ti("bars")}Energieverbruik</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`)+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
   const al = [], sh = [], A = (l,s) => { al.push(l); sh.push(s); };
   if(v.modbusOk===false) A("Modbus weg: herstart Modbus-app","Modbus weg");
   if(v.tAanW!=null && v.tAanW>33) A("Vloeraanvoer woning > 33 °C","Vloer > 33°");
@@ -191,7 +255,7 @@ function render(s){
     se.style.fill = ok ? "var(--run)" : "var(--warn)"; $("c_stat").setAttribute("fill", ok ? "var(--run)" : "var(--warn)");
     se.removeAttribute("textLength"); let w=0; try{ w=se.getComputedTextLength(); }catch(e){}
     if(w>76){ se.setAttribute("textLength",76); se.setAttribute("lengthAdjust","spacingAndGlyphs"); w=76; }
-    $("c_stat").setAttribute("cx", w>0 ? 138-w-7 : 128);
+    const SX = TAB ? 218 : 138; $("c_stat").setAttribute("cx", w>0 ? SX-w-(TAB?9:7) : SX-10);
     let tt=se.querySelector("title"); if(!tt){ tt=document.createElementNS("http://www.w3.org/2000/svg","title"); } tt.textContent = ok ? "Geen afwijkingen" : al.join("\n"); se.appendChild(tt); }
   const mode = v.defrost ? "Ontdooien" : (v.modus || "–");
   const qW = on(v.pompW) && v.tAanW!=null && v.tRetW!=null ? 10/60*4.18*(v.tAanW-v.tRetW) : null;
@@ -325,9 +389,9 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 </script>
 <script>
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
-(function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; const m=g.getScreenCTM(); if(!m) return;
+(function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.4.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.0.0 tablet · ":"v3.0.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
