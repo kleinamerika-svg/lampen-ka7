@@ -39,7 +39,7 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 .tag{fill:#0c1418;stroke:#3a4d56}
 .pipe{fill:none;stroke-width:6;transition:stroke .6s;stroke-linecap:round;stroke-linejoin:round;stroke:var(--pipe)}
 .flow{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:#ffffffd0;stroke-dasharray:4 10;opacity:0}
-.flow.on{opacity:1;animation:fl 1.6s linear infinite}
+.flow.on{opacity:0}
 .off{opacity:.35}
 @keyframes fl{to{stroke-dashoffset:-28}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -56,7 +56,7 @@ html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:n
   <span id="src" hidden>laden…</span>
   <div class="kpis" id="kpis" style="display:none"></div>
   <svg id="mimic" viewBox="0 0 360 611" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
-  <div class="kwh" id="kwh"></div>
+  <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:8px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:10px 14px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="font:700 20px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
   <div id="msg" hidden></div>
 </div>
 <script>
@@ -99,21 +99,22 @@ function build(){
   ${P("aanB","M330,372 L330,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
-  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.2.1 · laden…</text>
+  <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">v2.3.0 · laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
   <text class="h" x="12" y="20">Sjakie</text>
   <g transform="translate(130,15)"><circle r="10" fill="none" stroke="var(--line)" stroke-width="1.6"/><g id="fan"><path d="M0,0 L0,-8 A8,8 0 0 1 6.5,-4.5 Z M0,0 L7,4 A8,8 0 0 1 0,8 Z M0,0 L-7,4 A8,8 0 0 1 -6.5,-4.5 Z" fill="var(--dim)"/></g></g>
-  <rect id="r_modus" x="12" y="30" width="126" height="24" rx="12" fill="#0c1418" stroke="var(--line)" stroke-width="1.4"/>
-  <text id="v_modus" x="75" y="47" text-anchor="middle" class="v">–</text>
-  ${[["Compressor","hz"],["Elektrisch","pel"],["Warmte","pth"],["COP","cop"],["Debiet","deb"],["Setpoint","setp"],["Regeling","curve"]].map(([l,id],i)=>`<text class="l" x="12" y="${78+i*21}">${l}</text><text class="v" id="v_${id}" x="138" y="${78+i*21}" text-anchor="end">–</text>`).join("")}
+  <text class="l" x="12" y="99">Modus</text><rect id="r_modus" x="54" y="86" width="84" height="18" rx="9" fill="#0c1418" stroke="var(--line)" stroke-width="1.2"/>
+  <circle id="c_modus" cx="65" cy="95" r="3" fill="var(--run)"/><text id="v_modus" x="101" y="99" text-anchor="middle" style="font:600 11px -apple-system,Roboto,sans-serif">–</text>
+  ${[["Elektrisch","pel","kW","#ffb020"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#3ddc97"]].map(([l,id,u,c],i)=>`<rect x="${10+i*44}" y="30" width="42" height="44" rx="7" fill="#0c1418" stroke="#2c3d45"/><text x="${31+i*44}" y="43" text-anchor="middle" class="l" style="font-size:8.5px;fill:${c}">${l}</text><text id="v_${id}" x="${31+i*44}" y="61" text-anchor="middle" style="font:700 14px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${31+i*44}" y="70" text-anchor="middle" class="l" style="font-size:7.5px">${u}</text>`).join("")}
+  ${[["Compressor","hz"],["Debiet","deb"],["Setpoint","setp"],["Regeling","curve"]].map(([l,id],i)=>`<text class="l" x="12" y="${125+i*24}">${l}</text><text class="v" id="v_${id}" x="138" y="${125+i*24}" text-anchor="end">–</text>`).join("")}
   <text class="l" x="12" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
   ${tag(154,104,"wpuit","T uit")}
   ${tag(154,208,"wpin","T in")}
   <!-- vat -->
   <rect id="vat" x="232" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.4"/>
   <rect x="234" y="58" width="64" height="232" rx="28" fill="url(#vgl)" pointer-events="none"/>
-  <text class="l" x="266" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="v" id="v_t5" x="266" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="266" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
+    <text class="l" x="266" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="v" id="v_t5" x="266" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="266" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
   <rect class="box" x="226" y="298" width="104" height="64" rx="9"/>
   <text class="l" x="232" y="313">Boilerrun</text><text class="v" id="v_plan" x="232" y="332" style="font-size:12px">–</text><text class="l" id="v_plant" x="232" y="351">–</text>
   ${valve("k3",338,170,90)}
@@ -167,7 +168,7 @@ function render(s){
   const hz = (v.compHz||0) > 0;
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
     $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), r=(l,a,fm,s="")=>`<span class="${s}">${l}</span>`+[a[1],a[2],a[0]].map(x=>`<b class="${s}">${fm(x)}</b>`).join(""), z=[null,null,null];
-      return `<span>WP</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e)+`<span>prijs nu</span><b style="grid-column:span 3">${v.prijs!=null?"€ "+nf(allIn(v.prijs),2)+" /kWh":"–"}</b>`; })(); }
+      return `<span>WP</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
   const al = [], sh = [], A = (l,s) => { al.push(l); sh.push(s); };
   if(v.modbusOk===false) A("Modbus weg: herstart Modbus-app","Modbus weg");
   if(v.tAanW!=null && v.tAanW>33) A("Vloeraanvoer woning > 33 °C","Vloer > 33°");
@@ -193,14 +194,14 @@ function render(s){
   const qB = on(v.pompB) && v.tAanB!=null && v.tRetB!=null ? 9/60*4.18*(v.tAanB-v.tRetB) : null;
   const k = [[hz?mode:(v.modus||"–"),"WP",v.defrost],[v.pTh!=null?nf(v.pTh,1)+" kW":"–","warmte"],[v.cop!=null&&hz?nf(v.cop,1):"–","COP"],[v.prijs!=null?"€"+nf(allIn(v.prijs),2):"–","prijs/kWh"]];
   $("kpis").innerHTML = k.map(([b,l,w]) => `<div class="kpi${w?" warn":""}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
-  setT("v_modus", mode.toUpperCase());
+  setT("v_modus", mode.charAt(0).toUpperCase()+mode.slice(1).toLowerCase()); $("c_modus").setAttribute("fill", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--dim)");
   $("r_modus").setAttribute("stroke", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--line)"); $("r_modus").setAttribute("fill", v.defrost ? "#2a2110" : hz ? "#0f2a20" : "#0c1418");
   $("r_modus").style.filter = v.defrost ? "drop-shadow(0 0 4px #ffb02088)" : hz ? "drop-shadow(0 0 4px #3ddc9788)" : "none";
   $("v_modus").style.fill = v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--val)";
   $("fan").style.transformOrigin = "0 0"; $("fan").style.animation = hz ? "spin 1s linear infinite" : "none";
   setT("v_hz", v.compHz!=null ? nf(v.compHz,0)+" Hz" : "–");
-  setT("v_pel", v.pEl!=null ? nf(v.pEl/1000,2)+" kW" : "–");
-  setT("v_pth", v.pTh!=null ? nf(v.pTh,2)+" kW" : "–");
+  setT("v_pel", v.pEl!=null ? nf(v.pEl/1000,2) : "–");
+  setT("v_pth", v.pTh!=null ? nf(v.pTh,2) : "–");
   setT("v_cop", v.cop!=null && hz ? nf(v.cop,2) : "–");
   setT("v_deb", v.debiet!=null ? nf(v.debiet,1)+" l/m" : "–");
   setT("v_setp", v.setp!=null ? nf(v.setp,0)+" °C" : "–");
@@ -240,6 +241,14 @@ function render(s){
   $("p_routeA").setAttribute("opacity", v.klep4===false ? "1" : ".45");
   $("p_koel").setAttribute("opacity", koel ? "1" : ".45"); $("p_koel").style.stroke = koel ? tcol(v.tWpUit) : "var(--pipe)";
   $("k_kv").querySelectorAll("path").forEach(e => e.setAttribute("stroke", v.modus==null ? "var(--dim)" : koel ? "var(--ink)" : "var(--run)"));
+  setT("pt", v.prijs!=null ? "€ "+nf(allIn(v.prijs),2)+" /kWh" : "–");
+  window.__pijlen = () => { document.querySelectorAll(".pijlen").forEach(e=>e.remove());
+    document.querySelectorAll("path.flow.on").forEach(f=>{ const L=f.getTotalLength(), g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pijlen");
+      for(let d=1+(window.__fase||0); d<L-3; d+=16){ const a=f.getPointAtLength(d), b=f.getPointAtLength(Math.min(L,d+1)); const ang=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+        g.insertAdjacentHTML("beforeend",`<path d="M-2,-2.6 L1.4,0 L-2,2.6" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(${a.x.toFixed(1)},${a.y.toFixed(1)}) rotate(${ang.toFixed(0)})"/>`); }
+      f.parentNode.insertBefore(g,f.nextSibling); }); };
+  if(!window.__pijlTimer && !matchMedia("(prefers-reduced-motion: reduce)").matches) window.__pijlTimer=setInterval(()=>{ if(document.hidden) return; window.__fase=((window.__fase||0)+1)%16; window.__pijlen(); },110);
+  window.__pijlen();
   const sEl = $("src"); sEl.textContent = "live · " + hhmm(s.ts); sEl.className = "live";
 }
 
@@ -312,8 +321,8 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 <script>
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; const m=g.getScreenCTM(); if(!m) return;
-  k.style.width=Math.round(352*m.a)+"px"; }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.2.1 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+  k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent="v2.3.0 · "+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
