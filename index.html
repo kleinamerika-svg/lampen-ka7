@@ -30,6 +30,11 @@ body{background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.38)),url(achtergrond
 .naam{position:absolute;text-shadow:0 1px 3px #000,0 0 8px #000;white-space:nowrap;color:#d1d1d6;font-weight:500;transform:translateX(-50%);text-align:center}
 .naam.on{color:var(--ink)}
 .bol.bezig{animation:puls 1s ease-in-out infinite}@keyframes puls{50%{opacity:.6}}
+#uit{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(max(10px,env(safe-area-inset-bottom)) + 42px);display:flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:26px;border:1.5px solid #ff453a;background:rgba(80,10,10,.82);color:#fff;font:600 15px -apple-system,Roboto,sans-serif;
+  box-shadow:0 4px 18px rgba(0,0,0,.5);cursor:pointer;z-index:3;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#uit svg{width:18px;height:18px;fill:none;stroke:#ff453a;stroke-width:2.2;stroke-linecap:round}
+#uit:active{transform:translateX(-50%) scale(.95)}#uit.bezig{opacity:.6}
 #st{position:fixed;left:0;right:0;bottom:max(10px,env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:11px}
 #toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);background:#2c2c2e;color:var(--ink);padding:8px 14px;border-radius:16px;opacity:0;transition:opacity .3s;font-size:13px}
 #toast.zie{opacity:1}
@@ -52,7 +57,7 @@ body{background:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.38)),url(achtergrond
 #code.zie{display:flex}#code input{font-size:18px;padding:10px 14px;border-radius:12px;border:1px solid #3a3a3c;background:#1c1c1e;color:#fff;width:min(320px,90vw)}
 #code button{font-size:16px;padding:10px 22px;border-radius:12px;border:0;background:#ffd60a;color:#000;font-weight:600}
 #code p{color:#8e8e93;max-width:320px}</style></head><body>
-<div id="pag"><div class="veld"></div><div class="veld"></div></div><div id="stip"><i class="ja"></i><i></i></div><div id="st">laden…</div><div id="toast"></div>
+<div id="pag"><div class="veld"></div><div class="veld"></div></div><div id="stip"><i class="ja"></i><i></i></div><button id="uit" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Alles beneden uit</button><div id="st">laden…</div><div id="toast"></div>
 <div id="schuif"><b id="sn"></b><div id="baan"><div id="vul"></div></div><span id="sp"></span><button id="verp"></button><small>Tik ernaast om te sluiten</small></div>
 <div id="code"><b>Lampen</b><p>Vul de schakelcode in die je van Rik hebt gekregen. Je hoeft dit maar één keer te doen.</p>
 <input id="ci" type="password" autocomplete="off" placeholder="schakelcode"><button id="cb">Opslaan</button></div>
@@ -106,7 +111,7 @@ function tekenVeld(veld,lijst){
   veld.innerHTML="";
   if(!lijst.length){ const n=document.createElement("div"); n.className="naam"; n.style.cssText="left:50%;top:45%;font-size:14px;white-space:normal;width:80%";
     n.textContent="Geen lampen op deze pagina. Houd een lamp vast om hem hierheen te verplaatsen."; veld.append(n); return; }
-  const W=innerWidth,H=innerHeight-60;
+  const W=innerWidth,H=innerHeight-120;
   const pos=lijst.map((l,i)=>{ const [q,r]=PLEK[Math.min(i,PLEK.length-1)]; return {l,q,r}; });
   const ringOf=p=>Math.max(Math.abs(p.q),Math.abs(p.r),Math.abs(-p.q-p.r));
   const fac=r=>r===0?1.32:r===1?0.98:0.78;
@@ -208,6 +213,29 @@ async function dim(l,v){
   if(ok){ delete wacht[l.k]; return; }
   controleer(l.k,x=>typeof x.dim==="number"&&Math.abs(x.dim-v)<=0.06,"Dimmen lukt niet");
 }
+
+// Knop "Alles beneden uit": alle lampen van de begane grond (Homey-zone Begane grond) uitzetten via dezelfde /lamp-route.
+const BENEDEN=["eettafel","keuken","wkGroep1","wkGroep2","wandlampen","ekGroep1","ekGroep2","hal","trap","toiletBeneden","berging"];
+document.getElementById("uit").onclick=async()=>{
+  if(!code){ vraagCode(); return; }
+  const knop=document.getElementById("uit"); if(knop.classList.contains("bezig")) return;
+  const doel=BENEDEN.filter(k=>LK[k]&&(!Object.keys(bekend).length||bekend[k]));
+  const aan=doel.filter(k=>st[k]);
+  if(!aan.length){ toast("Beneden is alles al uit"); return; }
+  if(navigator.vibrate) navigator.vibrate(15);
+  knop.classList.add("bezig");
+  for(const k of aan){ st[k]=false; wacht[k]=Date.now(); } toon();
+  // na elkaar, zodat de Homey-cloud niet te veel verzoeken tegelijk krijgt
+  for(const k of aan){
+    try{ const r=await fetch(APP+"/lamp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({k,aan:false,code})});
+      if(!r.ok){ const x=await r.text(); if(/toegang/.test(x)){ knop.classList.remove("bezig"); vraagCode(); return; } } }catch(e){}
+  }
+  knop.classList.remove("bezig");
+  // stand nalezen; groepen melden soms traag
+  setTimeout(async()=>{ for(const k of aan) delete wacht[k]; await lees(); const nog=aan.filter(k=>st[k]);
+    if(nog.length) setTimeout(async()=>{ await lees(); const n2=aan.filter(k=>st[k]); if(n2.length) toast("Nog aan: "+n2.map(k=>LK[k].naam).join(", ")); },6000);
+  },4000);
+};
 addEventListener("resize",teken); teken(); lees(); setInterval(()=>{ if(document.visibilityState==="visible") lees(); },15e3);
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") lees(); });
 if("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(()=>{});
