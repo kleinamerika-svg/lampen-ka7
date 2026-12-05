@@ -346,7 +346,8 @@ function render(s){
       f.parentNode.insertBefore(g,f.nextSibling); }); };
   if(!window.__pijlTimer && !matchMedia("(prefers-reduced-motion: reduce)").matches) window.__pijlTimer=setInterval(()=>{ if(document.hidden) return; window.__fase=((window.__fase||0)+1)%16; window.__pijlen(); },110);
   window.__pijlen();
-  const sEl = $("src"); window.__laatst = Date.now(); window.__ts = s.ts; sEl.textContent = "live · " + hhmm(s.ts); sEl.className = "live";
+  const sEl = $("src"); window.__ts = s.ts; const oud = !s.ts || Math.abs(Date.now()-s.ts) > 180000; if(!oud) window.__laatst = Date.now();
+  sEl.textContent = (oud ? "verouderd · " : "live · ") + hhmm(s.ts); sEl.className = oud ? "oud" : "live";
 }
 
 function onHomeyReady(Homey){
@@ -366,7 +367,8 @@ function onHomeyReady(Homey){
   let vorig=Date.now(); const nu=()=>{ if(document.hidden || Date.now()-vorig<5000) return; vorig=Date.now(); load(); };
   document.addEventListener("visibilitychange",nu); addEventListener("pageshow",nu); addEventListener("focus",nu); addEventListener("online",nu);
   // geen "live" tonen als de laatste geslaagde verversing ouder is dan 3 minuten
-  setInterval(()=>{ const e=$("src"); if(window.__laatst && Date.now()-window.__laatst>180000 && e.className==="live"){ e.textContent="verouderd · "+hhmm(window.__ts); e.className="oud"; } },15000);
+  setInterval(()=>{ const e=$("src"); if(e.className==="oud" && document.visibilityState==="visible" && Date.now()-vorig>10000){ vorig=Date.now(); load(); }
+    if(window.__ts && Date.now()-window.__ts>180000 && e.className==="live"){ e.textContent="verouderd · "+hhmm(window.__ts); e.className="oud"; } },15000);
   new ResizeObserver(() => fit()).observe($("wrap"));
 }
 window.onHomeyReady = onHomeyReady;
@@ -392,7 +394,7 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 let code=ls.get("schakelcode");
 async function state(){
   const ac=new AbortController(), to=setTimeout(()=>ac.abort(),15000);
-  let r; try{ r=await fetch(APP+"/procesbeeld?code="+encodeURIComponent(code),{cache:"no-store",signal:ac.signal}); } catch(e){ throw new Error("Failed to fetch (geen antwoord)"); } finally{ clearTimeout(to); }
+  let r; try{ r=await fetch(APP+"/procesbeeld?code="+encodeURIComponent(code)+"&t="+Date.now(),{cache:"no-store",signal:ac.signal}); } catch(e){ throw new Error("Failed to fetch (geen antwoord)"); } finally{ clearTimeout(to); }
   if(r.status===400||r.status===401||r.status===403){ vraagCode(); throw new Error("code onjuist"); }
   if(!r.ok) throw new Error("HTTP "+r.status);
   return r.json();
@@ -491,7 +493,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.3.2 tablet · ":"v3.3.2 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.3.3 tablet · ":"v3.3.3 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
