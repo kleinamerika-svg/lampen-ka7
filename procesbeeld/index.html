@@ -53,6 +53,14 @@ html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:n
 
 #logpag{display:none;flex-direction:column;min-height:0;flex:1;overflow:auto;padding:8px 8px 70px;max-width:760px;width:100%;margin:0 auto}
 html.log #wrap,html.bench #wrap{display:none!important}html.log #logpag{display:flex}html.bench #benchpag{display:flex}
+#spsheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:60}#spsheet.open{display:flex}
+#spsheet .sh{width:100%;max-width:480px;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:20px 20px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));color:var(--val);font-family:-apple-system,Roboto,sans-serif}
+#spsheet .grip{width:40px;height:4px;border-radius:2px;background:#ffffff30;margin:0 auto 14px}#spsheet .kop{display:flex;justify-content:space-between;align-items:baseline}#spsheet .kop b{font-size:20px}#spsheet .kop span,#spsheet .lbl,#spsheet .gr{color:var(--dim);font-size:13px}
+#spsheet .lbl{margin:14px 0 4px;text-align:center}#spsheet .knop{display:flex;align-items:center;justify-content:center;gap:28px;margin:6px 0 14px}
+#spsheet .knop button{width:64px;height:64px;border-radius:50%;border:2px solid #3a4d56;background:#0c1418;font-size:34px;color:var(--val);line-height:1}#spsheet .knop button:disabled{color:var(--dim);opacity:.6}
+#sp_waarde{font:700 52px -apple-system,Roboto,sans-serif;color:#ffd27a;min-width:130px;text-align:center}#spsheet .gr{display:flex;justify-content:space-between;margin:0 6px;font-size:12px}
+#spsheet .info{margin-top:16px;padding:10px 12px;border-radius:12px;background:#2a2414;color:#ffd27a;font-size:13px;line-height:1.4}#spsheet .info:empty{display:none}
+#spsheet .dicht{display:block;margin:12px auto 0;background:none;border:0;color:var(--dim);font-size:14px;padding:8px 20px}
 #benchpag{display:none;flex-direction:column;min-height:0;flex:1;overflow:auto;padding:8px 8px 96px;max-width:760px;width:100%;margin:0 auto}
 #benchpag .top{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}#benchpag .top b{font-size:18px;color:var(--val)}#benchpag .top small{color:var(--dim);font-size:11px}
 #benchpag .k{background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:12px;padding:12px;margin-bottom:10px}#benchpag h3{margin:0 0 8px;font-size:14px;color:var(--val)}
@@ -134,6 +142,7 @@ function build(){
   const bld = (k,x,name,flow) => `<rect class="box" id="box_${k}" x="${x}" y="432" width="168" height="177" rx="9"/>
     <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="${x+8}" y="439" width="14" height="14"/><text class="h" x="${x+27}" y="450">${name}</text><text class="l" x="${x+160}" y="450" text-anchor="end">${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="${x+8}" y="482">–</text><text class="l" id="v_${k}rv" x="${x+8}" y="497">kamer</text>
+    <text class="l" x="${x+160}" y="466" text-anchor="end" style="font-size:9px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="${x+110}" y="471" width="50" height="22" rx="11" fill="#2a2414" stroke="#ffd27a" stroke-opacity=".7"/><text id="v_${k}streef" x="${x+135}" y="486" text-anchor="middle" style="font:700 12.5px -apple-system,Roboto,sans-serif;fill:#ffd27a">–</text></g>
     <g id="sp_${k}"></g>
     ${row(x,538,"Aanvoer","v_"+k+"aan","heat")}${row(x,556,"Retour","v_"+k+"ret","back")}${row(x,574,"ΔT vloer","v_"+k+"dt","delta")}${row(x,592,"Warmte","v_"+k+"q","flame")}`;
   $("mimic").innerHTML = `
@@ -197,6 +206,7 @@ function buildTab(){
     <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="534" y="${y+12}" width="19" height="19"/><text class="h" x="560" y="${y+28}">${name}</text><text class="l" x="784" y="${y+28}" text-anchor="end">${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="534" y="${y+76}">–</text><text class="l" id="v_${k}rv" x="534" y="${y+97}">kamer</text>
     ${[0,6,12,18,24].map(h=>`<line x1="${534+h/24*220}" y1="${y+112}" x2="${534+h/24*220}" y2="${y+204}" stroke="#ffffff10"/><text x="${534+h/24*220}" y="${y+217}" text-anchor="middle" class="l" style="font-size:10px">${String(h).padStart(2,"0")}</text>`).join("")}
+    <text class="l" x="784" y="${y+50}" text-anchor="end" style="font-size:11px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="700" y="${y+58}" width="84" height="34" rx="17" fill="#2a2414" stroke="#ffd27a" stroke-opacity=".7"/><text id="v_${k}streef" x="742" y="${y+81}" text-anchor="middle" style="font:700 18px -apple-system,Roboto,sans-serif;fill:#ffd27a">–</text></g>
     <g id="sp_${k}"></g>
     ${row(534,y+246,250,"heat","Aanvoer","v_"+k+"aan")}${row(534,y+272,250,"back","Retour","v_"+k+"ret")}${row(534,y+298,250,"delta","ΔT vloer","v_"+k+"dt")}${row(534,y+324,250,"flame","Warmte","v_"+k+"q",false)}`;
   $("mimic").setAttribute("viewBox","0 -16 800 706");
@@ -257,6 +267,7 @@ async function loadSpark(g){ if(Date.now()-spAt<300e3) return; spAt=Date.now(); 
 window.loadSpark=loadSpark; window.getSP=()=>SP;
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
 function render(s){
+  window.__v = s && s.v || {};
   const v = s.v || {}, on = x => x === true;
   const SPk = v.spark || SP; if(TAB){ drawSpark("sp_w", SPk&&SPk.w, 534, 116, 250, 88, "l"); drawSpark("sp_b", SPk&&SPk.b, 534, 464, 250, 88, "l"); } else { drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 22, "l"); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 22, "l"); }
   const hz = (v.compHz||0) > 0;
@@ -313,6 +324,7 @@ function render(s){
   for(const [p,kamer,rv,aan,ret,pomp,pw,q] of [["w",v.tKamerW,v.rvW,v.tAanW,v.tRetW,v.pompW,v.pompWp,qW],["b",v.tKamerB,v.rvB,v.tAanB,v.tRetB,v.pompB,v.pompBp,qB]]){
     $(`v_${p}kamer`).innerHTML = kamer!=null ? nf(kamer)+"<tspan dx=\"3\">°C</tspan>" : "–";
     setT(`v_${p}rv`, rv!=null ? `kamer · RV ${nf(rv,0)}%` : "kamer");
+    { const sv = p==="w" ? v.streefW : v.streefB; setT(`v_${p}streef`, sv!=null ? nf(sv)+"°" : "–"); }
     setT(`v_${p}aan`, aan!=null ? nf(aan)+" °C" : "–"); $(`v_${p}aan`).style.fill = p==="w" && aan>33 ? "var(--warn)" : "";
     setT(`v_${p}ret`, ret!=null ? nf(ret)+" °C" : "–");
     setT(`v_${p}dt`, on(pomp) && aan!=null && ret!=null ? nf(aan-ret)+" K" : "–");
@@ -376,6 +388,13 @@ window.onHomeyReady = onHomeyReady;
 </script>
 
 <style>#keyform[hidden]{display:none!important}</style>
+<div id="spsheet"><div class="sh"><div class="grip"></div>
+<div class="kop"><b id="sp_naam">Woning</b><span id="sp_nu"></span></div>
+<div class="lbl">gewenste temperatuur</div>
+<div class="knop"><button id="sp_min" aria-label="lager">−</button><div id="sp_waarde">–</div><button id="sp_plus" aria-label="hoger">+</button></div>
+<div class="gr"><span>min 17 °C</span><span>stap 0,5</span><span>max 22 °C</span></div>
+<div id="sp_info" class="info"></div>
+<button id="sp_dicht" class="dicht">Sluiten</button></div></div>
 <div id="logpag"><div class="top"><b>Systeemlog</b><small id="logst">laden…</small></div><div class="filt" id="logfilt"></div><div id="loglijst"></div></div>
 <div id="benchpag"><div class="top"><b>Benchmark</b><small id="benchst">laden…</small></div><div id="benchin"><div class="leeg">Benchmark laden…</div></div></div>
 <div id="nav"><button id="nav_s" class="on">◫ Schema</button><button id="nav_b">▤ Benchmark</button><button id="nav_l">☰ Log</button></div>
@@ -405,9 +424,37 @@ function boot(){ if(!code){ vraagCode(); return; } window.onHomeyReady(shim); }
 document.getElementById("k_save").onclick=()=>{const v=document.getElementById("k_in").value.trim(); if(!v) return; ls.set("schakelcode",v); location.reload();};
 window.addEventListener("load",boot);
 
+// ---- bediening gewenste temperatuur (route /streef; vergrendeld tot de Homey-app hem vrijgeeft) ----
+(function(){
+  const SH=document.getElementById("spsheet"), W=document.getElementById("sp_waarde"), info=document.getElementById("sp_info"), bm=document.getElementById("sp_min"), bp=document.getElementById("sp_plus");
+  let g="w", waarde=null, timer=null;
+  const fmt=x=>x==null?"–":x.toFixed(1).replace(".",",");
+  const toon=()=>{ const v=window.__v||{}, open=v.bedieningOpen===true;
+    document.getElementById("sp_naam").textContent=g==="w"?"Woning":"Bijgebouw";
+    const k=g==="w"?v.tKamerW:v.tKamerB, rv=g==="w"?v.rvW:v.rvB;
+    document.getElementById("sp_nu").textContent=k!=null?"nu "+fmt(k)+" °C"+(rv!=null?" · RV "+Math.round(rv)+"%":""):"";
+    W.innerHTML=waarde==null?"–":fmt(waarde)+'<span style="font-size:22px">°C</span>';
+    bm.disabled=bp.disabled=!open||waarde==null;
+    if(!open) info.textContent="🔒 Vergrendeld tot na de regeltest (zo 13 dec 20:00). Daarna past een tik op − of + de gewenste temperatuur direct aan; de wijziging komt in de systeemlog.";
+  };
+  const opslaan=async()=>{ info.textContent="opslaan…";
+    try{ const code=localStorage.getItem("schakelcode");
+      const r=await fetch(APP+"/streef?code="+encodeURIComponent(code),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({gebouw:g==="w"?"woning":"bijgebouw",waarde})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok) throw new Error(j.error||("HTTP "+r.status));
+      waarde=j.waarde; (window.__v||{})[g==="w"?"streefW":"streefB"]=waarde; document.getElementById("v_"+g+"streef").textContent=fmt(waarde)+"°"; info.textContent="✓ opgeslagen: "+fmt(waarde)+" °C"; }
+    catch(e){ info.textContent="Niet opgeslagen: "+e.message; }
+    toon(); };
+  const stap=d=>{ if(waarde==null) return; waarde=Math.min(22,Math.max(17,Math.round((waarde+d)*2)/2)); info.textContent=""; toon(); clearTimeout(timer); timer=setTimeout(opslaan,900); };
+  bm.onclick=()=>stap(-.5); bp.onclick=()=>stap(.5);
+  const dicht=()=>SH.classList.remove("open");
+  document.getElementById("sp_dicht").onclick=dicht; SH.onclick=e=>{ if(e.target===SH) dicht(); };
+  document.addEventListener("click",e=>{ const c=e.target.closest&&e.target.closest(".spchip"); if(!c) return; g=c.dataset.g; const v=window.__v||{}; waarde=g==="w"?v.streefW:v.streefB; if(waarde==null) waarde=null; info.textContent=""; toon(); SH.classList.add("open"); });
+})();
+
 // ---- pagina 2: systeemlog (alleen lezen, route /log van Riks Homey-app) ----
 (function(){
-  const CATS=["Alles","SWW","R11","Pomp","Stooklijn","WP","Modbus","Vangnet","Wijziging"]; let filt="Alles", data=null, at=0;
+  const CATS=["Alles","SWW","R11","Pomp","Stooklijn","WP","Modbus","Vangnet","Bediening","Wijziging"]; let filt="Alles", data=null, at=0;
   const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
   const dagNaam=d=>{ const t=new Date(); t.setHours(0,0,0,0); const x=new Date(d+"T00:00"); const n=Math.round((t-x)/864e5); return n===0?"Vandaag":n===1?"Gisteren":x.toLocaleDateString("nl-NL",{weekday:"long",day:"numeric",month:"long"}); };
   function teken(){ const L=document.getElementById("loglijst"); document.getElementById("logfilt").innerHTML=CATS.map(c=>`<button class="${c===filt?"on":""}" data-c="${c}">${c}</button>`).join("");
@@ -493,7 +540,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.3.3 tablet · ":"v3.3.3 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.4.0 tablet · ":"v3.4.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
