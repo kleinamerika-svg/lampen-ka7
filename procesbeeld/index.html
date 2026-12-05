@@ -346,7 +346,7 @@ function render(s){
       f.parentNode.insertBefore(g,f.nextSibling); }); };
   if(!window.__pijlTimer && !matchMedia("(prefers-reduced-motion: reduce)").matches) window.__pijlTimer=setInterval(()=>{ if(document.hidden) return; window.__fase=((window.__fase||0)+1)%16; window.__pijlen(); },110);
   window.__pijlen();
-  const sEl = $("src"); sEl.textContent = "live · " + hhmm(s.ts); sEl.className = "live";
+  const sEl = $("src"); window.__laatst = Date.now(); window.__ts = s.ts; sEl.textContent = "live · " + hhmm(s.ts); sEl.className = "live";
 }
 
 function onHomeyReady(Homey){
@@ -360,6 +360,11 @@ function onHomeyReady(Homey){
     msg("Kan Homey niet lezen: " + m + (/417|5\d\d/.test(m) ? " (Homey-cloud even niet bereikbaar)" : /429/.test(m) ? " (te veel verzoeken)" : "")); });
   load();
   setInterval(load, 60000);
+  // bij terugkomen in de app (telefoon uit slaap, app weer naar voren) meteen verversen; de timer ligt dan vaak stil
+  let vorig=0; const nu=()=>{ if(document.hidden || Date.now()-vorig<5000) return; vorig=Date.now(); load(); };
+  document.addEventListener("visibilitychange",nu); addEventListener("pageshow",nu); addEventListener("focus",nu); addEventListener("online",nu);
+  // geen "live" tonen als de laatste geslaagde verversing ouder is dan 3 minuten
+  setInterval(()=>{ const e=$("src"); if(window.__laatst && Date.now()-window.__laatst>180000 && e.className==="live"){ e.textContent="verouderd · "+hhmm(window.__ts); e.className="oud"; } },15000);
   new ResizeObserver(() => fit()).observe($("wrap"));
 }
 window.onHomeyReady = onHomeyReady;
@@ -483,7 +488,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.3.0 tablet · ":"v3.3.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.3.1 tablet · ":"v3.3.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
