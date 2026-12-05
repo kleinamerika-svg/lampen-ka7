@@ -355,13 +355,15 @@ function onHomeyReady(Homey){
   Homey.ready({ height: fit() });
   const msg = t => { $("msg").hidden = !t; $("msg").textContent = t || ""; };
   let fails = 0; // korte storingen van de Homey-cloud (417/429/5xx) stil overslaan; pas na 3 mislukte pogingen op rij melden
-  const load = () => Homey.api("GET", "/state", {}).then(s => { fails = 0; render(s); msg(""); }).catch(err => { const m = String(err && err.message || err);
+  let bezig = false;
+  const load = () => { if(bezig) return; bezig = true; return Homey.api("GET", "/state", {}).then(s => { fails = 0; render(s); msg(""); }).catch(err => { const m = String(err && err.message || err);
+    const e=$("src"); if(e && e.className!=="live"){ e.textContent="opnieuw proberen…"; }
     if(++fails < 3 && /HTTP (417|429|5\d\d)|Failed to fetch|NetworkError/.test(m)) return;
-    msg("Kan Homey niet lezen: " + m + (/417|5\d\d/.test(m) ? " (Homey-cloud even niet bereikbaar)" : /429/.test(m) ? " (te veel verzoeken)" : "")); });
-  load();
+    msg("Kan Homey niet lezen: " + m + (/417|5\d\d/.test(m) ? " (Homey-cloud even niet bereikbaar)" : /429/.test(m) ? " (te veel verzoeken)" : "")); }).finally(() => { bezig = false; }); };
+  load(); if(!window.__laatst) setTimeout(()=>{ if(!window.__laatst) load(); }, 8000);
   setInterval(load, 60000);
   // bij terugkomen in de app (telefoon uit slaap, app weer naar voren) meteen verversen; de timer ligt dan vaak stil
-  let vorig=0; const nu=()=>{ if(document.hidden || Date.now()-vorig<5000) return; vorig=Date.now(); load(); };
+  let vorig=Date.now(); const nu=()=>{ if(document.hidden || Date.now()-vorig<5000) return; vorig=Date.now(); load(); };
   document.addEventListener("visibilitychange",nu); addEventListener("pageshow",nu); addEventListener("focus",nu); addEventListener("online",nu);
   // geen "live" tonen als de laatste geslaagde verversing ouder is dan 3 minuten
   setInterval(()=>{ const e=$("src"); if(window.__laatst && Date.now()-window.__laatst>180000 && e.className==="live"){ e.textContent="verouderd · "+hhmm(window.__ts); e.className="oud"; } },15000);
@@ -389,7 +391,8 @@ const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k
 (function(){const m=location.hash.match(/code=([^&]+)/); if(m){ls.set("schakelcode",decodeURIComponent(m[1])); history.replaceState(null,"",location.pathname);}})();
 let code=ls.get("schakelcode");
 async function state(){
-  const r=await fetch(APP+"/procesbeeld?code="+encodeURIComponent(code),{cache:"no-store"});
+  const ac=new AbortController(), to=setTimeout(()=>ac.abort(),15000);
+  let r; try{ r=await fetch(APP+"/procesbeeld?code="+encodeURIComponent(code),{cache:"no-store",signal:ac.signal}); } catch(e){ throw new Error("Failed to fetch (geen antwoord)"); } finally{ clearTimeout(to); }
   if(r.status===400||r.status===401||r.status===403){ vraagCode(); throw new Error("code onjuist"); }
   if(!r.ok) throw new Error("HTTP "+r.status);
   return r.json();
@@ -488,7 +491,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.3.1 tablet · ":"v3.3.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.3.2 tablet · ":"v3.3.2 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
