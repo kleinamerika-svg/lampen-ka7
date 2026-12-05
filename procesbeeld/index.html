@@ -315,7 +315,9 @@ function render(s){
   [["k3",v.klep3],["k4",v.klep4]].forEach(([id,o]) => $("k_"+id).querySelectorAll("path").forEach(e => e.setAttribute("stroke", o==null?"var(--dim)":o?"var(--run)":"var(--ink)")));
   { const bot=v.tWpIn!=null?tcol(v.tWpIn):"#2bb3c0"; $("vg2").setAttribute("stop-color",bot); $("vat").style.filter="drop-shadow(0 0 6px #d4302a55)"; }
   setT("v_t5", v.t5!=null ? nf(v.t5,0)+" °C" : "–"); setT("v_t5s", v.t5s!=null ? "set "+nf(v.t5s,0) : "set –");
-  setT("v_plan", planTxt(v.planStart)); setT("v_plant", v.planTemp!=null && v.planStart ? "naar "+nf(v.planTemp,0)+" °C" : "");
+  { const be = v.blokEind ? new Date(v.blokEind) : null;
+    if(be && !isNaN(be) && be > Date.now()){ setT("v_plan", "loopt tot "+hhmm(be)); if(!TAB) setT("v_plan", "tot "+hhmm(be)); setT("v_plant", v.planTemp!=null ? "laadt naar "+nf(v.planTemp,0)+" °C" : "laadt nu"); }
+    else { setT("v_plan", planTxt(v.planStart)); setT("v_plant", v.planTemp!=null && v.planStart ? "naar "+nf(v.planTemp,0)+" °C" : ""); } }
   const wpRun = hz || (v.debiet||0) > 3, anyPump = on(v.pompW) || on(v.pompB);
   const pipe = (id,t,flow,active=true) => { const p=$("p_"+id), f=$("f_"+id), c=active ? tcol(t) : "var(--pipe)"; p.style.stroke = c; p.style.filter = active && flow ? `drop-shadow(0 0 4px ${c})` : "none"; p.classList.toggle("off",!active); f.classList.toggle("on", !!(flow && active)); };
   pipe("uit", v.tWpUit, wpRun); pipe("in", v.tWpIn, wpRun);
@@ -437,7 +439,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.1.0 tablet · ":"v3.1.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.1.1 tablet · ":"v3.1.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
