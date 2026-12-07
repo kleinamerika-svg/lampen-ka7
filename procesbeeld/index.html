@@ -172,7 +172,7 @@ function build(){
   <!-- vat -->
   <rect id="vat" x="232" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.4"/>
   <rect x="234" y="58" width="64" height="232" rx="28" fill="url(#vgl)" pointer-events="none"/>
-    <text class="l" x="266" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="v" id="v_t5" x="266" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="266" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
+    <text class="l" x="266" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="l" x="266" y="250" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font-size:9px">WPstart = 0</text><text class="v" id="v_dvat" x="266" y="268" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font:700 14px -apple-system,Roboto,sans-serif">–</text><text class="v" id="v_t5" x="266" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="266" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
   <rect class="box" x="226" y="298" width="104" height="64" rx="9"/>
   ${I("cal",232,314)}<text class="l" x="247" y="313">Boilerrun</text><text class="v" id="v_plan" x="232" y="332" style="font-size:12px">–</text><text class="l" id="v_plant" x="232" y="351">–</text>
   ${valve("k3",338,170,90)}
@@ -226,7 +226,7 @@ function buildTab(){
   <line class="sepl" x1="14" y1="286" x2="218" y2="286"/>${I("check",14,314)}<text class="l" x="35" y="314">Status</text><circle id="c_stat" cx="192" cy="309" r="5" fill="var(--dim)"/><text class="v" id="v_stat" x="218" y="314" text-anchor="end">–</text>
   ${tag(236,104,"wpuit","T uit")}${tag(236,284,"wpin","T in")}
   <rect id="vat" x="300" y="40" width="80" height="380" rx="38" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.5"/><rect x="302" y="42" width="76" height="376" rx="36" fill="url(#vgl)" pointer-events="none"/>
-  <text class="l" x="340" y="82" text-anchor="middle" style="fill:#e8eef0;font-size:13px">SWW</text><text class="v" id="v_t5" x="340" y="108" text-anchor="middle" style="font:700 24px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="340" y="126" text-anchor="middle" style="fill:#e8eef0">set –</text>
+  <text class="l" x="340" y="82" text-anchor="middle" style="fill:#e8eef0;font-size:13px">SWW</text><text class="l" x="340" y="370" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font-size:11px">WPstart = 0</text><text class="v" id="v_dvat" x="340" y="394" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font:700 20px -apple-system,Roboto,sans-serif">–</text><text class="v" id="v_t5" x="340" y="108" text-anchor="middle" style="font:700 24px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="340" y="126" text-anchor="middle" style="fill:#e8eef0">set –</text>
   ${v3("kv",268,150)}
   <g id="k_k3" transform="translate(420,150)"><path d="M-12,-9 L12,9 L12,-9 L-12,9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/></g>
   ${v3("k4",400,660)}
@@ -313,6 +313,7 @@ function render(s){
   setT("v_curve", v.curve==null ? "–" : v.curve ? "stooklijn" : "vast");
   setT("v_wpuit", v.tWpUit!=null ? nf(v.tWpUit)+"°" : "–");
   setT("v_wpin", v.tWpIn!=null ? nf(v.tWpIn)+"°" : "–");
+  { const m = v.tWpIn!=null && v.setp!=null ? v.tWpIn-(v.setp-4) : null; setT("v_dvat", m!=null ? (m>0?"+":"")+nf(m)+" K" : "–"); }
   setT("v_buiten", v.tBuiten!=null ? nf(v.tBuiten)+" °C" : "–");
   setT("v_t4", v.t4!=null ? nf(v.t4,0)+" °C" : "–");
   setT("v_wind", v.wind!=null ? nf(v.wind,0)+" km/u" : "–");
@@ -540,7 +541,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.4.1 tablet · ":"v3.4.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.5.0 tablet · ":"v3.5.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
