@@ -98,6 +98,10 @@ html.tab .kwh .kop{font-size:17px;padding-bottom:10px}html.tab .kwh b{font-size:
 html.tab #prijstegel{grid-column:2;grid-row:2;width:auto!important;max-width:none!important;margin:0!important;flex-direction:column;align-items:flex-start!important;gap:4px;padding:16px 18px!important;border-radius:12px!important;font-size:15px!important}
 html.tab #pt{border-left:none!important;padding-left:0!important;font-size:40px!important;white-space:nowrap}
 html.tab #msg{position:fixed;left:16px;bottom:8px}
+#dttrend{align-self:center;width:100%;max-width:364px;margin-top:6px;box-sizing:border-box;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:6px 8px 4px}
+#dttrend .kp{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--val);font-weight:700}#dttrend .kp i{font-style:normal;font-weight:400;color:var(--dim);font-size:11px}
+#dttrend .lg{display:flex;gap:12px;font-size:11px;color:var(--dim);margin-top:2px}#dttrend .lg b{font-weight:700}#dttrend svg{display:block;width:100%;height:auto}
+html.tab #dttrend{width:auto!important;grid-column:2;grid-row:3;align-self:start;max-width:none;margin:0;padding:12px 14px;border-radius:12px}html.tab #dttrend .kp{font-size:15px}html.tab #dttrend .lg{font-size:13px}
 </style>
 <script>if(/[?&]wand\b/.test(location.search))document.documentElement.classList.add("wand");</script>
 </head>
@@ -107,6 +111,7 @@ html.tab #msg{position:fixed;left:16px;bottom:8px}
   <div class="kpis" id="kpis" style="display:none"></div>
   <svg id="mimic" viewBox="0 0 360 613" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
   <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="border-left:1px solid #ffb02055;padding-left:14px;font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
+  <div id="dttrend" hidden></div>
   <div id="msg" hidden></div>
 </div>
 <script>
@@ -283,11 +288,24 @@ async function laadR11(force){ if(!force && Date.now()-r11At<300e3) return; r11A
 window.__laadR11=laadR11; window.__volgRun=volgRun;
 window.__verwVandaag=verwVandaag; window.__kwhCalc=kwhCalc;
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
+const drawDt = v => { const B=$("dttrend"); if(!B) return; const T=v.dtTrend; if(!T||!T.w||!T.b){ B.hidden=true; return; } B.hidden=false;
+  const W=340,H=TAB?150:110,L=24,R=6,Tp=6,Bt=16, all=[...T.w,...T.b].filter(p=>p[1]!=null); const t1=Date.now(), t0=t1-864e5;
+  let lo=Math.min(0,...all.map(p=>p[1])), hi=Math.max(6,...all.map(p=>p[1])); lo=Math.floor(lo); hi=Math.ceil(hi);
+  const X=t=>L+(t-t0)/(t1-t0)*(W-L-R), Y=y=>Tp+(hi-y)/(hi-lo)*(H-Tp-Bt);
+  const lijn=(a,c)=>{ let d="",pen=false; a.forEach(([t,y])=>{ if(t<t0||y==null){pen=false;return;} d+=(pen?"L":"M")+X(t).toFixed(1)+","+Y(y).toFixed(1)+" "; pen=true; }); return `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/>`; };
+  let g=`<svg viewBox="0 0 ${W} ${H}">`; const st=hi-lo>8?2:1;
+  for(let y=lo;y<=hi;y+=st) g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${y===0?"#ffffff30":"#ffffff10"}"/><text x="${L-4}" y="${Y(y)+3}" text-anchor="end" style="font-size:9px;fill:var(--dim)">${y}</text>`;
+  if(5.5<=hi) g+=`<line x1="${L}" x2="${W-R}" y1="${Y(5.5)}" y2="${Y(5.5)}" stroke="#ff8a5a" stroke-dasharray="3 3" opacity=".6"/>`;
+  const h0=new Date(t0); h0.setMinutes(0,0,0); for(let t=+h0+36e5;t<t1;t+=36e5){ const h=new Date(t).getHours(); if(h%6) continue; g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-Bt}" stroke="#ffffff10"/><text x="${X(t)}" y="${H-4}" text-anchor="middle" style="font-size:9px;fill:var(--dim)">${String(h).padStart(2,"0")}</text>`; }
+  g+=lijn(T.w,"#3ddc97")+lijn(T.b,"#5ab0ff")+"</svg>";
+  const nu=a=>{ const p=[...a].reverse().find(p=>p[1]!=null); return p&&t1-p[0]<9e5?nf(p[1])+" K":"pomp uit"; };
+  B.innerHTML=`<div class="kp"><span>ΔT vloer (aanvoer − retour)</span><i>24 uur</i></div>${g}<div class="lg"><span style="color:#3ddc97">━ Woning <b>${nu(T.w)}</b></span><span style="color:#5ab0ff">━ Bijgebouw <b>${nu(T.b)}</b></span><span style="color:#ff8a5a">┅ 5,5 K</span></div>`; };
 function render(s){
   window.__v = s && s.v || {};
   const v = s.v || {}, on = x => x === true;
   const SPk = v.spark || SP; if(TAB){ drawSpark("sp_w", SPk&&SPk.w, 534, 116, 250, 88, "l"); drawSpark("sp_b", SPk&&SPk.b, 534, 464, 250, 88, "l"); } else { drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 22, "l"); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 22, "l"); }
   const hz = (v.compHz||0) > 0;
+  drawDt(v);
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
     $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), ti=n=>`<svg class="ti"><use href="#i-${n}"/></svg>`, r=(l,a,fm,s="")=>`<span class="${s}">${ti(/€/.test(l)?"coins":"cal")}${l}</span>`+[a[1],a[2],a[0]].map((x,i)=>`<b class="${s}${i===2?" t":""}">${fm(x)}</b>`).join(""), z=[null,null,null];
       return (TAB ? `<span class="kop" style="grid-column:1/-1">${ti("bars")}Energieverbruik Sjakie</span><span></span><i>SWW</i><i>verw.</i><i>totaal</i>` : `<span class="kop">${ti("bars")}Energieverbruik</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`)+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
@@ -576,8 +594,8 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 <script>
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
-  k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.3 tablet · ":"v3.9.3 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+  k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.4 tablet · ":"v3.9.4 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
