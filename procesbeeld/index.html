@@ -105,7 +105,7 @@ html.tab #msg{position:fixed;left:16px;bottom:8px}
 <div id="wrap">
   <span id="src" hidden>laden…</span>
   <div class="kpis" id="kpis" style="display:none"></div>
-  <svg id="mimic" viewBox="0 0 360 631" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
+  <svg id="mimic" viewBox="0 0 360 613" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
   <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="border-left:1px solid #ffb02055;padding-left:14px;font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
   <div id="msg" hidden></div>
 </div>
@@ -140,12 +140,12 @@ function build(){
   const row = (x,y,l,id,ic) => `${I(ic,x+8,y)}<text class="l" x="${x+24}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+160}" y="${y}" text-anchor="end">–</text><line class="sepl" x1="${x+8}" y1="${y+5}" x2="${x+160}" y2="${y+5}"/>`;
   const row0 = (x,y,l,id) => `<text class="l" x="${x+8}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+160}" y="${y}" text-anchor="end">–</text>`;
   const coil = (x,y) => { let d=`M${x},${y}`; for(let i=0;i<7;i++) d+=` q${152/14},-10 ${152/7},0`; return `<path d="${d}" fill="none" stroke="#a67c52" stroke-width="2"/>`; };
-  const bld = (k,x,name,flow) => `<rect class="box" id="box_${k}" x="${x}" y="432" width="168" height="177" rx="9"/>
+  const bld = (k,x,name,flow) => `<rect class="box" id="box_${k}" x="${x}" y="432" width="168" height="159" rx="9"/>
     <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="${x+8}" y="439" width="14" height="14"/><text class="h" x="${x+27}" y="450">${name}</text><text class="l" x="${x+160}" y="450" text-anchor="end">${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="${x+8}" y="482">–</text><text class="l" id="v_${k}rv" x="${x+8}" y="497">kamer</text>
     <text class="l" x="${x+160}" y="466" text-anchor="end" style="font-size:9px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="${x+110}" y="471" width="50" height="22" rx="11" fill="#2a2414" stroke="#ffd27a" stroke-opacity=".7"/><text id="v_${k}streef" x="${x+135}" y="486" text-anchor="middle" style="font:700 12.5px -apple-system,Roboto,sans-serif;fill:#ffd27a">–</text></g>
     <g id="sp_${k}"></g>
-    ${row(x,538,"Aanvoer","v_"+k+"aan","heat")}${row(x,556,"Retour","v_"+k+"ret","back")}${row(x,574,"ΔT vloer","v_"+k+"dt","delta")}${row(x,592,"Warmte","v_"+k+"q","flame")}`;
+    ${row(x,538,"Aanvoer","v_"+k+"aan","heat")}${row(x,556,"Retour","v_"+k+"ret","back")}${row(x,574,"ΔT vloer","v_"+k+"dt","delta")}`;
   $("mimic").innerHTML = `
   ${DEFS}
   ${P("retvat","M180,404 L180,384 L312,384 L312,236 L282,236")}
@@ -206,13 +206,13 @@ function buildTab(){
   const tag = (x,y,id,l) => `<text class="l" x="${x}" y="${y-6}">${l}</text><rect class="tag" x="${x}" y="${y}" width="58" height="24" rx="8"/><text class="v" id="v_${id}" x="${x+52}" y="${y+17}" text-anchor="end">–</text>`;
   const v3 = (id,x,y) => `<g id="k_${id}" transform="translate(${x},${y}) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.6"/></g>`;
   const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(180)"><circle r="13" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/><path d="M-6,-10 L10,0 L-6,10" fill="none" stroke="var(--ink)" stroke-width="1.9"/></g>`;
-  const bld = (k,y,name,flow) => `<rect class="box" id="box_${k}" x="520" y="${y}" width="276" height="340" rx="12"/>
+  const bld = (k,y,name,flow) => `<rect class="box" id="box_${k}" x="520" y="${y}" width="276" height="314" rx="12"/>
     <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="534" y="${y+12}" width="19" height="19"/><text class="h" x="560" y="${y+28}">${name}</text><text class="l" x="784" y="${y+28}" text-anchor="end"><tspan id="v_pm${k}" style="fill:var(--run)"></tspan>${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="534" y="${y+76}">–</text><text class="l" id="v_${k}rv" x="534" y="${y+97}">kamer</text>
     ${[0,6,12,18,24].map(h=>`<line x1="${534+h/24*220}" y1="${y+112}" x2="${534+h/24*220}" y2="${y+204}" stroke="#ffffff10"/><text x="${534+h/24*220}" y="${y+217}" text-anchor="middle" class="l" style="font-size:10px">${String(h).padStart(2,"0")}</text>`).join("")}
     <text class="l" x="784" y="${y+50}" text-anchor="end" style="font-size:11px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="700" y="${y+58}" width="84" height="34" rx="17" fill="#2a2414" stroke="#ffd27a" stroke-opacity=".7"/><text id="v_${k}streef" x="742" y="${y+81}" text-anchor="middle" style="font:700 18px -apple-system,Roboto,sans-serif;fill:#ffd27a">–</text></g>
     <g id="sp_${k}"></g>
-    ${row(534,y+246,250,"heat","Aanvoer","v_"+k+"aan")}${row(534,y+272,250,"back","Retour","v_"+k+"ret")}${row(534,y+298,250,"delta","ΔT vloer","v_"+k+"dt")}${row(534,y+324,250,"flame","Warmte","v_"+k+"q",false)}`;
+    ${row(534,y+246,250,"heat","Aanvoer","v_"+k+"aan")}${row(534,y+272,250,"back","Retour","v_"+k+"ret")}${row(534,y+298,250,"delta","ΔT vloer","v_"+k+"dt",false)}`;
   $("mimic").setAttribute("viewBox","0 -16 800 706");
   $("mimic").innerHTML = `${DEFS}
   <path id="p_koel" d="M268,141 L268,18 L440,18 L440,141" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M268,141 L268,18 L440,18 L440,141"/>
@@ -577,7 +577,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.1 tablet · ":"v3.9.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.2 tablet · ":"v3.9.2 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
