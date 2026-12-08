@@ -275,7 +275,7 @@ const verwVandaag = v => { const H=window.__bH; if(H==null) return null; const b
   return { dag, nu: dag*Math.min(1,(Date.now()-d0)/864e5), b, schatting: v.tMinV==null }; };
 const verwRij = (v,K) => { const x=verwVandaag(v); if(!x) return ""; const g=K&&K.dag?K.dag[2]:null, ok=g==null||g<=x.nu*1.1;
   return `<span title="Verwacht op ${nf(x.b,1)} °C buiten${x.schatting?" (huidige temp, schatting)":""}, zon niet meegerekend"><svg class="ti"><use href="#i-cal"/></svg>verwacht</span><b></b><b style="color:${ok?"var(--run)":"#ff8a5a"}">${nf(x.nu,1)}</b><b style="color:var(--dim);font-weight:400">dag ${nf(x.dag,1)}</b>`; };
-const volgRun = () => { const h=new Date().getHours(); return h>=7&&h<19 ? "19:00" : "07:00"; };
+const volgRun = () => { const h=new Date().getHours(), u=[7,13,19,23].find(x=>x>h); return String(u==null?7:u).padStart(2,"0")+":00"; };
 let R11L=null, r11At=0;
 async function laadR11(force){ if(!force && Date.now()-r11At<300e3) return; r11At=Date.now(); const code=(()=>{try{return localStorage.getItem("schakelcode")}catch(e){return null}})(); if(!code) return;
   try{ const r=await fetch("https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld/log?code="+encodeURIComponent(code),{cache:"no-store"}); if(!r.ok) return; const j=await r.json(); let a=j.log ?? j; if(typeof a==="string") a=JSON.parse(a||"[]");
@@ -479,7 +479,7 @@ window.addEventListener("load",boot);
 (function(){ const P=document.getElementById("r11pop");
   const open=async(retry=true)=>{ const v=window.__v||{}; document.getElementById("r11_nu").textContent = v.setp!=null ? "nu "+String(v.setp).replace(".",",")+" °C" : "";
     document.getElementById("r11_txt").textContent = window.__r11L ? window.__r11L.t.slice(11,16)+" "+(window.__r11L.t.slice(0,10)===new Date().toLocaleDateString("sv-SE")?"vandaag":window.__r11L.t.slice(8,10)+"-"+window.__r11L.t.slice(5,7))+": "+window.__r11L.m : "Reden laden…";
-    document.getElementById("r11_volg").textContent = v.curve ? "Stooklijn van de warmtepomp regelt." : "Volgende regelrun: "+window.__volgRun()+" (vast om 07:00 en 19:00).";
+    document.getElementById("r11_volg").textContent = v.curve ? "Stooklijn van de warmtepomp regelt." : "Volgende regelrun: "+window.__volgRun()+" (vast om 07:00, 13:00, 19:00 en 23:00).";
     P.classList.add("open"); if(!window.__r11L && retry){ await window.__laadR11(true); if(P.classList.contains("open")) open(false); } else if(!window.__r11L) document.getElementById("r11_txt").textContent="Geen R11-wijziging in het systeemlog gevonden."; };
   document.addEventListener("click",e=>{ if(e.target && e.target.id==="hit_r11") open(); });
   document.getElementById("r11_dicht").onclick=()=>P.classList.remove("open"); P.onclick=e=>{ if(e.target===P) P.classList.remove("open"); };
@@ -577,7 +577,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.2 tablet · ":"v3.9.2 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.3 tablet · ":"v3.9.3 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
