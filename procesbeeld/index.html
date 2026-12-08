@@ -98,9 +98,10 @@ html.tab .kwh .kop{font-size:17px;padding-bottom:10px}html.tab .kwh b{font-size:
 html.tab #prijstegel{grid-column:2;grid-row:2;width:auto!important;max-width:none!important;margin:0!important;flex-direction:column;align-items:flex-start!important;gap:4px;padding:16px 18px!important;border-radius:12px!important;font-size:15px!important}
 html.tab #pt{border-left:none!important;padding-left:0!important;font-size:40px!important;white-space:nowrap}
 html.tab #msg{position:fixed;left:16px;bottom:8px}
-#dttrend{align-self:center;width:100%;max-width:364px;margin-top:6px;box-sizing:border-box;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:6px 8px 4px}
-#dttrend .kp{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--val);font-weight:700}#dttrend .kp i{font-style:normal;font-weight:400;color:var(--dim);font-size:11px}
-#dttrend .lg{display:flex;gap:12px;font-size:11px;color:var(--dim);margin-top:2px}#dttrend .lg b{font-weight:700}#dttrend svg{display:block;width:100%;height:auto}
+#dttrend,#dttrend2{align-self:center;width:100%;max-width:364px;margin-top:6px;box-sizing:border-box;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:6px 8px 4px}
+#dttrend .kp,#dttrend2 .kp{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--val);font-weight:700}#dttrend .kp i,#dttrend2 .kp i{font-style:normal;font-weight:400;color:var(--dim);font-size:11px}
+#dttrend .lg,#dttrend2 .lg{display:flex;gap:12px;font-size:11px;color:var(--dim);margin-top:2px}#dttrend .lg b,#dttrend2 .lg b{font-weight:700}#dttrend svg,#dttrend2 svg{display:block;width:100%;height:auto}
+html:not(.tab) #dttrend{display:none!important}html.tab #dttrend2{display:none!important}#dttrend2{margin:0 0 10px;max-width:none;width:auto;align-self:stretch}
 html.tab #dttrend{width:auto!important;grid-column:2;grid-row:3;align-self:start;max-width:none;margin:0;padding:12px 14px;border-radius:12px}html.tab #dttrend .kp{font-size:15px}html.tab #dttrend .lg{font-size:13px}
 </style>
 <script>if(/[?&]wand\b/.test(location.search))document.documentElement.classList.add("wand");</script>
@@ -288,7 +289,8 @@ async function laadR11(force){ if(!force && Date.now()-r11At<300e3) return; r11A
 window.__laadR11=laadR11; window.__volgRun=volgRun;
 window.__verwVandaag=verwVandaag; window.__kwhCalc=kwhCalc;
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
-const drawDt = v => { const B=$("dttrend"); if(!B) return; const T=v.dtTrend||window.__dtB; if(!T||!T.w||!T.b){ B.hidden=true; return; } B.hidden=false;
+const drawDt = v => { for(const id of ["dttrend","dttrend2"]) drawDt1(v,$(id)); };
+const drawDt1 = (v,B) => { if(!B) return; const T=v.dtTrend||window.__dtB; if(!T||!T.w||!T.b){ B.hidden=true; return; } B.hidden=false;
   const W=340,H=TAB?150:110,L=24,R=6,Tp=6,Bt=16, all=[...T.w,...T.b].filter(p=>p[1]!=null); const t1=Date.now(), t0=t1-864e5;
   let lo=Math.min(0,...all.map(p=>p[1])), hi=Math.max(6,...all.map(p=>p[1])); lo=Math.floor(lo); hi=Math.ceil(hi);
   const X=t=>L+(t-t0)/(t1-t0)*(W-L-R), Y=y=>Tp+(hi-y)/(hi-lo)*(H-Tp-Bt);
@@ -438,7 +440,7 @@ window.onHomeyReady = onHomeyReady;
 <button id="sp_dicht" class="dicht">Sluiten</button></div></div>
 <div id="r11pop"><div class="sh"><div class="grip"></div><div class="kop"><b>Setpoint R11</b><span id="r11_nu"></span></div><div id="r11_txt" class="info" style="text-align:left;line-height:1.45;margin:12px 0"></div><div id="r11_volg" class="lbl" style="text-align:left"></div><button id="r11_dicht" class="dicht">Sluiten</button></div></div>
 <div id="logpag"><div class="top"><b>Systeemlog</b><small id="logst">laden…</small></div><div class="filt" id="logfilt"></div><div id="loglijst"></div></div>
-<div id="benchpag"><div class="top"><b>Benchmark</b><small id="benchst">laden…</small></div><div id="benchin"><div class="leeg">Benchmark laden…</div></div></div>
+<div id="benchpag"><div class="top"><b>Benchmark</b><small id="benchst">laden…</small></div><div id="dttrend2" class="dtk" hidden></div><div id="benchin"><div class="leeg">Benchmark laden…</div></div></div>
 <div id="nav"><button id="nav_s" class="on">◫ Schema</button><button id="nav_b">▤ Benchmark</button><button id="nav_l">☰ Log</button></div>
 <div id="keyform" hidden style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font:15px -apple-system,Roboto,sans-serif;color:#d6e0e4;background:var(--bg)">
   <b>Procesbeeld</b><p style="max-width:320px;color:#8a9ba3">Vul de code in (dezelfde als in de Lampen-app). Je hoeft dit maar één keer te doen.</p>
@@ -596,7 +598,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.5 tablet · ":"v3.9.5 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.6 tablet · ":"v3.9.6 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
