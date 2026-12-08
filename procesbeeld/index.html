@@ -147,14 +147,14 @@ function build(){
     ${row(x,538,"Aanvoer","v_"+k+"aan","heat")}${row(x,556,"Retour","v_"+k+"ret","back")}${row(x,574,"ΔT vloer","v_"+k+"dt","delta")}${row(x,592,"Warmte","v_"+k+"q","flame")}`;
   $("mimic").innerHTML = `
   ${DEFS}
-  ${P("retvat","M180,396 L180,280 L232,280")}
-  <path id="p_koel" d="M216,126 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M216,126 L216,40 L350,40 L350,228 L342,228"/>
-  <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M189,320 L214,320 L214,242"/>
-  ${P("uit","M146,135 L232,135")}
-  ${P("in","M232,236 L146,236")}
-  ${P("vatout","M300,135 L338,135 L338,372")}
-  ${P("aanW","M338,372 L30,372 L30,432")}
-  ${P("aanB","M330,372 L330,432")}
+  ${P("retvat","M180,396 L180,378 L326,378 L326,236 L282,236")}
+  <path id="p_koel" d="M200,126 L200,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M200,126 L200,40 L350,40 L350,228 L342,228"/>
+  <path id="p_routeA" d="M196,369 L196,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M196,369 L196,242"/>
+  ${P("uit","M146,135 L214,135")}
+  ${P("in","M214,236 L146,236")}
+  ${P("vatout","M282,135 L338,135 L338,366")}
+  ${P("aanW","M338,366 L30,366 L30,432")}
+  ${P("aanB","M338,366 L338,432")}
   ${P("retW","M154,432 L154,396 L180,396")}
   ${P("retB","M210,432 L210,396 L180,396")}
   <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">laden…</text>
@@ -167,19 +167,20 @@ function build(){
   ${[["Elektrisch","pel","kW","#ffb020"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#3ddc97"]].map(([l,id,u,c],i)=>`<rect x="${10+i*44}" y="30" width="42" height="44" rx="7" fill="#0c1418" stroke="#2c3d45"/><text x="${31+i*44}" y="43" text-anchor="middle" class="l" style="font-size:8.5px;fill:${c}">${l}</text><text id="v_${id}" x="${31+i*44}" y="61" text-anchor="middle" style="font:700 14px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${31+i*44}" y="70" text-anchor="middle" class="l" style="font-size:7.5px">${u}</text>`).join("")}
   ${[["Compressor","hz","comp"],["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="12" y1="${109+i*24}" x2="138" y2="${109+i*24}"/>${I(ic,12,125+i*24)}<text class="l" x="27" y="${125+i*24}">${l}</text><text class="v" id="v_${id}" x="138" y="${125+i*24}" text-anchor="end">–</text>`).join("")}<line class="sepl" x1="12" y1="205" x2="138" y2="205"/>
   ${I("check",12,225)}<text class="l" x="27" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
-  ${tag(154,104,"wpuit","T uit")}
+  ${tag(154,84,"wpuit","T uit")}
   ${tag(154,208,"wpin","T in")}
   <!-- vat -->
-  <rect id="vat" x="232" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.4"/>
-  <rect x="234" y="58" width="64" height="232" rx="28" fill="url(#vgl)" pointer-events="none"/>
-    <text class="l" x="266" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="l" x="266" y="250" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font-size:9px">WPstart = 0</text><text class="v" id="v_dvat" x="266" y="268" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font:700 14px -apple-system,Roboto,sans-serif">–</text><text class="v" id="v_t5" x="266" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="266" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
-  <rect class="box" x="226" y="298" width="104" height="64" rx="9"/>
-  ${I("cal",232,314)}<text class="l" x="247" y="313">Boilerrun</text><text class="v" id="v_plan" x="232" y="332" style="font-size:12px">–</text><text class="l" id="v_plant" x="232" y="351">–</text>
+  <rect id="vat" x="214" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.4"/>
+  <rect x="216" y="58" width="64" height="232" rx="28" fill="url(#vgl)" pointer-events="none"/>
+    <text class="l" x="248" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="l" x="248" y="250" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font-size:9px">WPstart = 0</text><text class="v" id="v_dvat" x="248" y="268" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font:700 14px -apple-system,Roboto,sans-serif">–</text><text class="v" id="v_t5" x="248" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="248" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
+  <rect class="box" x="199" y="298" width="99" height="60" rx="9"/>
+  ${I("cal",205,314)}<text class="l" x="220" y="313">Boilerrun</text><text class="v" id="v_plan" x="205" y="330" style="font-size:12px">–</text><text class="l" id="v_plant" x="205" y="348">–</text>
   ${valve("k3",338,170,90)}
-  <g id="k_kv" transform="translate(216,135)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
+  <g id="k_kv" transform="translate(200,135)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
   
-  <g id="k_k4" transform="translate(180,320)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
+  <g id="k_k4" transform="translate(196,378) rotate(-90)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
   <!-- buiten -->
+  <g transform="translate(0,-6)">
   <rect class="box" x="4" y="248" width="142" height="118" rx="9"/>
   <text class="h" x="12" y="266">Buiten</text><text class="v" id="v_buiten" x="138" y="266" text-anchor="end">–</text>
   <g transform="translate(40,295) scale(.84)"><circle r="20" fill="#0c1418" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
@@ -190,6 +191,7 @@ function build(){
   ${I("therm",12,332)}<text class="l" x="27" y="332">Airwell T4</text><text class="v" id="v_t4" x="138" y="332" text-anchor="end">–</text>
   ${I("cloud",12,347)}<text class="l" x="27" y="347">Bewolking</text><text class="v" id="v_cloud" x="138" y="347" text-anchor="end">–</text>
   ${I("sun",12,362)}<text class="l" x="27" y="362">Zon ramen</text><text class="v" id="v_zon" x="138" y="362" text-anchor="end" style="font-size:10px">–</text>
+  </g>
   ${bld("w",4,"Woning",10)}
   ${bld("b",188,"Bijgebouw",9)}
   ${pump("pw",154,414)}${pump("pb",210,414)}`;
@@ -212,10 +214,10 @@ function buildTab(){
   $("mimic").setAttribute("viewBox","0 -16 800 706");
   $("mimic").innerHTML = `${DEFS}
   <path id="p_koel" d="M268,141 L268,18 L440,18 L440,141" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M268,141 L268,18 L440,18 L440,141"/>
-  <path id="p_routeA" d="M400,651 L400,560 L270,560 L270,339" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M400,651 L400,560 L270,560 L270,339"/>
+  <path id="p_routeA" d="M430,339 L430,450 L270,450 L270,339" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M430,339 L430,450 L270,450 L270,339"/>
   ${P("uit","M230,150 L300,150")}${P("in","M300,330 L230,330")}
   ${P("vatout","M380,150 L460,150")}${P("aanW","M460,150 L460,80 L520,80")}${P("aanB","M460,150 L460,430 L520,430")}
-  ${P("retW","M520,300 L490,300 L490,660")}${P("retB","M520,640 L490,640")}${P("retvat","M490,660 L340,660 L340,420")}
+  ${P("retW","M520,300 L490,300 L490,330")}${P("retB","M520,640 L490,640 L490,330")}${P("retvat","M490,330 L380,330")}
   <text class="l" id="v_live" x="796" y="-4" text-anchor="end" style="font-size:11px">laden…</text>
   <rect class="box" x="4" y="4" width="226" height="330" rx="12"/><text class="h" x="16" y="30">Sjakie</text>
   <g transform="translate(208,24)"><circle r="12" fill="none" stroke="var(--line)" stroke-width="1.6"/><g id="fan"><path d="M0,0 L0,-9 A9,9 0 0 1 7.5,-5 Z M0,0 L8,4.5 A9,9 0 0 1 0,9 Z M0,0 L-8,4.5 A9,9 0 0 1 -7.5,-5 Z" fill="var(--dim)"/></g></g>
@@ -229,7 +231,7 @@ function buildTab(){
   <text class="l" x="340" y="82" text-anchor="middle" style="fill:#e8eef0;font-size:13px">SWW</text><text class="l" x="340" y="370" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font-size:11px">WPstart = 0</text><text class="v" id="v_dvat" x="340" y="394" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font:700 20px -apple-system,Roboto,sans-serif">–</text><text class="v" id="v_t5" x="340" y="108" text-anchor="middle" style="font:700 24px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="340" y="126" text-anchor="middle" style="fill:#e8eef0">set –</text>
   ${v3("kv",268,150)}
   <g id="k_k3" transform="translate(420,150)"><path d="M-12,-9 L12,9 L12,-9 L-12,9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/></g>
-  ${v3("k4",400,660)}
+  <g id="k_k4" transform="translate(430,330) rotate(180) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.6"/></g>
   ${pump("pw",506,300)}${pump("pb",506,640)}
   <rect class="box" x="4" y="348" width="226" height="226" rx="12"/><text class="h" x="16" y="374">Buiten</text><text class="v" id="v_buiten" x="218" y="374" text-anchor="end" style="font-size:19px">–</text>
   <g transform="translate(62,436) scale(1.6)"><circle r="20" fill="#0c1418" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
@@ -286,8 +288,6 @@ function render(s){
   if(v.tKamerW!=null && v.tKamerW<19) A("Woonkamer < 19 °C","Kamer < 19°");
   if(v.klep4===false && v.modus!=="Koelen") A("Klep 4 uit: retour buiten vat om","Klep 4 uit");
   if(v.tKamerB!=null && v.tKamerB<18.5) A("Bijgebouw < 18,5 °C","Bijgeb. < 18,5°");
-  if(v.defrost) A("WP ontdooit","Ontdooien");
-  if(on(v.sww)) A("Boiler laadt","Boiler laadt");
   if(on(v.sww) && (on(v.pompW)||on(v.pompB))) A("Vloerpomp aan tijdens SWW","Pomp bij SWW");
   const copLaag = hz && !v.defrost && !on(v.sww) && v.cop!=null && v.cop>0 && v.cop<2.5;
   copSince = copLaag ? (copSince ?? Date.now()) : null;
@@ -298,13 +298,13 @@ function render(s){
   { const se=$("v_stat"), ok=!al.length; se.textContent = ok ? "ok" : sh[0]+(sh.length>1?" +"+(sh.length-1):"");
     se.style.fill = ok ? "var(--run)" : "var(--warn)"; $("c_stat").setAttribute("fill", ok ? "var(--run)" : "var(--warn)");
     se.removeAttribute("textLength"); let w=0; try{ w=se.getComputedTextLength(); }catch(e){}
-    if(w>76){ se.setAttribute("textLength",76); se.setAttribute("lengthAdjust","spacingAndGlyphs"); w=76; }
-    const SX = TAB ? 218 : 138; $("c_stat").setAttribute("cx", w>0 ? SX-w-(TAB?9:7) : SX-10);
+    const WM=TAB?120:68; if(w>WM){ se.setAttribute("textLength",WM); se.setAttribute("lengthAdjust","spacingAndGlyphs"); w=WM; }
+    const SX = TAB ? 218 : 138; $("c_stat").setAttribute("cx", w>0 ? SX-w-(TAB?14:11) : SX-10);
     let tt=se.querySelector("title"); if(!tt){ tt=document.createElementNS("http://www.w3.org/2000/svg","title"); } tt.textContent = ok ? "Geen afwijkingen" : al.join("\n"); se.appendChild(tt); }
   const mode = v.defrost ? "Ontdooien" : (v.modus || "–");
   const qW = on(v.pompW) && v.tAanW!=null && v.tRetW!=null ? 10/60*4.18*(v.tAanW-v.tRetW) : null;
   const qB = on(v.pompB) && v.tAanB!=null && v.tRetB!=null ? 9/60*4.18*(v.tAanB-v.tRetB) : null;
-  const k = [[hz?mode:(v.modus||"–"),"WP",v.defrost],[v.pTh!=null?nf(v.pTh,1)+" kW":"–","warmte"],[v.cop!=null&&hz?nf(v.cop,1):"–","COP"],[v.prijs!=null?"€"+nf(allIn(v.prijs),2):"–","prijs/kWh"]];
+  const k = [[hz?mode:(v.modus||"–"),"WP",v.defrost],[v.pTh!=null&&!v.defrost&&v.pTh>=0?nf(v.pTh,1)+" kW":"–","warmte"],[v.cop!=null&&hz&&!v.defrost&&v.cop>0?nf(v.cop,1):"–","COP"],[v.prijs!=null?"€"+nf(allIn(v.prijs),2):"–","prijs/kWh"]];
   $("kpis").innerHTML = k.map(([b,l,w]) => `<div class="kpi${w?" warn":""}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
   setT("v_modus", mode.charAt(0).toUpperCase()+mode.slice(1).toLowerCase()); $("c_modus").setAttribute("fill", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--dim)");
   $("r_modus").setAttribute("stroke", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--line)"); $("r_modus").setAttribute("fill", v.defrost ? "#2a2110" : hz ? "#0f2a20" : "#0c1418");
@@ -313,8 +313,8 @@ function render(s){
   $("fan").style.transformOrigin = "0 0"; $("fan").style.animation = hz ? "spin 1s linear infinite" : "none";
   setT("v_hz", v.compHz!=null ? nf(v.compHz,0)+" Hz" : "–");
   setT("v_pel", v.pEl!=null ? nf(v.pEl/1000,2) : "–");
-  setT("v_pth", v.pTh!=null ? nf(v.pTh,2) : "–");
-  setT("v_cop", v.cop!=null && hz ? nf(v.cop,2) : "–");
+  setT("v_pth", v.pTh!=null && !v.defrost && v.pTh>=0 ? nf(v.pTh,2) : "–");
+  setT("v_cop", v.cop!=null && hz && !v.defrost && v.cop>0 ? nf(v.cop,2) : "–");
   setT("v_deb", v.debiet!=null ? nf(v.debiet,1)+" l/m" : "–");
   setT("v_setp", v.setp!=null ? nf(v.setp,0)+" °C" : "–");
   setT("v_curve", v.curve==null ? "–" : v.curve ? "stooklijn" : "vast");
@@ -552,7 +552,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.7.0 tablet · ":"v3.7.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.8.0 tablet · ":"v3.8.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
