@@ -53,6 +53,7 @@ html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:n
 
 #logpag{display:none;flex-direction:column;min-height:0;flex:1;overflow:auto;padding:8px 8px 70px;max-width:760px;width:100%;margin:0 auto}
 html.log #wrap,html.bench #wrap{display:none!important}html.log #logpag{display:flex}html.bench #benchpag{display:flex}
+#r11pop{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:60}#r11pop.open{display:flex}#r11pop .sh{width:100%;max-width:480px;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:20px 20px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));color:var(--val);font-family:-apple-system,Roboto,sans-serif}#r11pop .grip{width:40px;height:4px;border-radius:2px;background:#ffffff30;margin:0 auto 14px}#r11pop .kop{display:flex;justify-content:space-between;align-items:baseline}#r11pop .kop b{font-size:20px}#r11pop .kop span,#r11pop .lbl{color:var(--dim);font-size:13px}#r11pop .info{font-size:14px;color:var(--val)}
 #spsheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:60}#spsheet.open{display:flex}
 #spsheet .sh{width:100%;max-width:480px;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:20px 20px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));color:var(--val);font-family:-apple-system,Roboto,sans-serif}
 #spsheet .grip{width:40px;height:4px;border-radius:2px;background:#ffffff30;margin:0 auto 14px}#spsheet .kop{display:flex;justify-content:space-between;align-items:baseline}#spsheet .kop b{font-size:20px}#spsheet .kop span,#spsheet .lbl,#spsheet .gr{color:var(--dim);font-size:13px}
@@ -60,7 +61,7 @@ html.log #wrap,html.bench #wrap{display:none!important}html.log #logpag{display:
 #spsheet .knop button{width:64px;height:64px;border-radius:50%;border:2px solid #3a4d56;background:#0c1418;font-size:34px;color:var(--val);line-height:1}#spsheet .knop button:disabled{color:var(--dim);opacity:.6}
 #sp_waarde{font:700 52px -apple-system,Roboto,sans-serif;color:#ffd27a;min-width:130px;text-align:center}#spsheet .gr{display:flex;justify-content:space-between;margin:0 6px;font-size:12px}
 #spsheet .info{margin-top:16px;padding:10px 12px;border-radius:12px;background:#2a2414;color:#ffd27a;font-size:13px;line-height:1.4}#spsheet .info:empty{display:none}
-#spsheet .dicht{display:block;margin:12px auto 0;background:none;border:0;color:var(--dim);font-size:14px;padding:8px 20px}
+#r11pop .dicht,#spsheet .dicht{display:block;margin:12px auto 0;background:none;border:0;color:var(--dim);font-size:14px;padding:8px 20px}
 #benchpag{display:none;flex-direction:column;min-height:0;flex:1;overflow:auto;padding:8px 8px 96px;max-width:760px;width:100%;margin:0 auto}
 #benchpag .top{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}#benchpag .top b{font-size:18px;color:var(--val)}#benchpag .top small{color:var(--dim);font-size:11px}
 #benchpag .k{background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:12px;padding:12px;margin-bottom:10px}#benchpag h3{margin:0 0 8px;font-size:14px;color:var(--val)}
@@ -194,7 +195,8 @@ function build(){
   </g>
   ${bld("w",4,"Woning",10)}
   ${bld("b",188,"Bijgebouw",9)}
-  ${pump("pw",154,414)}${pump("pb",210,414)}`;
+  ${pump("pw",154,414)}${pump("pb",210,414)}<text class="l" id="v_pmw" x="141" y="417" text-anchor="end" style="font-size:9px"></text><text class="l" id="v_pmb" x="223" y="417" style="font-size:9px"></text>
+  <rect id="hit_r11" x="4" y="158" width="142" height="46" fill="transparent" style="cursor:pointer"/>`;
 }
 
 function buildTab(){
@@ -205,7 +207,7 @@ function buildTab(){
   const v3 = (id,x,y) => `<g id="k_${id}" transform="translate(${x},${y}) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.6"/></g>`;
   const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(180)"><circle r="13" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/><path d="M-6,-10 L10,0 L-6,10" fill="none" stroke="var(--ink)" stroke-width="1.9"/></g>`;
   const bld = (k,y,name,flow) => `<rect class="box" id="box_${k}" x="520" y="${y}" width="276" height="340" rx="12"/>
-    <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="534" y="${y+12}" width="19" height="19"/><text class="h" x="560" y="${y+28}">${name}</text><text class="l" x="784" y="${y+28}" text-anchor="end">${flow} l/min</text>
+    <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="534" y="${y+12}" width="19" height="19"/><text class="h" x="560" y="${y+28}">${name}</text><text class="l" x="784" y="${y+28}" text-anchor="end"><tspan id="v_pm${k}" style="fill:var(--run)"></tspan>${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="534" y="${y+76}">–</text><text class="l" id="v_${k}rv" x="534" y="${y+97}">kamer</text>
     ${[0,6,12,18,24].map(h=>`<line x1="${534+h/24*220}" y1="${y+112}" x2="${534+h/24*220}" y2="${y+204}" stroke="#ffffff10"/><text x="${534+h/24*220}" y="${y+217}" text-anchor="middle" class="l" style="font-size:10px">${String(h).padStart(2,"0")}</text>`).join("")}
     <text class="l" x="784" y="${y+50}" text-anchor="end" style="font-size:11px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="700" y="${y+58}" width="84" height="34" rx="17" fill="#2a2414" stroke="#ffd27a" stroke-opacity=".7"/><text id="v_${k}streef" x="742" y="${y+81}" text-anchor="middle" style="font:700 18px -apple-system,Roboto,sans-serif;fill:#ffd27a">–</text></g>
@@ -232,7 +234,7 @@ function buildTab(){
   ${v3("kv",268,150)}
   <g id="k_k3" transform="translate(420,150)"><path d="M-12,-9 L12,9 L12,-9 L-12,9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/></g>
   <g id="k_k4" transform="translate(430,330) rotate(180) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.6"/></g>
-  ${pump("pw",506,300)}${pump("pb",506,640)}
+  ${pump("pw",506,300)}${pump("pb",506,640)}<rect id="hit_r11" x="4" y="224" width="226" height="60" fill="transparent" style="cursor:pointer"/>
   <rect class="box" x="4" y="348" width="226" height="226" rx="12"/><text class="h" x="16" y="374">Buiten</text><text class="v" id="v_buiten" x="218" y="374" text-anchor="end" style="font-size:19px">–</text>
   <g transform="translate(62,436) scale(1.6)"><circle r="20" fill="#0c1418" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
     <text y="-22.5" text-anchor="middle" class="l" style="font-size:6px">N</text><text x="23" y="2" class="l" style="font-size:6px">O</text><text y="28.5" text-anchor="middle" class="l" style="font-size:6px">Z</text><text x="-28" y="2" class="l" style="font-size:6px">W</text>
@@ -273,6 +275,12 @@ const verwVandaag = v => { const H=window.__bH; if(H==null) return null; const b
   return { dag, nu: dag*Math.min(1,(Date.now()-d0)/864e5), b, schatting: v.tMinV==null }; };
 const verwRij = (v,K) => { const x=verwVandaag(v); if(!x) return ""; const g=K&&K.dag?K.dag[2]:null, ok=g==null||g<=x.nu*1.1;
   return `<span title="Verwacht op ${nf(x.b,1)} °C buiten${x.schatting?" (huidige temp, schatting)":""}, zon niet meegerekend"><svg class="ti"><use href="#i-cal"/></svg>verwacht</span><b></b><b style="color:${ok?"var(--run)":"#ff8a5a"}">${nf(x.nu,1)}</b><b style="color:var(--dim);font-weight:400">dag ${nf(x.dag,1)}</b>`; };
+const volgRun = () => { const h=new Date().getHours(); return h>=7&&h<19 ? "19:00" : "07:00"; };
+let R11L=null, r11At=0;
+async function laadR11(force){ if(!force && Date.now()-r11At<300e3) return; r11At=Date.now(); const code=(()=>{try{return localStorage.getItem("schakelcode")}catch(e){return null}})(); if(!code) return;
+  try{ const r=await fetch("https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld/log?code="+encodeURIComponent(code),{cache:"no-store"}); if(!r.ok) return; const j=await r.json(); let a=j.log ?? j; if(typeof a==="string") a=JSON.parse(a||"[]");
+    R11L=(Array.isArray(a)?a:[]).find(x=>x.c==="R11" && /->|→/.test(x.m||""))||null; window.__r11L=R11L; }catch(e){} }
+window.__laadR11=laadR11; window.__volgRun=volgRun;
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
 function render(s){
   window.__v = s && s.v || {};
@@ -289,6 +297,7 @@ function render(s){
   if(v.klep4===false && v.modus!=="Koelen") A("Klep 4 uit: retour buiten vat om","Klep 4 uit");
   if(v.tKamerB!=null && v.tKamerB<18.5) A("Bijgebouw < 18,5 °C","Bijgeb. < 18,5°");
   if(on(v.sww) && (on(v.pompW)||on(v.pompB))) A("Vloerpomp aan tijdens SWW","Pomp bij SWW");
+  if(v.bijgbDtHoog===true) A("Doorstroming bijgebouw laag: aanvoer-retour > 5,5 K al 1 uur","Debiet bijgb");
   const copLaag = hz && !v.defrost && !on(v.sww) && v.cop!=null && v.cop>0 && v.cop<2.5;
   copSince = copLaag ? (copSince ?? Date.now()) : null;
   if(copSince!=null && Date.now()-copSince >= 300000) A("COP < 2,5 (5 min)","COP < 2,5");
@@ -317,7 +326,9 @@ function render(s){
   setT("v_cop", v.cop!=null && hz && !v.defrost && v.cop>0 ? nf(v.cop,2) : "–");
   setT("v_deb", v.debiet!=null ? nf(v.debiet,1)+" l/m" : "–");
   setT("v_setp", v.setp!=null ? nf(v.setp,0)+" °C" : "–");
-  setT("v_curve", v.curve==null ? "–" : v.curve ? "stooklijn" : "vast");
+  setT("v_curve", v.curve==null ? "–" : v.curve ? "stooklijn" : "vast ⓘ");
+  { const pw = v.wBegrensd===true ? "15 min/u" : on(v.pompW) ? "continu" : v.pompW===false ? "uit" : "", pb = v.bContinu===true ? "continu" : v.bContinu===false ? "≥20 min/u" : "";
+    const zt=(id,t)=>{ const e=$(id); if(e) e.textContent = TAB ? (t ? t+" · " : "") : t; }; zt("v_pmw", v.wBegrensd==null&&TAB ? "" : pw); zt("v_pmb", pb); }
   setT("v_wpuit", v.tWpUit!=null ? nf(v.tWpUit)+"°" : "–");
   setT("v_wpin", v.tWpIn!=null ? nf(v.tWpIn)+"°" : "–");
   { const sb = !hz && !v.defrost && !on(v.sww), m = v.tWpIn!=null && v.setp!=null ? v.tWpIn-(v.setp-4) : null; setT("v_dvat", !sb ? "n.a." : m!=null ? (m>0?"+":"")+nf(m)+" K" : "–"); }
@@ -405,6 +416,7 @@ window.onHomeyReady = onHomeyReady;
 <div class="gr"><span>min 17 °C</span><span>stap 0,5</span><span>max 22 °C</span></div>
 <div id="sp_info" class="info"></div>
 <button id="sp_dicht" class="dicht">Sluiten</button></div></div>
+<div id="r11pop"><div class="sh"><div class="grip"></div><div class="kop"><b>Setpoint R11</b><span id="r11_nu"></span></div><div id="r11_txt" class="info" style="text-align:left;line-height:1.45;margin:12px 0"></div><div id="r11_volg" class="lbl" style="text-align:left"></div><button id="r11_dicht" class="dicht">Sluiten</button></div></div>
 <div id="logpag"><div class="top"><b>Systeemlog</b><small id="logst">laden…</small></div><div class="filt" id="logfilt"></div><div id="loglijst"></div></div>
 <div id="benchpag"><div class="top"><b>Benchmark</b><small id="benchst">laden…</small></div><div id="benchin"><div class="leeg">Benchmark laden…</div></div></div>
 <div id="nav"><button id="nav_s" class="on">◫ Schema</button><button id="nav_b">▤ Benchmark</button><button id="nav_l">☰ Log</button></div>
@@ -461,6 +473,16 @@ window.addEventListener("load",boot);
   document.getElementById("sp_dicht").onclick=dicht; SH.onclick=e=>{ if(e.target===SH) dicht(); };
   document.addEventListener("click",e=>{ const c=e.target.closest&&e.target.closest(".spchip"); if(!c) return; g=c.dataset.g; const v=window.__v||{}; waarde=g==="w"?v.streefW:v.streefB; if(waarde==null) waarde=null; info.textContent=""; toon(); SH.classList.add("open"); });
 })();
+
+// ---- V015: reden laatste R11-wijziging (uit systeemlog) + volgende regelrun ----
+(function(){ const P=document.getElementById("r11pop");
+  const open=async(retry=true)=>{ const v=window.__v||{}; document.getElementById("r11_nu").textContent = v.setp!=null ? "nu "+String(v.setp).replace(".",",")+" °C" : "";
+    document.getElementById("r11_txt").textContent = window.__r11L ? window.__r11L.t.slice(11,16)+" "+(window.__r11L.t.slice(0,10)===new Date().toLocaleDateString("sv-SE")?"vandaag":window.__r11L.t.slice(8,10)+"-"+window.__r11L.t.slice(5,7))+": "+window.__r11L.m : "Reden laden…";
+    document.getElementById("r11_volg").textContent = v.curve ? "Stooklijn van de warmtepomp regelt." : "Volgende regelrun: "+window.__volgRun()+" (vast om 07:00 en 19:00).";
+    P.classList.add("open"); if(!window.__r11L && retry){ await window.__laadR11(true); if(P.classList.contains("open")) open(false); } else if(!window.__r11L) document.getElementById("r11_txt").textContent="Geen R11-wijziging in het systeemlog gevonden."; };
+  document.addEventListener("click",e=>{ if(e.target && e.target.id==="hit_r11") open(); });
+  document.getElementById("r11_dicht").onclick=()=>P.classList.remove("open"); P.onclick=e=>{ if(e.target===P) P.classList.remove("open"); };
+  window.__laadR11(); setInterval(()=>{ if(!document.hidden) window.__laadR11(); },300e3); })();
 
 // ---- pagina 2: systeemlog (alleen lezen, route /log van Riks Homey-app) ----
 (function(){
@@ -552,7 +574,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.8.1 tablet · ":"v3.8.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.0 tablet · ":"v3.9.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
