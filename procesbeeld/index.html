@@ -65,7 +65,7 @@ html.log #wrap,html.bench #wrap{display:none!important}html.log #logpag{display:
 #benchpag{display:none;flex-direction:column;min-height:0;flex:1;overflow:auto;padding:8px 8px 96px;max-width:760px;width:100%;margin:0 auto}
 #benchpag .top{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}#benchpag .top b{font-size:18px;color:var(--val)}#benchpag .top small{color:var(--dim);font-size:11px}
 #benchpag .k{background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:12px;padding:12px;margin-bottom:10px}#benchpag h3{margin:0 0 8px;font-size:14px;color:var(--val)}
-#benchpag .ax{font-size:10px;fill:var(--dim)}#benchpag .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+#benchpag .ax{font-size:10px;fill:var(--dim)}#benchpag h3.vk{margin:4px 2px 6px;font:600 12px -apple-system,Roboto,sans-serif;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}#benchpag .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
 #benchpag .tg div{background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:10px;padding:8px 10px}#benchpag .tg span{font-size:11px;color:var(--dim)}#benchpag .tg b{display:block;font:700 20px -apple-system,Roboto,sans-serif;color:var(--val)}#benchpag .tg small{font-size:11px;color:var(--dim)}
 #benchpag .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--dim);margin-top:4px}#benchpag .lg i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
 #benchpag table{width:100%;border-collapse:collapse}#benchpag th{color:var(--dim);font-weight:400;text-align:right;padding:4px 3px;font-size:11px}#benchpag td{text-align:right;padding:5px 3px;border-top:1px solid #ffffff12;font:600 12.5px ui-monospace,Menlo,monospace;color:var(--val)}#benchpag th:first-child,#benchpag td:first-child{text-align:left}
@@ -105,7 +105,7 @@ html.tab #msg{position:fixed;left:16px;bottom:8px}
 <div id="wrap">
   <span id="src" hidden>laden…</span>
   <div class="kpis" id="kpis" style="display:none"></div>
-  <svg id="mimic" viewBox="0 0 360 611" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
+  <svg id="mimic" viewBox="0 0 360 631" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
   <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="border-left:1px solid #ffb02055;padding-left:14px;font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
   <div id="msg" hidden></div>
 </div>
@@ -148,16 +148,16 @@ function build(){
     ${row(x,538,"Aanvoer","v_"+k+"aan","heat")}${row(x,556,"Retour","v_"+k+"ret","back")}${row(x,574,"ΔT vloer","v_"+k+"dt","delta")}${row(x,592,"Warmte","v_"+k+"q","flame")}`;
   $("mimic").innerHTML = `
   ${DEFS}
-  ${P("retvat","M180,396 L180,378 L326,378 L326,236 L282,236")}
+  ${P("retvat","M180,404 L180,384 L312,384 L312,236 L282,236")}
   <path id="p_koel" d="M200,126 L200,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M200,126 L200,40 L350,40 L350,228 L342,228"/>
-  <path id="p_routeA" d="M196,369 L196,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M196,369 L196,242"/>
+  <path id="p_routeA" d="M196,375 L196,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M196,375 L196,242"/>
   ${P("uit","M146,135 L214,135")}
   ${P("in","M214,236 L146,236")}
   ${P("vatout","M282,135 L338,135 L338,366")}
-  ${P("aanW","M338,366 L30,366 L30,432")}
-  ${P("aanB","M338,366 L338,432")}
-  ${P("retW","M154,432 L154,396 L180,396")}
-  ${P("retB","M210,432 L210,396 L180,396")}
+  ${P("aanW","M338,366 L30,366 L30,452")}
+  ${P("aanB","M338,366 L338,452")}
+  ${P("retW","M154,452 L154,404 L180,404")}
+  ${P("retB","M210,452 L210,404 L180,404")}
   <text class="l" id="v_live" x="356" y="11" text-anchor="end" style="font-size:10px">laden…</text>
   <!-- WP -->
   <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
@@ -179,7 +179,7 @@ function build(){
   ${valve("k3",338,170,90)}
   <g id="k_kv" transform="translate(200,135)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
   
-  <g id="k_k4" transform="translate(196,378) rotate(-90)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
+  <g id="k_k4" transform="translate(196,384) rotate(-90)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
   <!-- buiten -->
   <g transform="translate(0,-6)">
   <rect class="box" x="4" y="248" width="142" height="118" rx="9"/>
@@ -193,9 +193,9 @@ function build(){
   ${I("cloud",12,347)}<text class="l" x="27" y="347">Bewolking</text><text class="v" id="v_cloud" x="138" y="347" text-anchor="end">–</text>
   ${I("sun",12,362)}<text class="l" x="27" y="362">Zon ramen</text><text class="v" id="v_zon" x="138" y="362" text-anchor="end" style="font-size:10px">–</text>
   </g>
-  ${bld("w",4,"Woning",10)}
-  ${bld("b",188,"Bijgebouw",9)}
-  ${pump("pw",154,414)}${pump("pb",210,414)}<text class="l" id="v_pmw" x="141" y="417" text-anchor="end" style="font-size:9px"></text><text class="l" id="v_pmb" x="223" y="417" style="font-size:9px"></text>
+  <g transform="translate(0,20)">${bld("w",4,"Woning",10)}
+  ${bld("b",188,"Bijgebouw",9)}</g>
+  ${pump("pw",154,429)}${pump("pb",210,429)}<text class="l" x="141" y="426" text-anchor="end" style="font-size:8px">pomp</text><text class="l" id="v_pmw" x="141" y="437" text-anchor="end" style="font-size:9.5px"></text><text class="l" x="223" y="426" style="font-size:8px">pomp</text><text class="l" id="v_pmb" x="223" y="437" style="font-size:9.5px"></text>
   <rect id="hit_r11" x="4" y="158" width="142" height="46" fill="transparent" style="cursor:pointer"/>`;
 }
 
@@ -281,6 +281,7 @@ async function laadR11(force){ if(!force && Date.now()-r11At<300e3) return; r11A
   try{ const r=await fetch("https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld/log?code="+encodeURIComponent(code),{cache:"no-store"}); if(!r.ok) return; const j=await r.json(); let a=j.log ?? j; if(typeof a==="string") a=JSON.parse(a||"[]");
     R11L=(Array.isArray(a)?a:[]).find(x=>x.c==="R11" && /->|→/.test(x.m||""))||null; window.__r11L=R11L; }catch(e){} }
 window.__laadR11=laadR11; window.__volgRun=volgRun;
+window.__verwVandaag=verwVandaag; window.__kwhCalc=kwhCalc;
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
 function render(s){
   window.__v = s && s.v || {};
@@ -289,7 +290,7 @@ function render(s){
   const hz = (v.compHz||0) > 0;
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
     $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), ti=n=>`<svg class="ti"><use href="#i-${n}"/></svg>`, r=(l,a,fm,s="")=>`<span class="${s}">${ti(/€/.test(l)?"coins":"cal")}${l}</span>`+[a[1],a[2],a[0]].map((x,i)=>`<b class="${s}${i===2?" t":""}">${fm(x)}</b>`).join(""), z=[null,null,null];
-      return (TAB ? `<span class="kop" style="grid-column:1/-1">${ti("bars")}Energieverbruik Sjakie</span><span></span><i>SWW</i><i>verw.</i><i>totaal</i>` : `<span class="kop">${ti("bars")}Energieverbruik</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`)+r("vandaag kWh",K?K.dag:z,c)+verwRij(v,K)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
+      return (TAB ? `<span class="kop" style="grid-column:1/-1">${ti("bars")}Energieverbruik Sjakie</span><span></span><i>SWW</i><i>verw.</i><i>totaal</i>` : `<span class="kop">${ti("bars")}Energieverbruik</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`)+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
   const al = [], sh = [], A = (l,s) => { al.push(l); sh.push(s); };
   if(v.modbusOk===false) A("Modbus weg: herstart Modbus-app","Modbus weg");
   if(v.tAanW!=null && v.tAanW>33) A("Vloeraanvoer woning > 33 °C","Vloer > 33°");
@@ -517,7 +518,9 @@ window.addEventListener("load",boot);
       x.sv=x.buiten==null?null:Math.max(0,x.H*Math.max(0,20-x.buiten)*24/1000-5-(x.zon||0)*8)/cop(x.buiten); });
     const L=D[D.length-1], lg=gem(L), afw=(g,v)=>g==null||!v?null:(g/v-1)*100;
     const a=afw(lg,L.sv), dl=d=>d.slice(8,10)+"-"+d.slice(5,7);
-    let h=`<div class="tg"><div><span>${dl(L.d)} gemeten</span><b>${f(lg)}</b><small>kWh verwarmen</small></div><div><span>Verwacht</span><b>${f(L.sv)}</b><small>kWh · ${f(L.H,0)} W/K</small></div><div><span>Verschil</span><b style="color:${a==null?"var(--val)":a>10?"#ff8a5a":"var(--run)"}">${a==null?"–":(a>=0?"+":"")+f(a,0)+"%"}</b><small>t.o.v. verwacht</small></div></div>`;
+    let h=""; { const v=window.__v||{}, x=window.__verwVandaag?window.__verwVandaag(v):null, K=window.__kwhCalc?window.__kwhCalc(v):null, g=K&&K.dag?K.dag[2]:null;
+      if(x){ const p=g==null||!x.nu?null:(g/x.nu-1)*100; h+=`<h3 class="vk">Vandaag tot nu</h3><div class="tg"><div><span>Gemeten</span><b>${f(g)}</b><small>kWh verwarmen</small></div><div><span>Verwacht tot nu</span><b>${f(x.nu)}</b><small>kWh · hele dag ${f(x.dag)}</small></div><div><span>Verschil</span><b style="color:${p==null?"var(--val)":p>10?"#ff8a5a":"var(--run)"}">${p==null?"–":(p>=0?"+":"")+f(p,0)+"%"}</b><small>op ${f(x.b)} °C${x.schatting?" (nu)":" (gem. vandaag)"}</small></div></div><h3 class="vk">Gisteren</h3>`; } }
+    h+=`<div class="tg"><div><span>${dl(L.d)} gemeten</span><b>${f(lg)}</b><small>kWh verwarmen</small></div><div><span>Verwacht</span><b>${f(L.sv)}</b><small>kWh · ${f(L.H,0)} W/K</small></div><div><span>Verschil</span><b style="color:${a==null?"var(--val)":a>10?"#ff8a5a":"var(--run)"}">${a==null?"–":(a>=0?"+":"")+f(a,0)+"%"}</b><small>t.o.v. verwacht</small></div></div>`;
     const T=document.documentElement.classList.contains("tab"), W=T?560:380,H=T?330:170,x0=26,y0=10,w=W-34,hh=H-40, mx=Math.max(5,...D.map(x=>Math.max(gem(x)||0,x.sv||0)))*1.1, bw=w/D.length, Y=v=>y0+hh-v/mx*hh;
     let g=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`; const st=mx>20?10:5;
     for(let v=0;v<=mx;v+=st) g+=`<line x1="${x0}" y1="${Y(v)}" x2="${x0+w}" y2="${Y(v)}" stroke="#ffffff14"/><text x="${x0-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`;
@@ -574,7 +577,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.0 tablet · ":"v3.9.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.1 tablet · ":"v3.9.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
