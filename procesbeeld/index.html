@@ -100,7 +100,7 @@ html.tab #pt{border-left:none!important;padding-left:0!important;font-size:40px!
 html.tab #msg{position:fixed;left:16px;bottom:8px}
 #dttrend,#dttrend2{align-self:center;width:100%;max-width:364px;margin-top:6px;box-sizing:border-box;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:6px 8px 4px}
 #dttrend .kp,#dttrend2 .kp{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--val);font-weight:700}#dttrend .kp i,#dttrend2 .kp i{font-style:normal;font-weight:400;color:var(--dim);font-size:11px}
-#dttrend .lg,#dttrend2 .lg{display:flex;gap:12px;font-size:11px;color:var(--dim);margin-top:2px}#dttrend .lg b,#dttrend2 .lg b{font-weight:700}#dttrend svg,#dttrend2 svg{display:block;width:100%;height:auto}
+#dttrend .lg,#dttrend2 .lg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11px;color:var(--dim);margin-top:2px}#dttrend .lg b,#dttrend2 .lg b{font-weight:700}#dttrend svg,#dttrend2 svg{display:block;width:100%;height:auto}
 html:not(.tab) #dttrend{display:none!important}html.tab #dttrend2{display:none!important}#dttrend2{margin:0 0 10px;max-width:none;width:auto;align-self:stretch}
 html.tab #dttrend{width:auto!important;grid-column:2;grid-row:3;align-self:start;max-width:none;margin:0;padding:12px 14px;border-radius:12px}html.tab #dttrend .kp{font-size:15px}html.tab #dttrend .lg{font-size:13px}
 </style>
@@ -301,7 +301,7 @@ const drawDt1 = (v,B) => { if(!B) return; const T=v.dtTrend||window.__dtB; if(!T
   const h0=new Date(t0); h0.setMinutes(0,0,0); for(let t=+h0+36e5;t<t1;t+=36e5){ const h=new Date(t).getHours(); if(h%6) continue; g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-Bt}" stroke="#ffffff10"/><text x="${X(t)}" y="${H-4}" text-anchor="middle" style="font-size:9px;fill:var(--dim)">${String(h).padStart(2,"0")}</text>`; }
   g+=lijn(T.w,"#3ddc97")+lijn(T.b,"#5ab0ff")+"</svg>";
   const nu=a=>{ const p=[...a].reverse().find(p=>p[1]!=null); return p&&t1-p[0]<9e5?nf(p[1])+" K":"pomp uit"; };
-  B.innerHTML=`<div class="kp"><span>ΔT vloer (aanvoer − retour)</span><i>24 uur</i></div>${g}<div class="lg"><span style="color:#3ddc97">━ Woning <b>${nu(T.w)}</b></span><span style="color:#5ab0ff">━ Bijgebouw <b>${nu(T.b)}</b></span><span style="color:#ff8a5a">┅ 5,5 K</span></div>`; };
+  B.innerHTML=`<div class="kp"><span>ΔT vloer (aanvoer − retour)</span><i>24 uur</i></div>${g}<div class="lg"><span style="color:#3ddc97">━ Woning, nu <b>${nu(T.w)}</b></span><span style="color:#5ab0ff">━ Bijgebouw, nu <b>${nu(T.b)}</b></span><span style="color:#ff8a5a">┅ grens 5,5 K</span></div>`; };
 window.__drawDt=drawDt;
 function render(s){
   window.__v = s && s.v || {};
@@ -598,7 +598,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.6 tablet · ":"v3.9.6 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.9.7 tablet · ":"v3.9.7 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
