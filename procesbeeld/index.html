@@ -148,8 +148,8 @@ function build(){
   $("mimic").innerHTML = `
   ${DEFS}
   ${P("retvat","M180,396 L180,280 L232,280")}
-  <path id="p_koel" d="M216,126 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
-  <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
+  <path id="p_koel" d="M216,126 L216,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M216,126 L216,40 L350,40 L350,228 L342,228"/>
+  <path id="p_routeA" d="M189,320 L214,320 L214,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M189,320 L214,320 L214,242"/>
   ${P("uit","M146,135 L232,135")}
   ${P("in","M232,236 L146,236")}
   ${P("vatout","M300,135 L338,135 L338,372")}
@@ -211,8 +211,8 @@ function buildTab(){
     ${row(534,y+246,250,"heat","Aanvoer","v_"+k+"aan")}${row(534,y+272,250,"back","Retour","v_"+k+"ret")}${row(534,y+298,250,"delta","ΔT vloer","v_"+k+"dt")}${row(534,y+324,250,"flame","Warmte","v_"+k+"q",false)}`;
   $("mimic").setAttribute("viewBox","0 -16 800 706");
   $("mimic").innerHTML = `${DEFS}
-  <path id="p_koel" d="M268,141 L268,18 L440,18 L440,141" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
-  <path id="p_routeA" d="M400,651 L400,560 L270,560 L270,339" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/>
+  <path id="p_koel" d="M268,141 L268,18 L440,18 L440,141" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M268,141 L268,18 L440,18 L440,141"/>
+  <path id="p_routeA" d="M400,651 L400,560 L270,560 L270,339" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M400,651 L400,560 L270,560 L270,339"/>
   ${P("uit","M230,150 L300,150")}${P("in","M300,330 L230,330")}
   ${P("vatout","M380,150 L460,150")}${P("aanW","M460,150 L460,80 L520,80")}${P("aanB","M460,150 L460,430 L520,430")}
   ${P("retW","M520,300 L490,300 L490,660")}${P("retB","M520,640 L490,640")}${P("retvat","M490,660 L340,660 L340,420")}
@@ -284,6 +284,7 @@ function render(s){
   if(v.modbusOk===false) A("Modbus weg: herstart Modbus-app","Modbus weg");
   if(v.tAanW!=null && v.tAanW>33) A("Vloeraanvoer woning > 33 °C","Vloer > 33°");
   if(v.tKamerW!=null && v.tKamerW<19) A("Woonkamer < 19 °C","Kamer < 19°");
+  if(v.klep4===false && v.modus!=="Koelen") A("Klep 4 uit: retour buiten vat om","Klep 4 uit");
   if(v.tKamerB!=null && v.tKamerB<18.5) A("Bijgebouw < 18,5 °C","Bijgeb. < 18,5°");
   if(v.defrost) A("WP ontdooit","Ontdooien");
   if(on(v.sww)) A("Boiler laadt","Boiler laadt");
@@ -354,8 +355,10 @@ function render(s){
   pipe("aanW", v.tAanW, on(v.pompW)); pipe("retW", v.tRetW, on(v.pompW));
   pipe("aanB", v.tAanB, on(v.pompB)); pipe("retB", v.tRetB, on(v.pompB));
   const koel = v.modus==="Koelen";
-  $("p_routeA").setAttribute("opacity", v.klep4===false ? "1" : ".45");
-  $("p_koel").setAttribute("opacity", koel ? "1" : ".45"); $("p_koel").style.stroke = koel ? tcol(v.tWpUit) : "var(--pipe)";
+  // V003: route in gebruik = blauw, doorgetrokken, met stromingspijltjes; anders grijs gestippeld
+  const blauw = (id,act) => { const p=$("p_"+id), f=$("f_"+id); p.setAttribute("opacity", act ? "1" : ".45"); p.style.stroke = act ? "#5ab0ff" : "var(--pipe)";
+    p.setAttribute("stroke-dasharray", act ? "none" : "4 4"); p.style.filter = act ? "drop-shadow(0 0 4px #5ab0ff)" : "none"; if(f) f.classList.toggle("on", act); };
+  blauw("koel", koel && wpRun); blauw("routeA", v.klep4===false && anyPump);
   $("k_kv").querySelectorAll("path").forEach(e => e.setAttribute("stroke", v.modus==null ? "var(--dim)" : koel ? "var(--ink)" : "var(--run)"));
   setT("pt", v.prijs!=null ? "€ "+nf(allIn(v.prijs),2)+" /kWh" : "–");
   window.__pijlen = () => { document.querySelectorAll(".pijlen").forEach(e=>e.remove());
@@ -549,7 +552,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.6.0 tablet · ":"v3.6.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.7.0 tablet · ":"v3.7.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
