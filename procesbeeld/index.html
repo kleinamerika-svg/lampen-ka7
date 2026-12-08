@@ -265,6 +265,12 @@ async function loadSpark(g){ if(Date.now()-spAt<300e3) return; spAt=Date.now(); 
       out[k]=(r.values||[]).filter(x=>x.v!=null).map(x=>[Date.parse(x.t),x.v]); }catch(e){ if(SP&&SP[k]) out[k]=SP[k]; } }
   SP=out; }
 window.loadSpark=loadSpark; window.getSP=()=>SP;
+// verwacht verbruik verwarmen vandaag (zelfde model als benchmark; H uit benchmarkdata, zon nog niet meegerekend)
+const verwVandaag = v => { const H=window.__bH; if(H==null) return null; const b = v.tMinV!=null&&v.tMaxV!=null ? (v.tMinV+v.tMaxV)/2 : v.tBuiten; if(b==null) return null;
+  const cop=Math.max(2,Math.min(6,b<0?4+b*.12:4+b/10)), dag=Math.max(0,H*Math.max(0,20-b)*24/1000-5)/cop, d0=new Date(); d0.setHours(0,0,0,0);
+  return { dag, nu: dag*Math.min(1,(Date.now()-d0)/864e5), b, schatting: v.tMinV==null }; };
+const verwRij = (v,K) => { const x=verwVandaag(v); if(!x) return ""; const g=K&&K.dag?K.dag[2]:null, ok=g==null||g<=x.nu*1.1;
+  return `<span title="Verwacht op ${nf(x.b,1)} °C buiten${x.schatting?" (huidige temp, schatting)":""}, zon niet meegerekend"><svg class="ti"><use href="#i-cal"/></svg>verwacht</span><b></b><b style="color:${ok?"var(--run)":"#ff8a5a"}">${nf(x.nu,1)}</b><b style="color:var(--dim);font-weight:400">dag ${nf(x.dag,1)}</b>`; };
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
 function render(s){
   window.__v = s && s.v || {};
@@ -273,7 +279,7 @@ function render(s){
   const hz = (v.compHz||0) > 0;
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
     $("kwh").innerHTML = (()=>{ const E=eurCalc(v), e=x=>x==null?"–":nf(x,2), ti=n=>`<svg class="ti"><use href="#i-${n}"/></svg>`, r=(l,a,fm,s="")=>`<span class="${s}">${ti(/€/.test(l)?"coins":"cal")}${l}</span>`+[a[1],a[2],a[0]].map((x,i)=>`<b class="${s}${i===2?" t":""}">${fm(x)}</b>`).join(""), z=[null,null,null];
-      return (TAB ? `<span class="kop" style="grid-column:1/-1">${ti("bars")}Energieverbruik Sjakie</span><span></span><i>SWW</i><i>verw.</i><i>totaal</i>` : `<span class="kop">${ti("bars")}Energieverbruik</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`)+r("vandaag kWh",K?K.dag:z,c)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
+      return (TAB ? `<span class="kop" style="grid-column:1/-1">${ti("bars")}Energieverbruik Sjakie</span><span></span><i>SWW</i><i>verw.</i><i>totaal</i>` : `<span class="kop">${ti("bars")}Energieverbruik</span><i>SWW</i><i>verwarmen</i><i>totaal</i>`)+r("vandaag kWh",K?K.dag:z,c)+verwRij(v,K)+r("vandaag €",E.dag,e)+r("maand kWh",K?K.maand:z,c,"sep")+r("maand €",E.maand,e); })(); }
   const al = [], sh = [], A = (l,s) => { al.push(l); sh.push(s); };
   if(v.modbusOk===false) A("Modbus weg: herstart Modbus-app","Modbus weg");
   if(v.tAanW!=null && v.tAanW>33) A("Vloeraanvoer woning > 33 °C","Vloer > 33°");
@@ -500,6 +506,7 @@ window.addEventListener("load",boot);
   async function blaad(force){ if(!force && Date.now()-bat<300e3) return; bat=Date.now(); const code=(()=>{try{return localStorage.getItem("schakelcode")}catch(e){return null}})(); if(!code) return;
     try{ const r=await fetch("https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld/benchmark?code="+encodeURIComponent(code),{cache:"no-store"});
       if(r.status===404) bdata=false; else if(r.ok){ const j=await r.json(); let a=j.benchmark ?? j; if(typeof a==="string") a=JSON.parse(a||"{}"); bdata=a&&a.dagen?a:false; }
+      if(bdata&&bdata.dagen){ const cop=b=>Math.max(2,Math.min(6,b<0?4+b*.12:4+b/10)), hs=bdata.dagen.slice().sort((a,b)=>a.d<b.d?-1:1).slice(-7).map(x=>{ const m=gem(x); return m==null||x.buiten==null||x.buiten>=18?null:(m*cop(x.buiten)+5+(x.zon||0)*8)*1000/24/(20-x.buiten); }).filter(x=>x!=null).sort((a,b)=>a-b); window.__bH=hs.length>=3?hs[Math.floor(hs.length/2)]:null; }
       document.getElementById("benchst").textContent=bdata&&bdata.bijgewerkt?"bijgewerkt "+bdata.bijgewerkt.slice(8,10)+"-"+bdata.bijgewerkt.slice(5,7)+" "+bdata.bijgewerkt.slice(11,16):""; }
     catch(e){ if(bdata==null) bdata=false; document.getElementById("benchst").textContent="geen verbinding"; }
     bteken(); }
@@ -512,6 +519,7 @@ window.addEventListener("load",boot);
   addEventListener("touchend",e=>{ if(x0==null) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null; if(Math.abs(dx)>70 && Math.abs(dx)>2*Math.abs(dy)){ const i=PAG.indexOf(zet.p||"schema"); zet(PAG[Math.max(0,Math.min(2,i+(dx<0?1:-1)))]); } },{passive:true});
   setInterval(()=>{ if(!document.hidden && document.documentElement.classList.contains("log")) laad(); },60e3);
   let p0="schema"; try{ p0=localStorage.getItem("pbPagina")||"schema"; }catch(e){} zet(p0);
+  if(zet.p!=="bench") blaad(true); setInterval(()=>{ if(!document.hidden) blaad(); },3600e3);
 })();
 
 // WakeLock activatie (scherm blijft aan zonder fullscreen-melding)
@@ -541,7 +549,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.5.2 tablet · ":"v3.5.2 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.6.0 tablet · ":"v3.6.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
