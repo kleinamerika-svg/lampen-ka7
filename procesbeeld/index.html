@@ -89,8 +89,8 @@ html.v4:not(.log):not(.bench) #v4{display:flex}
 html.v4 #wrap{max-width:520px}
 #v4{flex-direction:column;flex:1;min-height:0;width:100%;padding:max(14px,env(safe-area-inset-top)) 14px 8px;font-family:Inter,-apple-system,Roboto,sans-serif;font-feature-settings:"tnum" 1;color:#1f3a1a;-webkit-tap-highlight-color:transparent}
 html.v4 #nav{background:#ffffffb8;border-top:0;border-radius:26px 26px 0 0;box-shadow:0 -8px 30px -14px #4d7a1a55;backdrop-filter:blur(14px);padding:10px 14px max(12px,env(safe-area-inset-bottom));justify-content:space-around}
-html.v4 #nav button{font:500 15px Inter,-apple-system,Roboto,sans-serif;color:#2b3f26;padding:10px 18px;border-radius:99px;border:0}
-html.v4 #nav button.on{background:linear-gradient(180deg,#22632a,#174a17);color:#fff;font-weight:700;padding:11px 24px;box-shadow:0 6px 14px -6px #174a17aa}
+html.v4 #nav button{font:500 15px Inter,-apple-system,Roboto,sans-serif;white-space:nowrap;color:#2b3f26;padding:10px 16px;border-radius:99px;border:0}
+html.v4 #nav button.on{background:linear-gradient(180deg,#22632a,#174a17);color:#fff;font-weight:700;padding:11px 20px;box-shadow:0 6px 14px -6px #174a17aa}
 
 /* v4: Benchmark en Log in lichte stijl */
 html.v4 #benchpag,html.v4 #logpag{--val:#14290f;--ink:#1b2e16;--dim:#3d5a36;--run:#2f7d22;--warn:#b45309;font-family:Inter,-apple-system,Roboto,sans-serif;font-feature-settings:"tnum" 1;padding-left:14px;padding-right:14px}
@@ -706,7 +706,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#174a17,#2a6b22)}
 .bar u{position:absolute;top:-4px;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:#123b1266}
 .bar b{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:2px solid #1d5a1f;box-shadow:0 2px 6px #0003}
-.sub{display:flex;justify-content:space-between;font-size:12px;margin-top:9px;color:#3d5a36}
+.sub{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:12px;margin-top:9px;color:#3d5a36}
 .wp{margin-top:10px;padding:12px 18px 11px}
 .wh{display:flex;align-items:center;gap:12px}
 .fan{width:34px;height:34px;border-radius:11px;background:#dcefc0;display:grid;place-items:center;color:#1d5a1f}
@@ -725,7 +725,7 @@ svg.fl{display:block;width:100%;margin:-4px 0 -2px}svg text{font-family:Inter,-a
 .facts>div:last-child{border:0}.facts .ic{color:#1d3a18}
 .facts .k{flex:1;color:#1b2e16;white-space:nowrap}.facts .v{font-weight:500;color:#14290f;text-align:right}
 .facts #hit_r11 *{pointer-events:none}.facts #hit_r11{cursor:pointer}
-.trend{margin-top:8px;padding:10px 16px 6px}.trend .th{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:#3d5a36}.trend .th b{font-size:14px;color:#14290f;font-weight:700}.trend .lg{display:flex;gap:14px;font-size:12px}.trend .lg i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.trend svg{display:block;width:100%;margin-top:4px}.ver{margin-top:auto;padding-top:6px;text-align:center;font-size:10.5px;color:#3d5a3680}`;
+.trend{margin-top:8px;padding:10px 16px 6px}.trend .th{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;gap:8px;font-size:13px;color:#3d5a36}.trend .th b{font-size:14px;color:#14290f;font-weight:700}.trend .lg{display:flex;gap:14px;font-size:12px}.trend .lg i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.trend svg{display:block;width:100%;margin-top:4px}.ver{margin-top:auto;padding-top:6px;text-align:center;font-size:10.5px;color:#3d5a3680}`;
   const nf=(x,d=1)=>(x==null||isNaN(x))?"–":Number(x).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
   const sg=x=>x==null||isNaN(x)?"–":(x>0?"+":x<0?"−":"")+nf(Math.abs(x));
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -749,7 +749,7 @@ svg.fl{display:block;width:100%;margin:-4px 0 -2px}svg text{font-family:Inter,-a
     const chip=def?`<div class="chip warn">${ic("snow")}ontdooien</div>`:hz?`<div class="chip">${ic("puls")}${nf(v.compHz,0)} Hz</div>`:`<div class="chip uit">${m!=null&&sb?"start over "+nf(Math.max(0,m))+" K":"uit"}</div>`;
     const wpRun=hz||(v.debiet||0)>3, pmp=on(v.pompW)||on(v.pompB), HOT="#ec5518", RET="#5f8f2a", GR="#123b1233";
     const heat=hz||sww||def, vw=v.tAanW!=null&&v.tRetW!=null&&v.tAanW-v.tRetW>0.5, cl=a=>a?HOT:GR, cr=a=>a?RET:GR;
-    const vat=v.t5, Y=t=>8+(60-Math.max(40,Math.min(60,t)))/20*134, lt=v.planTemp!=null?v.planTemp:56;
+    const vat=v.t5, Y=t=>8+(60-Math.max(40,Math.min(60,t)))/20*134, lt=v.planTemp>40?v.planTemp:56;
     const tk=(t,c,l,d)=>`<line x1="194" x2="201" y1="${Y(t)}" y2="${Y(t)}" stroke="${c}" stroke-width="1.6" ${d?'stroke-dasharray="2 2"':''}/>`+(l?`<text x="204" y="${Y(t)+3.5}" font-size="10.5" fill="${c}">${l}</text>`:"");
     const fl=`<svg class="fl" viewBox="0 0 340 150"><defs>
       <linearGradient id="v4vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e83a12"/><stop offset=".3" stop-color="#f57a1c"/><stop offset=".55" stop-color="#f3d23a"/><stop offset=".75" stop-color="#d9f0a0"/><stop offset="1" stop-color="#f2fae0"/></linearGradient>
@@ -773,7 +773,7 @@ svg.fl{display:block;width:100%;margin:-4px 0 -2px}svg text{font-family:Inter,-a
     const wr=v.windDir!=null&&!isNaN(v.windDir)?" "+["N","NO","O","ZO","Z","ZW","W","NW"][Math.round(((+v.windDir%360)+360)%360/45)%8]:"";
     const reg=v.curve==null?"–":v.curve?"stooklijn":(window.__r11auto?"auto":"vast")+(v.setp!=null?" · setpoint "+nf(v.setp,0)+"°":"");
     let boil; { const be=v.blokEind?new Date(v.blokEind):null; const pt=window.__planTxt?window.__planTxt(v.planStart):"–";
-      boil = be&&!isNaN(be)&&be>Date.now() ? "laadt tot "+be.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})+(v.planTemp!=null?" naar "+nf(v.planTemp,0)+"°":"") : pt+(v.planTemp!=null&&v.planStart?" naar "+nf(v.planTemp,0)+"°":""); }
+      boil = sww ? "laadt nu"+(v.t5s!=null?" · set "+nf(v.t5s,0)+"°":"") : be&&!isNaN(be)&&be>Date.now() ? "laadt tot "+be.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})+(v.planTemp!=null?" naar "+nf(v.planTemp,0)+"°":"") : pt+(v.planTemp>40&&v.planStart?" naar "+nf(v.planTemp,0)+"°":""); }
     const K=window.__kwhCalc?window.__kwhCalc(v):null, eur=v.eurDagWP, kw=K&&K.dag?K.dag[0]:null;
     const prijs=v.prijs!=null?(v.prijs+0.11)*1.21:null;
 
@@ -794,22 +794,23 @@ svg.fl{display:block;width:100%;margin:-4px 0 -2px}svg text{font-family:Inter,-a
       ${al.length?`<div class="alarm">${al.map(a=>`<span>${esc(a)}</span>`).join("")}</div>`:""}
       <div class="rooms">${kaart("w","Woning","house",v.tKamerW,v.streefW,v.tAanW)}${kaart("b","Bijgebouw","bldg",v.tKamerB,v.streefB,v.tAanB)}</div>
       <div class="card wp"><div class="wh"><div class="fan${hz?" draait":""}">${FAN}</div><div class="t">Warmtepomp</div>${chip}</div>${fl}
-        <div class="kpi"><div><div class="kl">${BOLT}Stroom</div><div class="kv">${v.pEl!=null?nf(v.pEl/1000,2):"–"}<small>kW</small></div></div>
-        <div><div class="kl">${FLAME}Warmte</div><div class="kv">${pth!=null?nf(pth,2):"–"}<small>kW</small></div></div>
+        <div class="kpi"><div><div class="kl">${BOLT}Stroom</div><div class="kv">${v.pEl!=null?nf(v.pEl/1000,2)+"<small>kW</small>":"–"}</div></div>
+        <div><div class="kl">${FLAME}Warmte</div><div class="kv">${pth!=null?nf(pth,2)+"<small>kW</small>":"–"}</div></div>
         <div><div class="kl">${ic("layers")}COP</div><div class="kv">${cop!=null?nf(cop,1):"–"}</div></div></div></div>
       <div class="facts">
         <div>${ic("cloud")}<span class="k">Buiten</span><span class="v">${sg(v.tBuiten)} °C${v.wind!=null?" · wind "+nf(v.wind,0)+" km/u"+wr:""}</span></div>
         <div id="hit_r11">${ic("slid")}<span class="k">Regeling</span><span class="v">${esc(reg)} <span style="opacity:.6">ⓘ</span></span></div>
         <div>${ic("drop")}<span class="k">Boiler</span><span class="v">${esc(boil)}</span></div>
         <div>${ic("bars")}<span class="k">Vandaag</span><span class="v">${kw!=null?nf(kw)+" kWh":"–"}${eur!=null?" · € "+nf(eur,2):""}${prijs!=null?` <span style="opacity:.65">· nu € ${nf(prijs,2)}</span>`:""}</span></div>
-      </div>${trend}`; };
+      </div>${trend}`;
+    const fit=()=>{ const n=document.getElementById("nav"), t=E.querySelector(".trend"); if(!n||!t) return; let z=1; HOST.style.zoom=""; for(let i=0;i<4;i++){ const top=HOST.getBoundingClientRect().top, bot=t.getBoundingClientRect().bottom+6, lim=n.getBoundingClientRect().top; if(bot<=lim||lim-top<200) break; z=Math.max(.7,z*(lim-top)/(bot-top)); HOST.style.zoom=z.toFixed(3); } }; requestAnimationFrame(fit); if(!window.__v4fit){ window.__v4fit=1; document.fonts&&document.fonts.ready.then(()=>window.__v4&&window.__v4()); addEventListener("resize",()=>window.__v4&&window.__v4()); } };
 })();
 </script>
 <script>
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.1.0 tablet · ":"v4.1.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.1.1 tablet · ":"v4.1.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
