@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0d1316">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
@@ -79,6 +80,56 @@ html.tab #benchpag{padding:16px 16px 90px;max-width:1240px}html.tab #benchpag .b
 #logpag time{font:600 13px ui-monospace,Menlo,monospace;color:var(--val)}#logpag .c{font-size:11px;font-weight:600;padding:1px 7px;border-radius:8px;justify-self:start}
 #logpag p{grid-column:2;margin:0;line-height:1.35;color:var(--ink);font-size:13.5px}#logpag .leeg{color:var(--dim);text-align:center;margin-top:40px;line-height:1.5}
 .c-SWW{background:#3a1d1d;color:#ff8a7a}.c-R11{background:#163024;color:#3ddc97}.c-Pomp{background:#12283a;color:#5ab0ff}.c-Wijziging{background:#2a2a2a;color:#c7c7c7}.c-Modbus,.c-Vangnet{background:#2a2110;color:#ffb020}.c-Stooklijn,.c-WP{background:#2a1e33;color:#c49bff}
+
+/* ===== v4.0 telefoon (ontwerp Rik 17 dec) ===== */
+#v4{display:none}
+html.v4 body{background:radial-gradient(90% 50% at 15% 0%,#e9f7c6 0%,transparent 70%),radial-gradient(80% 60% at 100% 45%,#e3f4b8 0%,transparent 70%),linear-gradient(180deg,#eef9d4,#e2f2b8) fixed!important}
+html.v4:not(.log):not(.bench) #mimic,html.v4 #prijstegel:not(#benchpag #prijstegel),html.v4 #wrap>#kwh,html.v4 #wrap>#dttrend{display:none!important}
+html.v4:not(.log):not(.bench) #v4{display:flex}
+html.v4 #wrap{max-width:520px}
+#v4{flex-direction:column;flex:1;min-height:0;width:100%;padding:max(14px,env(safe-area-inset-top)) 14px 8px;font-family:Inter,-apple-system,Roboto,sans-serif;font-feature-settings:"tnum" 1;color:#1f3a1a;-webkit-tap-highlight-color:transparent}
+html.v4 #nav{background:#ffffffb8;border-top:0;border-radius:26px 26px 0 0;box-shadow:0 -8px 30px -14px #4d7a1a55;backdrop-filter:blur(14px);padding:10px 14px max(12px,env(safe-area-inset-bottom));justify-content:space-around}
+html.v4 #nav button{font:500 15px Inter,-apple-system,Roboto,sans-serif;color:#2b3f26;padding:10px 18px;border-radius:99px;border:0}
+html.v4 #nav button.on{background:linear-gradient(180deg,#22632a,#174a17);color:#fff;font-weight:700;padding:11px 24px;box-shadow:0 6px 14px -6px #174a17aa}
+
+/* v4: Benchmark en Log in lichte stijl */
+html.v4 #benchpag,html.v4 #logpag{--val:#14290f;--ink:#1b2e16;--dim:#3d5a36;--run:#2f7d22;--warn:#b45309;font-family:Inter,-apple-system,Roboto,sans-serif;font-feature-settings:"tnum" 1;padding-left:14px;padding-right:14px}
+html.v4 #benchpag .top b,html.v4 #logpag .top b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+html.v4 #benchpag .k,html.v4 #benchpag .tg div,html.v4 #kwh2,html.v4 #dttrend2,html.v4 #logpag .it{background:linear-gradient(180deg,#ffffffcc,#f6fbe8b3)!important;border:1px solid #ffffffd0!important;box-shadow:0 10px 30px -14px #4d7a1a40;border-radius:20px!important}
+html.v4 #benchpag .k,html.v4 #kwh2,html.v4 #dttrend2{padding:14px 16px!important}
+html.v4 #benchpag .tg div{border-radius:16px!important;padding:10px 12px!important}
+html.v4 #benchpag .tg b{font:800 24px Inter,sans-serif;letter-spacing:-.03em}
+html.v4 #benchpag h3{font-size:15px;font-weight:700}html.v4 #benchpag h3.vk{font:700 12px Inter,sans-serif;color:var(--dim)}
+html.v4 #benchpag td,html.v4 #kwh2 b,html.v4 #logpag time{font-family:Inter,sans-serif!important;font-feature-settings:"tnum" 1}
+html.v4 #benchpag td{border-top-color:#123b1214}html.v4 #kwh2>*{border-bottom-color:#123b1214;color:var(--dim)}html.v4 #kwh2 b{color:var(--val)}html.v4 #kwh2 b.t{color:#2f7d22}html.v4 #kwh2 .sep{border-top-color:#123b1233}
+html.v4 #kwh2 .kop,html.v4 #dttrend2 .kp{color:var(--val);font-size:14px}html.v4 #kwh2 svg.ti{stroke:var(--dim)}
+html.v4 #benchpag #prijstegel{background:linear-gradient(180deg,#22632a,#174a17)!important;border:0!important;box-shadow:0 8px 18px -10px #174a17aa!important;color:#e9f7c6!important;border-radius:20px!important;padding:12px 18px!important}
+html.v4 #benchpag #prijstegel svg.ti{stroke:#e9f7c6}html.v4 #pt{color:#fff!important;border-left-color:#ffffff40!important}
+html.v4 #benchpag svg line[stroke="#ffffff14"],html.v4 #benchpag svg line[stroke="#ffffff10"],html.v4 #dttrend2 line[stroke="#ffffff14"],html.v4 #dttrend2 line[stroke="#ffffff10"]{stroke:#123b1214}
+html.v4 #benchpag svg line[stroke="#ffffff40"],html.v4 #benchpag svg line[stroke="#ffffff55"],html.v4 #dttrend2 line[stroke="#ffffff40"]{stroke:#123b1240}
+html.v4 #benchpag [stroke="#3ddc97"]{stroke:#2f7d22}html.v4 #benchpag [fill="#3ddc97"]{fill:#6fae3a}
+html.v4 #benchpag [stroke="#5ab0ff"]{stroke:#1d5fa8}html.v4 #benchpag [fill="#5ab0ff"]{fill:#1d5fa8}
+html.v4 #benchpag [stroke="#ff8a5a"]{stroke:#c2410c}html.v4 #benchpag [fill="#ff8a5a"]{fill:#e0662a}
+html.v4 #benchpag [stroke="#ffb020"]{stroke:#d97706}html.v4 #benchpag [stroke="#ffd27a"]{stroke:#b45309}
+html.v4 #benchpag [fill="#7f8f86"]{fill:#7d9a62}html.v4 #benchpag [fill="#c9d3cd"]{fill:#c8dca0}
+html.v4 #benchpag [style*="#5ab0ff"]{fill:#1d5fa8!important;color:#1d5fa8!important}html.v4 #benchpag [style*="#3ddc97"]{fill:#2f7d22!important;color:#2f7d22!important}
+html.v4 #benchpag [style*="#ff8a5a"]{fill:#c2410c!important;color:#c2410c!important}html.v4 #benchpag [style*="#ffd27a"]{fill:#b45309!important;color:#b45309!important}
+html.v4 #benchpag i[style*="background:#7f8f86"]{background:#7d9a62!important}html.v4 #benchpag i[style*="background:#c9d3cd"]{background:#c8dca0!important}html.v4 #benchpag i[style*="background:#5ab0ff"]{background:#1d5fa8!important}html.v4 #benchpag i[style*="background:#ff8a5a"]{background:#e0662a!important}
+html.v4 #benchpag i[style*="#ffb020"]{border-top-color:#d97706!important}html.v4 #benchpag i[style*="dashed #5ab0ff"]{border-top-color:#1d5fa8!important;background:none!important}
+html.v4 #benchpag td.hoog{color:#c2410c}
+html.v4 #logpag .filt button{font:500 13px Inter,sans-serif;border:0;background:#ffffff99;color:#2b3f26;padding:7px 14px;border-radius:99px}
+html.v4 #logpag .filt button.on{background:linear-gradient(180deg,#22632a,#174a17);color:#fff;font-weight:700}
+html.v4 #logpag .dag{color:var(--dim);font-weight:700;letter-spacing:.06em}
+html.v4 #logpag .it{padding:12px 14px;margin-bottom:8px}html.v4 #logpag time{font-weight:700;font-size:14px;color:var(--val)}html.v4 #logpag p{color:var(--ink);font-size:14px}
+html.v4 #logpag .c{font-weight:700;border-radius:99px;padding:2px 9px}
+html.v4 .c-SWW{background:#fde2d4;color:#b3330c}html.v4 .c-R11{background:#dcefc0;color:#1d5a1f}html.v4 .c-Pomp{background:#dbe8f7;color:#1d5fa8}html.v4 .c-Wijziging{background:#e8ece0;color:#3d4a36}
+html.v4 .c-Modbus,html.v4 .c-Vangnet{background:#fdebc8;color:#8a4a06}html.v4 .c-Stooklijn,html.v4 .c-WP{background:#ece1f5;color:#6b3a9a}html.v4 .c-Bediening{background:#e3f4b8;color:#2f5a14}
+html.v4 #benchst,html.v4 #logst{color:var(--dim)!important}
+html.v4 #spsheet .sh,html.v4 #r11pop .sh{background:#f6fbe8;border:0;color:#14290f;font-family:Inter,-apple-system,Roboto,sans-serif}
+html.v4 #spsheet .kop span,html.v4 #spsheet .lbl,html.v4 #spsheet .gr,html.v4 #r11pop .kop span,html.v4 #r11pop .lbl{color:#3d5a36}
+html.v4 #spsheet .knop button{background:#fff;border-color:#123b1222;color:#14290f}html.v4 #sp_waarde{color:#14290f;font-family:Inter,sans-serif}
+html.v4 #spsheet .info{background:#e3f4b8;color:#14290f}html.v4 #r11pop .info{color:#14290f}html.v4 #spsheet .grip,html.v4 #r11pop .grip{background:#123b1230}
+html.v4 #spsheet,html.v4 #r11pop{background:#14290f66}
 #nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:8px 0 max(10px,env(safe-area-inset-bottom));background:#0a1114e6;border-top:1px solid #1f2c32;z-index:5}
 #nav button{font:13px -apple-system,Roboto,sans-serif;display:flex;align-items:center;gap:6px;padding:6px 16px;border-radius:16px;color:var(--dim);background:none;border:1px solid transparent}#nav button.on{background:#0f2a20;color:var(--run);border-color:var(--run)}
 html:not(.tab) body{padding-bottom:52px!important}
@@ -104,7 +155,8 @@ html.tab #msg{position:fixed;left:16px;bottom:8px}
 html:not(.tab) #dttrend{display:none!important}html:not(.tab) #kwh{display:none!important}html.tab #kwh2{display:none!important}#benchpag #prijstegel{width:auto!important;max-width:none!important;margin:0 0 10px!important;align-self:stretch!important}#kwh2{width:auto!important;max-width:none;margin:0 0 10px;align-self:stretch}html.tab #dttrend2{display:none!important}#dttrend2{margin:0 0 10px;max-width:none;width:auto;align-self:stretch}
 html.tab #dttrend{width:auto!important;grid-column:2;grid-row:3;align-self:start;max-width:none;margin:0;padding:12px 14px;border-radius:12px}html.tab #dttrend .kp{font-size:15px}html.tab #dttrend .lg{font-size:13px}
 </style>
-<script>if(/[?&]wand\b/.test(location.search))document.documentElement.classList.add("wand");</script>
+<script>if(/[?&]wand\b/.test(location.search))document.documentElement.classList.add("wand");
+if(!document.documentElement.classList.contains("wand") && !matchMedia("(min-width: 900px) and (orientation: landscape)").matches){ document.documentElement.classList.add("v4"); document.querySelector('meta[name="theme-color"]').content="#eef9d4"; }</script>
 </head>
 <body class="homey-widget">
 <div id="wrap">
@@ -113,6 +165,7 @@ html.tab #dttrend{width:auto!important;grid-column:2;grid-row:3;align-self:start
   <svg id="mimic" viewBox="0 0 360 663" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
   <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="border-left:1px solid #ffb02055;padding-left:14px;font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
   <div id="dttrend" hidden></div>
+  <div id="v4"></div>
   <div id="msg" hidden></div>
 </div>
 <script>
@@ -288,8 +341,8 @@ const volgRun = () => { const h=(new Date().getHours()+1)%24; return String(h).p
 let R11L=null, r11At=0;
 async function laadR11(force){ if(!force && Date.now()-r11At<300e3) return; r11At=Date.now(); const code=(()=>{try{return localStorage.getItem("schakelcode")}catch(e){return null}})(); if(!code) return;
   try{ const r=await fetch("https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld/log?code="+encodeURIComponent(code),{cache:"no-store"}); if(!r.ok) return; const j=await r.json(); let a=j.log ?? j; if(typeof a==="string") a=JSON.parse(a||"[]");
-    R11L=(Array.isArray(a)?a:[]).find(x=>x.c==="R11" && /->|→/.test(x.m||""))||null; window.__r11L=R11L; }catch(e){} }
-window.__laadR11=laadR11; window.__volgRun=volgRun;
+    window.__r11auto=(Array.isArray(a)?a:[]).some(x=>x&&x.c==="R11"&&/\(script\)|gehouden/.test(x.m||"")); if(window.__v&&window.__v4) window.__v4(); R11L=(Array.isArray(a)?a:[]).find(x=>x.c==="R11" && /->|→/.test(x.m||""))||null; window.__r11L=R11L; }catch(e){} }
+window.__laadR11=laadR11; window.__volgRun=volgRun; window.__planTxt=planTxt;
 window.__verwVandaag=verwVandaag; window.__kwhCalc=kwhCalc;
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
 const drawDt = v => { for(const id of ["dttrend","dttrend2"]) drawDt1(v,$(id)); };
@@ -352,12 +405,12 @@ function render(s){
   setT("v_cop", v.cop!=null && hz && !v.defrost && v.cop>0 ? nf(v.cop,2) : "–");
   setT("v_deb", v.debiet!=null ? nf(v.debiet,1)+" l/m" : "–");
   setT("v_setp", v.setp!=null ? nf(v.setp,0)+" °C" : "–");
-  setT("v_curve", v.curve==null ? "–" : v.curve ? "stooklijn" : "vast ⓘ");
+  setT("v_curve", v.curve==null ? "–" : v.curve ? "stooklijn" : window.__r11auto ? "auto ⓘ" : "vast ⓘ");
   { const pw = v.wBegrensd===true ? "15 min/u" : on(v.pompW) ? "continu" : v.pompW===false ? "uit" : "", pb = v.bContinu===true ? "continu" : v.bContinu===false ? "≥20 min/u" : "";
     const zt=(id,t)=>{ const e=$(id); if(e) e.textContent = TAB ? (t ? t+" · " : "") : t; }; zt("v_pmw", v.wBegrensd==null&&TAB ? "" : pw); zt("v_pmb", pb); }
   setT("v_wpuit", v.tWpUit!=null ? nf(v.tWpUit)+"°" : "–");
   setT("v_wpin", v.tWpIn!=null ? nf(v.tWpIn)+"°" : "–");
-  { const sb = !hz && !v.defrost && !on(v.sww), m = v.tWpIn!=null && v.setp!=null ? v.tWpIn-(v.setp-4) : null; setT("v_dvat", !sb ? "n.a." : m!=null ? (m>0?"+":"")+nf(m)+" K" : "–"); }
+  { const sb = !hz && !v.defrost && !on(v.sww), m = v.tWpIn!=null && v.setp!=null ? v.tWpIn-(v.setp-4)+0.3 : null; setT("v_dvat", !sb ? "n.a." : m!=null ? (m>0?"+":"")+nf(m)+" K" : "–"); }
   setT("v_buiten", v.tBuiten!=null ? nf(v.tBuiten)+" °C" : "–");
   setT("v_t4", v.t4!=null ? nf(v.t4,0)+" °C" : "–");
   setT("v_wind", v.wind!=null ? nf(v.wind,0)+" km/u" : "–");
@@ -405,6 +458,7 @@ function render(s){
       f.parentNode.insertBefore(g,f.nextSibling); }); };
   if(!window.__pijlTimer && !matchMedia("(prefers-reduced-motion: reduce)").matches) window.__pijlTimer=setInterval(()=>{ if(document.hidden) return; window.__fase=((window.__fase||0)+1)%16; window.__pijlen(); },110);
   window.__pijlen();
+  window.__v4S={s,al,hz}; if(window.__v4) window.__v4();
   const sEl = $("src"); window.__ts = s.ts; const oud = !s.ts || Math.abs(Date.now()-s.ts) > 180000; if(!oud) window.__laatst = Date.now();
   sEl.textContent = (oud ? "verouderd · " : "live · ") + hhmm(s.ts); sEl.className = oud ? "oud" : "live";
 }
@@ -631,10 +685,119 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 })();
 </script>
 <script>
+// ===== v4.0 telefoonweergave (ontwerp Rik 17 dec) =====
+(function(){
+  const $=id=>document.getElementById(id), H=document.documentElement;
+  const V4CSS=`*{box-sizing:border-box;margin:0}button{border:0;background:none;padding:0}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 10px}
+.st{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;color:#14290f}
+.dot{width:10px;height:10px;border-radius:50%;background:#3aa020;box-shadow:0 0 0 4px #3aa02022}
+.dot.uit{background:#8a9a80;box-shadow:0 0 0 4px #8a9a8022}.dot.warn{background:#e07a12;box-shadow:0 0 0 4px #e07a1226}
+.tijd{color:#3d5a36;font-size:14px}.tijd.oud{color:#c2410c;font-weight:600}
+.alarm{margin:8px 10px 0;display:flex;flex-wrap:wrap;gap:6px}.alarm span{background:#fde6c8;color:#8a3a06;font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 10px}
+.card{background:linear-gradient(180deg,#ffffffcc,#f6fbe8b3);border:1px solid #ffffffd0;border-radius:22px;box-shadow:0 10px 30px -12px #4d7a1a40,0 1px 0 #fff inset}
+.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.room{padding:13px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.rh{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#1b2e16}.rh .ic{color:#1d5a1f}
+.big{font-size:54px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:12px 0 16px;color:#0f2c0d;white-space:nowrap}
+.big sup{font-size:25px;font-weight:700;vertical-align:top;position:relative;top:2px;letter-spacing:0}
+.bar{position:relative;height:9px;border-radius:5px;background:#123b1214}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#174a17,#2a6b22)}
+.bar u{position:absolute;top:-4px;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:#123b1266}
+.bar b{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:2px solid #1d5a1f;box-shadow:0 2px 6px #0003}
+.sub{display:flex;justify-content:space-between;font-size:12px;margin-top:11px;color:#3d5a36}
+.wp{margin-top:12px;padding:15px 18px 14px}
+.wh{display:flex;align-items:center;gap:12px}
+.fan{width:38px;height:38px;border-radius:11px;background:#dcefc0;display:grid;place-items:center;color:#1d5a1f}
+.fan svg{width:24px;height:24px}.fan.draait svg{animation:spin 1.2s linear infinite}
+.wh .t{font-size:18px;font-weight:700;color:#14290f;flex:1}
+.chip{display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,#22632a,#174a17);color:#fff;font-size:14px;font-weight:700;border-radius:99px;padding:8px 13px;box-shadow:0 4px 10px -4px #174a1788;white-space:nowrap}
+.chip.uit{background:#dcefc0;color:#1d3a18;box-shadow:none;font-weight:600}.chip.warn{background:#e07a12}
+.chip .ic{width:17px;height:17px}
+svg.fl{display:block;width:100%;margin-top:2px}svg text{font-family:Inter,-apple-system,Roboto,sans-serif;font-feature-settings:"tnum" 1}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #123b1214;padding-top:11px}
+.kpi>div{padding-left:14px;border-left:1px solid #123b1214}.kpi>div:first-child{border:0;padding-left:4px}
+.kl{display:flex;align-items:center;gap:6px;font-size:12px;color:#2b3f26}.kl .ic{width:18px;height:18px}
+.kv{font-size:26px;font-weight:800;letter-spacing:-.04em;color:#0f2c0d;margin-top:3px;white-space:nowrap}.kv small{font-size:17px;font-weight:700;letter-spacing:0;margin-left:3px}
+.facts{margin:8px 8px 0}
+.facts>div{display:flex;align-items:center;gap:16px;padding:9px 2px;border-bottom:1px solid #123b1214;font-size:14px}
+.facts>div:last-child{border:0}.facts .ic{color:#1d3a18}
+.facts .k{flex:1;color:#1b2e16;white-space:nowrap}.facts .v{font-weight:500;color:#14290f;text-align:right}
+.facts #hit_r11 *{pointer-events:none}.facts #hit_r11{cursor:pointer}
+.ver{margin-top:auto;padding-top:6px;text-align:center;font-size:10.5px;color:#3d5a3680}`;
+  const nf=(x,d=1)=>(x==null||isNaN(x))?"–":Number(x).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
+  const sg=x=>x==null||isNaN(x)?"–":(x>0?"+":x<0?"−":"")+nf(Math.abs(x));
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const I={house:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',bldg:'<path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-7h10v7M7 16h10"/>',
+    puls:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',slid:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',bars:'<path d="M5 20v-6M10 20V9M15 20v-9M20 20V5"/>',euro:'<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>',
+    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>'};
+  const ic=(n,st="")=>`<svg class="ic" viewBox="0 0 24 24" style="${st}">${I[n]}</svg>`;
+  const FAN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path fill="currentColor" d="M12 12C10 8 9.5 3.5 13.5 2.5 17 1.8 17.5 7 12 12zM12 12c4.4-.4 8.8 1.2 8.3 5.3-.5 3.5-5.5 2.4-8.3-5.3zM12 12c-2.4 3.7-6.4 6-9.2 3-2.3-2.7 1.9-5.8 9.2-3z"/></svg>';
+  const BOLT='<svg class="ic" viewBox="0 0 24 24" style="color:#1d5a1f"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/></svg>';
+  const FLAME='<svg class="ic" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.6-2.6-5.6-3.6-8.4-.4 1.8-1.4 3-2.5 3.4C13.4 7 12 4 9.5 2c.3 3-1.3 5-2.7 6.8C5.7 10.3 5 12 5 15.4 5 19.3 8 22 12 22z" fill="#f26a1b" stroke="none"/><path d="M12 22c1.9 0 3.3-1.3 3.3-3.2 0-1.8-1.2-2.8-1.7-4.2-.6 1-1.4 1.5-2.1 1.6-.2-1.3-.9-2.3-1.9-3.1.1 1.4-.6 2.4-1.1 3.3-.4.7-.7 1.5-.7 2.4C8 20.7 10 22 12 22z" fill="#fdbf2d" stroke="none"/></svg>';
+  const kaart=(g,naam,icon,k,streef,vloer)=>{ const lo=17,hi=23,p=t=>Math.max(0,Math.min(100,(t-lo)/(hi-lo)*100));
+    return `<button class="card room spchip" data-g="${g}"><div class="rh">${ic(icon)}${naam}</div><div class="big">${k!=null?nf(k)+"<sup>°</sup>":"–"}</div>
+      <div class="bar">${k!=null?`<i style="width:${p(k)}%"></i>`:""}${streef!=null?`<u style="left:${p(streef)}%"></u>`:""}${k!=null?`<b style="left:${p(k)}%"></b>`:""}</div>
+      <div class="sub"><span>streef ${streef!=null?nf(streef):"–"}</span><span>vloer ${vloer!=null?nf(vloer)+"°":"–"}</span></div></button>`; };
+  window.__v4=()=>{ if(!H.classList.contains("v4")) return; const S=window.__v4S; if(!S) return; const {s,al,hz}=S, v=s.v||{}, on=x=>x===true, HOST=$("v4"); if(!HOST) return; const E=HOST.shadowRoot||(()=>{ const r=HOST.attachShadow({mode:"open"}); r.addEventListener("click",e=>{ const c=e.target.closest(".spchip"); if(c){ const m=document.querySelector('#mimic .spchip[data-g="'+c.dataset.g+'"]'); if(m) m.dispatchEvent(new MouseEvent("click",{bubbles:true})); return; } if(e.target.closest("#hit_r11")){ const h=document.querySelector("#mimic #hit_r11"); if(h) h.dispatchEvent(new MouseEvent("click",{bubbles:true})); } }); return r; })();
+    const sww=on(v.sww), def=!!v.defrost, koel=v.modus==="Koelen";
+    const wat=def?"ontdooit":sww?"laadt de boiler":koel&&hz?"koelt":hz?"verwarmt":"staat stand-by";
+    const oud=!s.ts||Math.abs(Date.now()-s.ts)>180000, tijd=s.ts?new Date(s.ts).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"}):"–";
+    const sb=!hz&&!def&&!sww, m=v.tWpIn!=null&&v.setp!=null?v.tWpIn-(v.setp-4)+0.3:null;
+    const chip=def?`<div class="chip warn">${ic("snow")}ontdooien</div>`:hz?`<div class="chip">${ic("puls")}${nf(v.compHz,0)} Hz</div>`:`<div class="chip uit">${m!=null&&sb?"start over "+nf(Math.max(0,m))+" K":"uit"}</div>`;
+    const wpRun=hz||(v.debiet||0)>3, pmp=on(v.pompW)||on(v.pompB), HOT="#ec5518", RET="#5f8f2a", GR="#123b1233";
+    const heat=hz||sww||def, vw=v.tAanW!=null&&v.tRetW!=null&&v.tAanW-v.tRetW>0.5, cl=a=>a?HOT:GR, cr=a=>a?RET:GR;
+    const vat=v.t5, Y=t=>8+(60-Math.max(40,Math.min(60,t)))/20*134, lt=v.planTemp!=null?v.planTemp:56;
+    const tk=(t,c,l,d)=>`<line x1="194" x2="201" y1="${Y(t)}" y2="${Y(t)}" stroke="${c}" stroke-width="1.6" ${d?'stroke-dasharray="2 2"':''}/>`+(l?`<text x="204" y="${Y(t)+3.5}" font-size="10.5" fill="${c}">${l}</text>`:"");
+    const fl=`<svg class="fl" viewBox="0 0 340 150"><defs>
+      <linearGradient id="v4vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e83a12"/><stop offset=".3" stop-color="#f57a1c"/><stop offset=".55" stop-color="#f3d23a"/><stop offset=".75" stop-color="#d9f0a0"/><stop offset="1" stop-color="#f2fae0"/></linearGradient>
+      <radialGradient id="v4nd" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fbffe9"/><stop offset=".7" stop-color="#e6f6b4"/><stop offset="1" stop-color="#d4ee8c"/></radialGradient>
+      <filter id="v4gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+      ${wpRun&&heat?`<path d="M55 52 H170" stroke="#ff7a2a" stroke-width="7" opacity=".25" filter="url(#v4gl)"/>`:""}${pmp&&vw?`<path d="M170 52 H285" stroke="#ff7a2a" stroke-width="7" opacity=".25" filter="url(#v4gl)"/>`:""}
+      <path d="M55 52 H170" stroke="${cl(wpRun&&heat)}" stroke-width="3.5" stroke-linecap="round"/><path d="M170 52 H285" stroke="${cl(pmp&&vw)}" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M55 112 H170" stroke="${cr(wpRun&&heat)}" stroke-width="3.5" stroke-linecap="round"/><path d="M170 112 H285" stroke="${cr(pmp&&vw)}" stroke-width="3.5" stroke-linecap="round"/>
+      ${wpRun?`<path d="M102 46 l7 6 -7 6" stroke="#e24a14" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M112 106 l-7 6 7 6" stroke="#4c7a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:""}
+      ${pmp?`<path d="M252 46 l7 6 -7 6" stroke="#e24a14" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M262 106 l-7 6 7 6" stroke="#4c7a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:""}
+      <ellipse cx="170" cy="130" rx="26" ry="10" fill="#9be04a" opacity=".45" filter="url(#v4gl)"/>
+      <rect x="148" y="8" width="44" height="134" rx="22" fill="url(#v4vg)" stroke="#0f2c0d" stroke-width="2"/>
+      <text x="170" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${vat!=null?nf(vat,0)+"°":"–"}</text>
+      ${tk(lt,"#2b3f26",nf(lt,0),1)}${tk(50,"#b45309","50 · 49")}${tk(49,"#b91c1c","")}
+      ${vat!=null?`<path d="M147 ${Y(vat)} l-6 -4 v8 z" fill="#0f2c0d"/>`:""}
+      <g font-size="12.5" font-weight="700" fill="#14290f"><text x="96" y="40" text-anchor="middle">${v.tWpUit!=null?nf(v.tWpUit)+"°":"–"}</text><text x="242" y="40" text-anchor="middle">${v.tAanW!=null?nf(v.tAanW)+"°":"–"}</text></g>
+      <g font-size="12.5" font-weight="500" fill="#2b3f26"><text x="96" y="137" text-anchor="middle">${v.tWpIn!=null?nf(v.tWpIn)+"°":"–"}</text><text x="252" y="137" text-anchor="middle">${v.tRetW!=null?nf(v.tRetW)+"°":"–"}</text></g>
+      <circle cx="54" cy="82" r="28" fill="#c9ea7a" opacity=".6" filter="url(#v4gl)"/><circle cx="54" cy="82" r="26" fill="url(#v4nd)"/><text x="54" y="87" text-anchor="middle" font-size="15" font-weight="800" fill="#14290f">WP</text>
+      <circle cx="286" cy="82" r="28" fill="#c9ea7a" opacity=".6" filter="url(#v4gl)"/><circle cx="286" cy="82" r="26" fill="url(#v4nd)"/><text x="286" y="87" text-anchor="middle" font-size="14" font-weight="800" fill="#14290f">vloer</text></svg>`;
+    const pth=v.pTh!=null&&!def&&v.pTh>=0?v.pTh:null, cop=v.cop!=null&&hz&&!def&&v.cop>0?v.cop:null;
+    const wr=v.windDir!=null&&!isNaN(v.windDir)?" "+["N","NO","O","ZO","Z","ZW","W","NW"][Math.round(((+v.windDir%360)+360)%360/45)%8]:"";
+    const reg=v.curve==null?"–":v.curve?"stooklijn":(window.__r11auto?"auto":"vast")+(v.setp!=null?" · setpoint "+nf(v.setp,0)+"°":"");
+    let boil; { const be=v.blokEind?new Date(v.blokEind):null; const pt=window.__planTxt?window.__planTxt(v.planStart):"–";
+      boil = be&&!isNaN(be)&&be>Date.now() ? "laadt tot "+be.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})+(v.planTemp!=null?" naar "+nf(v.planTemp,0)+"°":"") : pt+(v.planTemp!=null&&v.planStart?" naar "+nf(v.planTemp,0)+"°":""); }
+    const K=window.__kwhCalc?window.__kwhCalc(v):null, eur=v.eurDagWP, kw=K&&K.dag?K.dag[0]:null;
+    const prijs=v.prijs!=null?(v.prijs+0.11)*1.21:null;
+    const ver=(document.getElementById("v_live")||{}).textContent||"";
+    E.innerHTML=`<style>${V4CSS}</style><div class="top"><div class="st"><span class="dot${al.length?" warn":hz||def||sww?"":" uit"}"></span>Sjakie ${wat}</div><div class="tijd${oud?" oud":""}">${oud?"verouderd · ":""}${tijd}</div></div>
+      ${al.length?`<div class="alarm">${al.map(a=>`<span>${esc(a)}</span>`).join("")}</div>`:""}
+      <div class="rooms">${kaart("w","Woning","house",v.tKamerW,v.streefW,v.tAanW)}${kaart("b","Bijgebouw","bldg",v.tKamerB,v.streefB,v.tAanB)}</div>
+      <div class="card wp"><div class="wh"><div class="fan${hz?" draait":""}">${FAN}</div><div class="t">Warmtepomp</div>${chip}</div>${fl}
+        <div class="kpi"><div><div class="kl">${BOLT}Stroom</div><div class="kv">${v.pEl!=null?nf(v.pEl/1000,2):"–"}<small>kW</small></div></div>
+        <div><div class="kl">${FLAME}Warmte</div><div class="kv">${pth!=null?nf(pth,2):"–"}<small>kW</small></div></div>
+        <div><div class="kl">${ic("layers")}COP</div><div class="kv">${cop!=null?nf(cop,1):"–"}</div></div></div></div>
+      <div class="facts">
+        <div>${ic("cloud")}<span class="k">Buiten</span><span class="v">${sg(v.tBuiten)} °C${v.wind!=null?" · wind "+nf(v.wind,0)+" km/u"+wr:""}</span></div>
+        <div id="hit_r11">${ic("slid")}<span class="k">Regeling</span><span class="v">${esc(reg)} <span style="opacity:.6">ⓘ</span></span></div>
+        <div>${ic("drop")}<span class="k">Boiler</span><span class="v">${esc(boil)}</span></div>
+        <div>${ic("bars")}<span class="k">Vandaag</span><span class="v">${kw!=null?nf(kw)+" kWh":"–"}${eur!=null?" · € "+nf(eur,2):""}</span></div>
+        <div>${ic("euro")}<span class="k">Stroomprijs</span><span class="v">${prijs!=null?"€ "+nf(prijs,2)+" /kWh":"–"}</span></div>
+      </div><div class="ver">v4.0.0</div>`; };
+})();
+</script>
+<script>
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v3.13.2 tablet · ":"v3.13.2 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.0.0 tablet · ":"v4.0.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
