@@ -1,17 +1,16 @@
 <!doctype html>
 <html lang="nl">
-<head>
+<head><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta charset="utf-8">
 <title>Procesbeeld EMS KA7</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0d1316">
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <style>
-:root{--bg:#0a1114;--panel:#141c20;--line:#2a3940;--ink:#d6e0e4;--dim:#8a9ba3;--val:#f1f6f8;--run:#3ddc97;--warn:#ffb020;--pipe:#5b6a71}
+:root{--bg:#eef9d4;--panel:#ffffffc8;--line:#123b1218;--ink:#14290f;--dim:#3d5a36;--val:#14290f;--run:#2f7d22;--warn:#b45309;--pipe:#123b1226;--card:#ffffffc8;--card2:#e8f5cc;--amber:#14290f;--cold:#1d5fa8}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
 body{background:radial-gradient(120% 60% at 50% 0%,#14242b 0%,#0a1114 70%) fixed,var(--bg)}
@@ -35,63 +34,84 @@ svg text{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}
 .h{font-size:13px;font-weight:700;fill:var(--val)}
 .v{font:600 13px ui-monospace,Menlo,monospace;fill:var(--val)}
 .big{font:600 26px -apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--val);letter-spacing:-.5px}.big tspan{font-size:13px;font-weight:500;fill:var(--dim)}
-.ic{fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sepl{stroke:#ffffff12;stroke-width:1}
+.ic{fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sepl{stroke:#1b220c14;stroke-width:1}
 .kwh svg.ti,#prijstegel svg.ti{display:inline-block;flex:none;min-height:0;max-height:none;width:12px;height:12px;vertical-align:-2px;margin-right:5px;fill:none;stroke:var(--dim);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.box{fill:url(#pg);stroke:#2c3d45;stroke-width:1}
+.box{fill:url(#pg);stroke:#1b220c22;stroke-width:1}
 .glow{filter:drop-shadow(0 0 3px var(--gc,#fff))}
-.tag{fill:#0c1418;stroke:#3a4d56}
+.tag{fill:#e8f5cc;stroke:#1b220c33}
 .pipe{fill:none;stroke-width:6;transition:stroke .6s;stroke-linecap:round;stroke-linejoin:round;stroke:var(--pipe)}
-.flow{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:#ffffffd0;stroke-dasharray:4 10;opacity:0}
+.flow{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:#1b220cd0;stroke-dasharray:4 10;opacity:0}
 .flow.on{opacity:0}
 .off{opacity:.35}
 @keyframes fl{to{stroke-dashoffset:-28}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.flow.on{animation:none}}
-.kwh .sep{border-top:2px solid #5d6f78}.kwh .kop{color:var(--val);font-weight:700;font-size:12px}.kwh .kop .ti{stroke:var(--val)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:2px 6px;overflow:hidden;margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:none;border-bottom:1px solid #ffffff12;padding:3px 4px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}.kwh b.t{color:var(--run)}
-.alarms{display:flex;flex-wrap:wrap;gap:4px;margin:0;flex-shrink:1;min-width:0}.alarm{font-size:11px;line-height:1.3;padding:2px 6px;border-left:3px solid var(--warn);background:#2a2110;color:var(--warn)}.alarm.ok{border-color:var(--run);background:#10261c;color:var(--run)}
+.kwh .sep{border-top:2px solid #3d5a36}.kwh .kop{color:var(--val);font-weight:700;font-size:12px}.kwh .kop .ti{stroke:var(--val)}.kwh{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:0;background:linear-gradient(#ffffffc8,#ffffffc8);border:1px solid #1b220c22;border-radius:9px;padding:2px 6px;overflow:hidden;margin-top:6px;flex-shrink:0;font-size:11px;align-self:center;box-sizing:border-box;width:100%}.kwh>*{background:none;border-bottom:1px solid #1b220c14;padding:3px 4px;line-height:1.25;color:var(--dim)}.kwh b{font:600 12px ui-monospace,Menlo,monospace;color:var(--val);text-align:right}.kwh i{font-style:normal;text-align:right}.kwh b.t{color:var(--run)}
+.alarms{display:flex;flex-wrap:wrap;gap:4px;margin:0;flex-shrink:1;min-width:0}.alarm{font-size:11px;line-height:1.3;padding:2px 6px;border-left:3px solid var(--warn);background:#e8f5cc;color:var(--warn)}.alarm.ok{border-color:var(--run);background:#10261c;color:var(--run)}
 #msg{color:var(--warn);font-size:12px;padding:4px 2px;flex-shrink:0}
 html.wand,html.wand body{height:100%;overflow:hidden}html.wand #wrap{max-width:none;height:100%;flex:1;min-height:0}html.wand svg{flex:1 1 0;height:0;min-height:120px}
 
 #logpag{display:none;flex-direction:column;min-height:0;flex:1;overflow:auto;padding:8px 8px 70px;max-width:760px;width:100%;margin:0 auto}
 html.log #wrap,html.bench #wrap{display:none!important}html.log #logpag{display:flex}html.bench #benchpag{display:flex}
-#r11pop{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:60}#r11pop.open{display:flex}#r11pop .sh{width:100%;max-width:480px;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:20px 20px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));color:var(--val);font-family:-apple-system,Roboto,sans-serif}#r11pop .grip{width:40px;height:4px;border-radius:2px;background:#ffffff30;margin:0 auto 14px}#r11pop .kop{display:flex;justify-content:space-between;align-items:baseline}#r11pop .kop b{font-size:20px}#r11pop .kop span,#r11pop .lbl{color:var(--dim);font-size:13px}#r11pop .info{font-size:14px;color:var(--val)}
+#r11pop{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:60}#r11pop.open{display:flex}#r11pop .sh{width:100%;max-width:480px;background:linear-gradient(#ffffffc8,#ffffffc8);border:1px solid #1b220c22;border-radius:20px 20px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));color:var(--val);font-family:-apple-system,Roboto,sans-serif}#r11pop .grip{width:40px;height:4px;border-radius:2px;background:#1b220c30;margin:0 auto 14px}#r11pop .kop{display:flex;justify-content:space-between;align-items:baseline}#r11pop .kop b{font-size:20px}#r11pop .kop span,#r11pop .lbl{color:var(--dim);font-size:13px}#r11pop .info{font-size:14px;color:var(--val)}
 #spsheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:60}#spsheet.open{display:flex}
-#spsheet .sh{width:100%;max-width:480px;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:20px 20px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));color:var(--val);font-family:-apple-system,Roboto,sans-serif}
-#spsheet .grip{width:40px;height:4px;border-radius:2px;background:#ffffff30;margin:0 auto 14px}#spsheet .kop{display:flex;justify-content:space-between;align-items:baseline}#spsheet .kop b{font-size:20px}#spsheet .kop span,#spsheet .lbl,#spsheet .gr{color:var(--dim);font-size:13px}
+#spsheet .sh{width:100%;max-width:480px;background:linear-gradient(#ffffffc8,#ffffffc8);border:1px solid #1b220c22;border-radius:20px 20px 0 0;padding:14px 20px calc(24px + env(safe-area-inset-bottom));color:var(--val);font-family:-apple-system,Roboto,sans-serif}
+#spsheet .grip{width:40px;height:4px;border-radius:2px;background:#1b220c30;margin:0 auto 14px}#spsheet .kop{display:flex;justify-content:space-between;align-items:baseline}#spsheet .kop b{font-size:20px}#spsheet .kop span,#spsheet .lbl,#spsheet .gr{color:var(--dim);font-size:13px}
 #spsheet .lbl{margin:14px 0 4px;text-align:center}#spsheet .knop{display:flex;align-items:center;justify-content:center;gap:28px;margin:6px 0 14px}
-#spsheet .knop button{width:64px;height:64px;border-radius:50%;border:2px solid #3a4d56;background:#0c1418;font-size:34px;color:var(--val);line-height:1}#spsheet .knop button:disabled{color:var(--dim);opacity:.6}
-#sp_waarde{font:700 52px -apple-system,Roboto,sans-serif;color:#ffd27a;min-width:130px;text-align:center}#spsheet .gr{display:flex;justify-content:space-between;margin:0 6px;font-size:12px}
-#spsheet .info{margin-top:16px;padding:10px 12px;border-radius:12px;background:#2a2414;color:#ffd27a;font-size:13px;line-height:1.4}#spsheet .info:empty{display:none}
+#spsheet .knop button{width:64px;height:64px;border-radius:50%;border:2px solid #1b220c33;background:#e8f5cc;font-size:34px;color:var(--val);line-height:1}#spsheet .knop button:disabled{color:var(--dim);opacity:.6}
+#sp_waarde{font:700 52px -apple-system,Roboto,sans-serif;color:#14290f;min-width:130px;text-align:center}#spsheet .gr{display:flex;justify-content:space-between;margin:0 6px;font-size:12px}
+#spsheet .info{margin-top:16px;padding:10px 12px;border-radius:12px;background:#2a2414;color:#14290f;font-size:13px;line-height:1.4}#spsheet .info:empty{display:none}
 #r11pop .dicht,#spsheet .dicht{display:block;margin:12px auto 0;background:none;border:0;color:var(--dim);font-size:14px;padding:8px 20px}
 #benchpag{display:none;flex-direction:column;min-height:0;flex:1;overflow:auto;padding:8px 8px 96px;max-width:760px;width:100%;margin:0 auto}
 #benchpag .top{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}#benchpag .top b{font-size:18px;color:var(--val)}#benchpag .top small{color:var(--dim);font-size:11px}
-#benchpag .k{background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:12px;padding:12px;margin-bottom:10px}#benchpag h3{margin:0 0 8px;font-size:14px;color:var(--val)}
+#benchpag .k{background:linear-gradient(#ffffffc8,#ffffffc8);border:1px solid #1b220c22;border-radius:12px;padding:12px;margin-bottom:10px}#benchpag h3{margin:0 0 8px;font-size:14px;color:var(--val)}
 #benchpag .ax{font-size:10px;fill:var(--dim)}#benchpag h3.vk{margin:4px 2px 6px;font:600 12px -apple-system,Roboto,sans-serif;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}#benchpag .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-#benchpag .tg div{background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:10px;padding:8px 10px}#benchpag .tg span{font-size:11px;color:var(--dim)}#benchpag .tg b{display:block;font:700 20px -apple-system,Roboto,sans-serif;color:var(--val)}#benchpag .tg small{font-size:11px;color:var(--dim)}
+#benchpag .tg div{background:linear-gradient(#ffffffc8,#ffffffc8);border:1px solid #1b220c22;border-radius:10px;padding:8px 10px}#benchpag .tg span{font-size:11px;color:var(--dim)}#benchpag .tg b{display:block;font:700 20px -apple-system,Roboto,sans-serif;color:var(--val)}#benchpag .tg small{font-size:11px;color:var(--dim)}
 #benchpag .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11px;color:var(--dim);margin-top:4px}#benchpag .lg i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:4px;vertical-align:middle}
-#benchpag table{width:100%;border-collapse:collapse}#benchpag th{color:var(--dim);font-weight:400;text-align:right;padding:4px 3px;font-size:11px}#benchpag td{text-align:right;padding:5px 3px;border-top:1px solid #ffffff12;font:600 12.5px ui-monospace,Menlo,monospace;color:var(--val)}#benchpag th:first-child,#benchpag td:first-child{text-align:left}
-#benchpag td.hoog{color:#ff8a5a}#benchpag td.ok{color:var(--run)}#benchpag .noot{color:var(--dim);font-size:11.5px;line-height:1.4;margin:2px 4px}#benchpag .leeg{color:var(--dim);text-align:center;margin-top:40px;line-height:1.5}
+#benchpag table{width:100%;border-collapse:collapse}#benchpag th{color:var(--dim);font-weight:400;text-align:right;padding:4px 3px;font-size:11px}#benchpag td{text-align:right;padding:5px 3px;border-top:1px solid #1b220c14;font:600 12.5px ui-monospace,Menlo,monospace;color:var(--val)}#benchpag th:first-child,#benchpag td:first-child{text-align:left}
+#benchpag td.hoog{color:#c2410c}#benchpag td.ok{color:var(--run)}#benchpag .noot{color:var(--dim);font-size:11.5px;line-height:1.4;margin:2px 4px}#benchpag .leeg{color:var(--dim);text-align:center;margin-top:40px;line-height:1.5}
 html.tab #benchpag{padding:16px 16px 90px;max-width:1240px}html.tab #benchpag .bg{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:start}html.tab #benchpag .bg .k{margin:0}html.tab #benchpag .noot{margin-top:10px}
 #logpag .top{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 10px}#logpag .top b{font-size:18px;color:var(--val)}#logpag .top small{color:var(--run);font-size:11px}
 #logpag .filt{display:flex;gap:6px;overflow-x:auto;margin:0 2px 8px;scrollbar-width:none;flex-shrink:0}#logpag .filt::-webkit-scrollbar{display:none}
-#logpag .filt button{font:12px -apple-system,Roboto,sans-serif;padding:5px 11px;border-radius:13px;border:1px solid #2c3d45;background:none;color:var(--dim);white-space:nowrap}#logpag .filt button.on{border-color:var(--run);color:var(--run);background:#0f2a20}
+#logpag .filt button{font:12px -apple-system,Roboto,sans-serif;padding:5px 11px;border-radius:13px;border:1px solid #1b220c22;background:none;color:var(--dim);white-space:nowrap}#logpag .filt button.on{border-color:var(--run);color:var(--run);background:#e8f5cc}
 #logpag .dag{color:var(--dim);font-size:12px;margin:12px 4px 6px;text-transform:uppercase;letter-spacing:.5px}
-#logpag .it{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:10px;padding:9px 12px;margin-bottom:6px}
+#logpag .it{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;background:linear-gradient(#ffffffc8,#ffffffc8);border:1px solid #1b220c22;border-radius:10px;padding:9px 12px;margin-bottom:6px}
 #logpag time{font:600 13px ui-monospace,Menlo,monospace;color:var(--val)}#logpag .c{font-size:11px;font-weight:600;padding:1px 7px;border-radius:8px;justify-self:start}
 #logpag p{grid-column:2;margin:0;line-height:1.35;color:var(--ink);font-size:13.5px}#logpag .leeg{color:var(--dim);text-align:center;margin-top:40px;line-height:1.5}
-.c-SWW{background:#3a1d1d;color:#ff8a7a}.c-R11{background:#163024;color:#3ddc97}.c-Pomp{background:#12283a;color:#5ab0ff}.c-Wijziging{background:#2a2a2a;color:#c7c7c7}.c-Modbus,.c-Vangnet{background:#2a2110;color:#ffb020}.c-Stooklijn,.c-WP{background:#2a1e33;color:#c49bff}
+.c-SWW{background:#3a1d1d;color:#ff8a7a}.c-R11{background:#163024;color:#14290f}.c-Pomp{background:#12283a;color:#1d5fa8}.c-Wijziging{background:#2a2a2a;color:#c7c7c7}.c-Modbus,.c-Vangnet{background:#e8f5cc;color:#b45309}.c-Stooklijn,.c-WP{background:#2a1e33;color:#c49bff}
+
+/* ===== v4 vormgeving (voorbeeld) ===== */
+html.v4 #nav button.on{background:linear-gradient(180deg,#22632a,#174a17)!important;color:#fff!important}
+.box{stroke:#ffffffd0!important;stroke-width:1!important;filter:drop-shadow(0 6px 10px #4d7a1a22)}.tag{fill:#e8f5cc!important}.pipe.off{opacity:.18}
+
+body{background:var(--bg)!important;font-family:Inter,-apple-system,Roboto,sans-serif}
+svg text{font-family:Inter,-apple-system,Roboto,sans-serif!important;font-feature-settings:"tnum" 1,"cv11" 1;letter-spacing:-.01em}
+.l{fill:var(--dim)}
+.h{font-weight:600;fill:var(--val);letter-spacing:-.01em}
+.v{font-family:Inter,sans-serif!important;font-weight:600;fill:var(--val)}
+#mimic text[style*="paint-order"]{stroke:none!important;paint-order:normal!important}
+.sp path,.spark path{stroke-width:1.6}
+.big{font:600 27px Inter,sans-serif!important;letter-spacing:-.04em}.big tspan{font-weight:500;letter-spacing:0}
+.box{fill:var(--card);stroke:#1b220c14;stroke-width:1}
+.tag{fill:var(--card2);stroke:none}
+.ic{stroke:var(--dim);stroke-width:1.8}
+.sepl{stroke:#1b220c12}
+.pipe{stroke-width:4!important;filter:none!important}
+.pipe.off{opacity:.25}
+.pijlen path{stroke:#1b220cb0;stroke-width:1.2}
+#nav{background:#ffffffb8!important;border-top:1px solid #1b220c14!important;backdrop-filter:blur(12px)}
+#nav button{font:500 13px Inter,sans-serif!important;border-radius:999px!important;padding:7px 16px!important}
+#nav button.on{background:#14290f!important;color:#eef9d4!important;border-color:transparent!important}
+.hdr span.live,#src.live{color:var(--run)}
+#r11pop .sh,#spsheet .sh{background:var(--card)!important;border-color:#1b220c14!important;font-family:Inter,sans-serif!important}
+.kwh,#prijstegel{background:var(--card)!important;border-color:#1b220c14!important;border-radius:14px!important}
 
 /* ===== v4.0 telefoon (ontwerp Rik 17 dec) ===== */
-#v4{display:none}
 html.v4 body{background:radial-gradient(90% 50% at 15% 0%,#e9f7c6 0%,transparent 70%),radial-gradient(80% 60% at 100% 45%,#e3f4b8 0%,transparent 70%),linear-gradient(180deg,#eef9d4,#e2f2b8) fixed!important}
-html.v4:not(.log):not(.bench) #mimic,html.v4 #prijstegel:not(#benchpag #prijstegel),html.v4 #wrap>#kwh,html.v4 #wrap>#dttrend{display:none!important}
-html.v4:not(.log):not(.bench) #v4{display:flex}
 html.v4 #wrap{max-width:520px}
-#v4{flex-direction:column;flex:1;min-height:0;width:100%;padding:max(14px,env(safe-area-inset-top)) 14px 8px;font-family:Inter,-apple-system,Roboto,sans-serif;font-feature-settings:"tnum" 1;color:#1f3a1a;-webkit-tap-highlight-color:transparent}
 html.v4 #nav{background:#ffffffb8;border-top:0;border-radius:26px 26px 0 0;box-shadow:0 -8px 30px -14px #4d7a1a55;backdrop-filter:blur(14px);padding:10px 14px max(12px,env(safe-area-inset-bottom));justify-content:space-around}
 html.v4 #nav button{font:500 15px Inter,-apple-system,Roboto,sans-serif;white-space:nowrap;color:#2b3f26;padding:10px 16px;border-radius:99px;border:0}
 html.v4 #nav button.on{background:linear-gradient(180deg,#22632a,#174a17);color:#fff;font-weight:700;padding:11px 20px;box-shadow:0 6px 14px -6px #174a17aa}
-
 /* v4: Benchmark en Log in lichte stijl */
 html.v4 #benchpag,html.v4 #logpag{--val:#14290f;--ink:#1b2e16;--dim:#3d5a36;--run:#2f7d22;--warn:#b45309;font-family:Inter,-apple-system,Roboto,sans-serif;font-feature-settings:"tnum" 1;padding-left:14px;padding-right:14px}
 html.v4 #benchpag .top b,html.v4 #logpag .top b{font-size:22px;font-weight:800;letter-spacing:-.02em}
@@ -131,9 +151,9 @@ html.v4 #spsheet .knop button{background:#fff;border-color:#123b1222;color:#1429
 html.v4 #spsheet .info{background:#e3f4b8;color:#14290f}html.v4 #r11pop .info{color:#14290f}html.v4 #spsheet .grip,html.v4 #r11pop .grip{background:#123b1230}
 html.v4 #spsheet,html.v4 #r11pop{background:#14290f66}
 #nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:8px 0 max(10px,env(safe-area-inset-bottom));background:#0a1114e6;border-top:1px solid #1f2c32;z-index:5}
-#nav button{font:13px -apple-system,Roboto,sans-serif;display:flex;align-items:center;gap:6px;padding:6px 16px;border-radius:16px;color:var(--dim);background:none;border:1px solid transparent}#nav button.on{background:#0f2a20;color:var(--run);border-color:var(--run)}
+#nav button{font:13px -apple-system,Roboto,sans-serif;display:flex;align-items:center;gap:6px;padding:6px 16px;border-radius:16px;color:var(--dim);background:none;border:1px solid transparent}#nav button.on{background:#e8f5cc;color:var(--run);border-color:var(--run)}
 html:not(.tab) body{padding-bottom:52px!important}
-html.tab #nav{left:auto;right:16px;bottom:14px;width:310px;gap:4px;border:1px solid #2c3d45;border-radius:12px;background:linear-gradient(#1a262c,#121a1f);padding:8px}
+html.tab #nav{left:auto;right:16px;bottom:14px;width:310px;gap:4px;border:1px solid #1b220c22;border-radius:12px;background:linear-gradient(#ffffffc8,#ffffffc8);padding:8px}
 html.tab #logpag{padding:16px 16px 20px}
 html.wand #nav{display:none}
 html.tab,html.tab body{height:100vh;height:100dvh;overflow:hidden}
@@ -149,7 +169,7 @@ html.tab .kwh .kop{font-size:17px;padding-bottom:10px}html.tab .kwh b{font-size:
 html.tab #prijstegel{grid-column:2;grid-row:2;width:auto!important;max-width:none!important;margin:0!important;flex-direction:column;align-items:flex-start!important;gap:4px;padding:16px 18px!important;border-radius:12px!important;font-size:15px!important}
 html.tab #pt{border-left:none!important;padding-left:0!important;font-size:40px!important;white-space:nowrap}
 html.tab #msg{position:fixed;left:16px;bottom:8px}
-#dttrend,#dttrend2{align-self:center;width:100%;max-width:364px;margin-top:6px;box-sizing:border-box;background:linear-gradient(#1a262c,#121a1f);border:1px solid #2c3d45;border-radius:9px;padding:6px 8px 4px}
+#dttrend,#dttrend2{align-self:center;width:100%;max-width:364px;margin-top:6px;box-sizing:border-box;background:linear-gradient(#ffffffc8,#ffffffc8);border:1px solid #1b220c22;border-radius:9px;padding:6px 8px 4px}
 #dttrend .kp,#dttrend2 .kp{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--val);font-weight:700}#dttrend .kp i,#dttrend2 .kp i{font-style:normal;font-weight:400;color:var(--dim);font-size:11px}
 #dttrend .lg,#dttrend2 .lg{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11px;color:var(--dim);margin-top:2px}#dttrend .lg b,#dttrend2 .lg b{font-weight:700}#dttrend svg,#dttrend2 svg{display:block;width:100%;height:auto}
 html:not(.tab) #dttrend{display:none!important}html:not(.tab) #kwh{display:none!important}html.tab #kwh2{display:none!important}#benchpag #prijstegel{width:auto!important;max-width:none!important;margin:0 0 10px!important;align-self:stretch!important}#kwh2{width:auto!important;max-width:none;margin:0 0 10px;align-self:stretch}html.tab #dttrend2{display:none!important}#dttrend2{margin:0 0 10px;max-width:none;width:auto;align-self:stretch}
@@ -163,9 +183,8 @@ if(!document.documentElement.classList.contains("wand") && !matchMedia("(min-wid
   <span id="src" hidden>laden…</span>
   <div class="kpis" id="kpis" style="display:none"></div>
   <svg id="mimic" viewBox="0 0 360 663" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Installatieschema"></svg>
-  <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #ffb020;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#ffd27a;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="border-left:1px solid #ffb02055;padding-left:14px;font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
+  <div class="kwh" id="kwh"></div><div id="prijstegel" style="align-self:center;width:100%;max-width:364px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;padding:5px 12px;border:1.5px solid #b45309;border-radius:10px;background:#1f1a0e;box-shadow:0 0 10px #ffb02033;color:#14290f;font-size:13px"><span>⚡ Stroomprijs nu</span><b id="pt" style="border-left:1px solid #ffb02055;padding-left:14px;font:700 17px -apple-system,Roboto,sans-serif;color:#fff">–</b></div>
   <div id="dttrend" hidden></div>
-  <div id="v4"></div>
   <div id="msg" hidden></div>
 </div>
 <script>
@@ -174,7 +193,7 @@ const $ = id => document.getElementById(id);
 const nf = (x,d=1) => (x==null||isNaN(x)) ? "–" : Number(x).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
 const hhmm = t => new Date(t).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const STOPS = [[18,[59,125,216]],[22,[43,179,192]],[26,[110,200,120]],[30,[230,200,74]],[35,[245,140,60]],[45,[226,74,62]],[55,[180,40,60]]];
+const STOPS = [[18,[29,95,168]],[21,[15,118,110]],[24,[95,143,42]],[27,[236,85,24]],[35,[214,52,18]],[45,[185,28,28]],[55,[136,19,55]]];
 function tcol(t){
   if(t==null||isNaN(t)) return "var(--pipe)";
   if(t<=STOPS[0][0]) return `rgb(${STOPS[0][1]})`;
@@ -183,7 +202,7 @@ function tcol(t){
   return `rgb(${STOPS[STOPS.length-1][1]})`;
 }
 
-const DEFS = `<defs><symbol id="i-mod" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol><symbol id="i-comp" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 18h7"/></symbol><symbol id="i-heat" viewBox="0 0 24 24"><path d="M7 4c-2 3 2 5 0 8s2 5 0 8M12 4c-2 3 2 5 0 8s2 5 0 8M17 4c-2 3 2 5 0 8s2 5 0 8"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M10 6l-6 6 6 6"/></symbol><symbol id="i-delta" viewBox="0 0 24 24"><path d="M12 4L3 20h18z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3s1-3 0-7z"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></symbol><symbol id="i-bldg" viewBox="0 0 24 24"><path d="M2 10l10-6 10 6M4 9v11h16V9M7 13h10M7 16.5h10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3 3 7 3s7-1.3 7-3v-4"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V9M15 20v-5M20 20V5"/></symbol><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a262c"/><stop offset="1" stop-color="#121a1f"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4302a"/><stop offset=".333" stop-color="#d4302a"/><stop offset=".6" stop-color="#f2c84b"/><stop id="vg2" offset="1" stop-color="#2bb3c0"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a040" stop-opacity=".45"/><stop offset="1" stop-color="#f0a040" stop-opacity="0"/></linearGradient></defs>`;
+const DEFS = `<defs><symbol id="i-mod" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol><symbol id="i-comp" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol><symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 13h16a3 3 0 1 1-3 3M3 18h7"/></symbol><symbol id="i-heat" viewBox="0 0 24 24"><path d="M7 4c-2 3 2 5 0 8s2 5 0 8M12 4c-2 3 2 5 0 8s2 5 0 8M17 4c-2 3 2 5 0 8s2 5 0 8"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M10 6l-6 6 6 6"/></symbol><symbol id="i-delta" viewBox="0 0 24 24"><path d="M12 4L3 20h18z"/></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 3s1-3 0-7z"/></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5"/></symbol><symbol id="i-bldg" viewBox="0 0 24 24"><path d="M2 10l10-6 10 6M4 9v11h16V9M7 13h10M7 16.5h10"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3 3 7 3s7-1.3 7-3v-4"/></symbol><symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V9M15 20v-5M20 20V5"/></symbol><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffffc8"/><stop offset="1" stop-color="#ffffffc8"/></linearGradient><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e83a12"/><stop offset=".3" stop-color="#f57a1c"/><stop offset=".62" stop-color="#f3d23a"/><stop id="vg2" offset="1" stop-color="#0f766e"/></linearGradient><linearGradient id="vgl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".1"/></linearGradient><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b45309" stop-opacity=".45"/><stop offset="1" stop-color="#b45309" stop-opacity="0"/></linearGradient></defs>`;
 const planTxt = p => { if(p==null||p==="") return "niet gepland"; const m=String(p).match(/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/); if(!m) return String(p); const d=new Date(+m[1],m[2]-1,+m[3]); const t=new Date(); t.setHours(0,0,0,0); const dd=Math.round((d-t)/864e5); return (dd===0?"vandaag ":dd===1?"morgen ":dd<0?m[3]+"-"+m[2]+" ":m[3]+"-"+m[2]+" ")+m[4]+":"+m[5]; };
 // tablet liggend (breed scherm): ander schema, zelfde ids
 const TAB = !document.documentElement.classList.contains("wand") && matchMedia("(min-width: 900px) and (orientation: landscape)").matches;
@@ -194,8 +213,8 @@ function build(){
   if(TAB) return buildTab();
   const P = (id,d) => `<path id="p_${id}" class="pipe" d="${d}"/><path id="f_${id}" class="flow" d="${d}"/>`;
   const tag = (x,y,id,lbl,w=50) => `<text class="l" x="${x}" y="${y-4}">${lbl}</text><rect class="tag" x="${x}" y="${y}" width="${w}" height="20" rx="6"/><text class="v" id="v_${id}" x="${x+w-5}" y="${y+15}" text-anchor="end">–</text>`;
-  const valve = (id,x,y,rot) => `<g id="k_${id}" transform="translate(${x},${y}) rotate(${rot||0})"><path d="M-10,-7 L10,7 L10,-7 L-10,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>`;
-  const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(-90)"><circle r="10" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/><path d="M-5,-7.5 L8,0 L-5,7.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/></g>`;
+  const valve = (id,x,y,rot) => `<g id="k_${id}" transform="translate(${x},${y}) rotate(${rot||0})"><path d="M-10,-7 L10,7 L10,-7 L-10,7 Z" fill="#ffffffc8" stroke="var(--ink)" stroke-width="1.6"/></g>`;
+  const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(-90)"><circle r="10" fill="#ffffffc8" stroke="var(--ink)" stroke-width="1.6"/><path d="M-5,-7.5 L8,0 L-5,7.5" fill="none" stroke="var(--ink)" stroke-width="1.6"/></g>`;
   const I = (n,x,y,sz=11) => `<use href="#i-${n}" class="ic" x="${x}" y="${y-sz+2}" width="${sz}" height="${sz}"/>`;
   const row = (x,y,l,id,ic) => `${I(ic,x+8,y)}<text class="l" x="${x+24}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+160}" y="${y}" text-anchor="end">–</text><line class="sepl" x1="${x+8}" y1="${y+5}" x2="${x+160}" y2="${y+5}"/>`;
   const row0 = (x,y,l,id) => `<text class="l" x="${x+8}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+160}" y="${y}" text-anchor="end">–</text>`;
@@ -203,7 +222,7 @@ function build(){
   const bld = (k,x,name,flow) => `<rect class="box" id="box_${k}" x="${x}" y="432" width="168" height="209" rx="9"/>
     <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="${x+8}" y="439" width="14" height="14"/><text class="h" x="${x+27}" y="450">${name}</text><text class="l" x="${x+160}" y="450" text-anchor="end">${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="${x+8}" y="482">–</text><text class="l" id="v_${k}rv" x="${x+8}" y="497">kamer</text>
-    <text class="l" x="${x+160}" y="466" text-anchor="end" style="font-size:9px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="${x+110}" y="471" width="50" height="22" rx="11" fill="#2a2414" stroke="#ffd27a" stroke-opacity=".7"/><text id="v_${k}streef" x="${x+135}" y="486" text-anchor="middle" style="font:700 12.5px -apple-system,Roboto,sans-serif;fill:#ffd27a">–</text></g>
+    <text class="l" x="${x+160}" y="466" text-anchor="end" style="font-size:9px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="${x+110}" y="471" width="50" height="22" rx="11" fill="#1b220c14" stroke="none"/><text id="v_${k}streef" x="${x+135}" y="486" text-anchor="middle" style="font:700 12.5px -apple-system,Roboto,sans-serif;fill:#14290f">–</text></g>
     <g id="sp_${k}"></g>
     ${row(x,588,"Aanvoer","v_"+k+"aan","heat")}${row(x,606,"Retour","v_"+k+"ret","back")}${row(x,624,"ΔT vloer","v_"+k+"dt","delta")}`;
   $("mimic").innerHTML = `
@@ -223,28 +242,28 @@ function build(){
   <rect class="box" x="4" y="2" width="142" height="236" rx="9"/>
   <text class="h" x="12" y="20">Sjakie</text>
   <g transform="translate(130,15)"><circle r="10" fill="none" stroke="var(--line)" stroke-width="1.6"/><g id="fan"><path d="M0,0 L0,-8 A8,8 0 0 1 6.5,-4.5 Z M0,0 L7,4 A8,8 0 0 1 0,8 Z M0,0 L-7,4 A8,8 0 0 1 -6.5,-4.5 Z" fill="var(--dim)"/></g></g>
-  ${I("mod",12,99)}<text class="l" x="27" y="99">Modus</text><rect id="r_modus" x="65" y="86" width="73" height="18" rx="9" fill="#0c1418" stroke="var(--line)" stroke-width="1.2"/>
+  ${I("mod",12,99)}<text class="l" x="27" y="99">Modus</text><rect id="r_modus" x="65" y="86" width="73" height="18" rx="9" fill="#e8f5cc" stroke="var(--line)" stroke-width="1.2"/>
   <circle id="c_modus" cx="72.5" cy="95" r="2.5" fill="var(--run)"/><text id="v_modus" x="79" y="98.5" style="font:600 9.5px -apple-system,Roboto,sans-serif">–</text>
-  ${[["Elektrisch","pel","kW","#ffb020"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#3ddc97"]].map(([l,id,u,c],i)=>`<rect x="${10+i*44}" y="30" width="42" height="44" rx="7" fill="#0c1418" stroke="#2c3d45"/><text x="${31+i*44}" y="43" text-anchor="middle" class="l" style="font-size:8.5px;fill:${c}">${l}</text><text id="v_${id}" x="${31+i*44}" y="61" text-anchor="middle" style="font:700 14px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${31+i*44}" y="70" text-anchor="middle" class="l" style="font-size:7.5px">${u}</text>`).join("")}
+  ${[["Elektrisch","pel","kW","#b45309"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#14290f"]].map(([l,id,u,c],i)=>`<rect x="${10+i*44}" y="30" width="42" height="44" rx="9" fill="#e8f5cc" stroke="none"/><text x="${31+i*44}" y="43" text-anchor="middle" class="l" style="font-size:8.5px;fill:var(--dim)">${l}</text><text id="v_${id}" x="${31+i*44}" y="61" text-anchor="middle" style="font:700 14px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${31+i*44}" y="70" text-anchor="middle" class="l" style="font-size:7.5px">${u}</text>`).join("")}
   ${[["Compressor","hz","comp"],["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="12" y1="${109+i*24}" x2="138" y2="${109+i*24}"/>${I(ic,12,125+i*24)}<text class="l" x="27" y="${125+i*24}">${l}</text><text class="v" id="v_${id}" x="138" y="${125+i*24}" text-anchor="end">–</text>`).join("")}<line class="sepl" x1="12" y1="205" x2="138" y2="205"/>
   ${I("check",12,225)}<text class="l" x="27" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
   ${tag(154,84,"wpuit","T uit")}
   ${tag(154,208,"wpin","T in")}
   <!-- vat -->
-  <rect id="vat" x="214" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.4"/>
+  <rect id="vat" x="214" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="none"/>
   <rect x="216" y="58" width="64" height="232" rx="28" fill="url(#vgl)" pointer-events="none"/>
     <text class="l" x="248" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="l" x="248" y="250" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font-size:9px">WPstart = 0</text><text class="v" id="v_dvat" x="248" y="268" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font:700 14px -apple-system,Roboto,sans-serif">–</text><text class="v" id="v_t5" x="248" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="248" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
-  <rect class="box" x="199" y="298" width="99" height="60" rx="9"/>
+  <g id="vatschaal"></g><rect class="box" x="199" y="298" width="99" height="60" rx="9"/>
   ${I("cal",205,314)}<text class="l" x="220" y="313">Boilerrun</text><text class="v" id="v_plan" x="205" y="330" style="font-size:12px">–</text><text class="l" id="v_plant" x="205" y="348">–</text>
   ${valve("k3",338,170,90)}
-  <g id="k_kv" transform="translate(200,135)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
+  <g id="k_kv" transform="translate(200,135)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#ffffffc8" stroke="var(--ink)" stroke-width="1.6"/></g>
   
-  <g id="k_k4" transform="translate(196,384) rotate(-90)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#0a0f11" stroke="var(--ink)" stroke-width="1.6"/></g>
+  <g id="k_k4" transform="translate(196,384) rotate(-90)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#ffffffc8" stroke="var(--ink)" stroke-width="1.6"/></g>
   <!-- buiten -->
   <g transform="translate(0,-6)">
   <rect class="box" x="4" y="248" width="142" height="118" rx="9"/>
   <text class="h" x="12" y="266">Buiten</text><text class="v" id="v_buiten" x="138" y="266" text-anchor="end">–</text>
-  <g transform="translate(40,295) scale(.84)"><circle r="20" fill="#0c1418" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
+  <g transform="translate(40,295) scale(.84)"><circle r="20" fill="#e8f5cc" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
     <text y="-22.5" text-anchor="middle" class="l" style="font-size:7px">N</text><text x="23" y="2.5" class="l" style="font-size:7px">O</text><text y="29" text-anchor="middle" class="l" style="font-size:7px">Z</text><text x="-29" y="2.5" class="l" style="font-size:7px">W</text>
     <g id="windpijl" style="display:none"><path d="M0,-17 L4.5,-6 L0,-9 L-4.5,-6 Z M0,-9 L0,15" fill="var(--run)" stroke="var(--run)" stroke-width="1.6" stroke-linejoin="round"/></g></g>
   ${I("wind",100,284,10)}<text class="l" x="138" y="284" text-anchor="end">Wind</text><text class="v" id="v_wind" x="138" y="300" text-anchor="end">–</text>
@@ -264,13 +283,13 @@ function buildTab(){
   const I = (n,x,y,sz=14) => `<use href="#i-${n}" class="ic" x="${x}" y="${y-sz+3}" width="${sz}" height="${sz}"/>`;
   const row = (x,y,w,ic,l,id,sep=true) => `${I(ic,x,y)}<text class="l" x="${x+21}" y="${y}">${l}</text><text class="v" id="${id}" x="${x+w}" y="${y}" text-anchor="end">–</text>`+(sep?`<line class="sepl" x1="${x}" y1="${y+8}" x2="${x+w}" y2="${y+8}"/>`:"");
   const tag = (x,y,id,l) => `<text class="l" x="${x}" y="${y-6}">${l}</text><rect class="tag" x="${x}" y="${y}" width="58" height="24" rx="8"/><text class="v" id="v_${id}" x="${x+52}" y="${y+17}" text-anchor="end">–</text>`;
-  const v3 = (id,x,y) => `<g id="k_${id}" transform="translate(${x},${y}) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.6"/></g>`;
-  const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(180)"><circle r="13" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/><path d="M-6,-10 L10,0 L-6,10" fill="none" stroke="var(--ink)" stroke-width="1.9"/></g>`;
+  const v3 = (id,x,y) => `<g id="k_${id}" transform="translate(${x},${y}) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.6"/></g>`;
+  const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(180)"><circle r="13" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.9"/><path d="M-6,-10 L10,0 L-6,10" fill="none" stroke="var(--ink)" stroke-width="1.9"/></g>`;
   const bld = (k,y,name,flow) => `<rect class="box" id="box_${k}" x="520" y="${y}" width="276" height="314" rx="12"/>
     <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="534" y="${y+12}" width="19" height="19"/><text class="h" x="560" y="${y+28}">${name}</text><text class="l" x="784" y="${y+28}" text-anchor="end"><tspan id="v_pm${k}" style="fill:var(--run)"></tspan>${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="534" y="${y+76}">–</text><text class="l" id="v_${k}rv" x="534" y="${y+97}">kamer</text>
-    ${[0,6,12,18,24].map(h=>`<line x1="${534+h/24*220}" y1="${y+112}" x2="${534+h/24*220}" y2="${y+204}" stroke="#ffffff10"/><text x="${534+h/24*220}" y="${y+217}" text-anchor="middle" class="l" style="font-size:10px">${String(h).padStart(2,"0")}</text>`).join("")}
-    <text class="l" x="784" y="${y+50}" text-anchor="end" style="font-size:11px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="700" y="${y+58}" width="84" height="34" rx="17" fill="#2a2414" stroke="#ffd27a" stroke-opacity=".7"/><text id="v_${k}streef" x="742" y="${y+81}" text-anchor="middle" style="font:700 18px -apple-system,Roboto,sans-serif;fill:#ffd27a">–</text></g>
+    ${[0,6,12,18,24].map(h=>`<line x1="${534+h/24*220}" y1="${y+112}" x2="${534+h/24*220}" y2="${y+204}" stroke="#1b220c14"/><text x="${534+h/24*220}" y="${y+217}" text-anchor="middle" class="l" style="font-size:10px">${String(h).padStart(2,"0")}</text>`).join("")}
+    <text class="l" x="784" y="${y+50}" text-anchor="end" style="font-size:11px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="700" y="${y+58}" width="84" height="34" rx="17" fill="#1b220c14" stroke="none"/><text id="v_${k}streef" x="742" y="${y+81}" text-anchor="middle" style="font:700 18px -apple-system,Roboto,sans-serif;fill:#14290f">–</text></g>
     <g id="sp_${k}"></g>
     ${row(534,y+246,250,"heat","Aanvoer","v_"+k+"aan")}${row(534,y+272,250,"back","Retour","v_"+k+"ret")}${row(534,y+298,250,"delta","ΔT vloer","v_"+k+"dt",false)}`;
   $("mimic").setAttribute("viewBox","0 -16 800 706");
@@ -283,20 +302,20 @@ function buildTab(){
   <text class="l" id="v_live" x="796" y="-4" text-anchor="end" style="font-size:11px">laden…</text>
   <rect class="box" x="4" y="4" width="226" height="330" rx="12"/><text class="h" x="16" y="30">Sjakie</text>
   <g transform="translate(208,24)"><circle r="12" fill="none" stroke="var(--line)" stroke-width="1.6"/><g id="fan"><path d="M0,0 L0,-9 A9,9 0 0 1 7.5,-5 Z M0,0 L8,4.5 A9,9 0 0 1 0,9 Z M0,0 L-8,4.5 A9,9 0 0 1 -7.5,-5 Z" fill="var(--dim)"/></g></g>
-  ${[["Elektrisch","pel","kW","#ffb020"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#3ddc97"]].map(([l,id,u,c],i)=>`<rect x="${14+i*70}" y="44" width="66" height="66" rx="9" fill="#0c1418" stroke="#2c3d45"/><text x="${47+i*70}" y="61" text-anchor="middle" class="l" style="font-size:11px;fill:${c}">${l}</text><text id="v_${id}" x="${47+i*70}" y="87" text-anchor="middle" style="font:700 22px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${47+i*70}" y="102" text-anchor="middle" class="l" style="font-size:10px">${u}</text>`).join("")}
-  ${I("mod",14,140)}<text class="l" x="35" y="140">Modus</text><rect id="r_modus" x="118" y="124" width="100" height="22" rx="11" fill="#0c1418" stroke="var(--line)" stroke-width="1.2"/>
+  ${[["Elektrisch","pel","kW","#b45309"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#14290f"]].map(([l,id,u,c],i)=>`<rect x="${14+i*70}" y="44" width="66" height="66" rx="9" fill="#e8f5cc" stroke="#1b220c22"/><text x="${47+i*70}" y="61" text-anchor="middle" class="l" style="font-size:11px;fill:${c}">${l}</text><text id="v_${id}" x="${47+i*70}" y="87" text-anchor="middle" style="font:700 22px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${47+i*70}" y="102" text-anchor="middle" class="l" style="font-size:10px">${u}</text>`).join("")}
+  ${I("mod",14,140)}<text class="l" x="35" y="140">Modus</text><rect id="r_modus" x="118" y="124" width="100" height="22" rx="11" fill="#e8f5cc" stroke="var(--line)" stroke-width="1.2"/>
   <circle id="c_modus" cx="129" cy="135" r="3" fill="var(--run)"/><text id="v_modus" x="137" y="139.5" style="font:600 12px -apple-system,Roboto,sans-serif">–</text>
   ${[["Compressor","hz","comp"],["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="14" y1="${158+i*32}" x2="218" y2="${158+i*32}"/>`+row(14,180+i*32,204,ic,l,"v_"+id,false)).join("")}
   <line class="sepl" x1="14" y1="286" x2="218" y2="286"/>${I("check",14,314)}<text class="l" x="35" y="314">Status</text><circle id="c_stat" cx="192" cy="309" r="5" fill="var(--dim)"/><text class="v" id="v_stat" x="218" y="314" text-anchor="end">–</text>
   ${tag(236,104,"wpuit","T uit")}${tag(236,284,"wpin","T in")}
-  <rect id="vat" x="300" y="40" width="80" height="380" rx="38" fill="url(#vg)" stroke="#c9d6db" stroke-width="1.5"/><rect x="302" y="42" width="76" height="376" rx="36" fill="url(#vgl)" pointer-events="none"/>
+  <rect id="vat" x="300" y="40" width="80" height="380" rx="38" fill="url(#vg)" stroke="none"/><rect x="302" y="42" width="76" height="376" rx="36" fill="url(#vgl)" pointer-events="none"/>
   <text class="l" x="340" y="82" text-anchor="middle" style="fill:#e8eef0;font-size:13px">SWW</text><text class="l" x="340" y="370" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font-size:11px">WPstart = 0</text><text class="v" id="v_dvat" x="340" y="394" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font:700 20px -apple-system,Roboto,sans-serif">–</text><text class="v" id="v_t5" x="340" y="108" text-anchor="middle" style="font:700 24px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="340" y="126" text-anchor="middle" style="fill:#e8eef0">set –</text>
   ${v3("kv",268,150)}
-  <g id="k_k3" transform="translate(420,150)"><path d="M-12,-9 L12,9 L12,-9 L-12,9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.9"/></g>
-  <g id="k_k4" transform="translate(430,330) rotate(180) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#0c1418" stroke="var(--ink)" stroke-width="1.6"/></g>
+  <g id="k_k3" transform="translate(420,150)"><path d="M-12,-9 L12,9 L12,-9 L-12,9 Z" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.9"/></g>
+  <g id="k_k4" transform="translate(430,330) rotate(180) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.6"/></g>
   ${pump("pw",506,300)}${pump("pb",506,640)}<rect id="hit_r11" x="4" y="224" width="226" height="60" fill="transparent" style="cursor:pointer"/>
   <rect class="box" x="4" y="348" width="226" height="226" rx="12"/><text class="h" x="16" y="374">Buiten</text><text class="v" id="v_buiten" x="218" y="374" text-anchor="end" style="font-size:19px">–</text>
-  <g transform="translate(62,436) scale(1.6)"><circle r="20" fill="#0c1418" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
+  <g transform="translate(62,436) scale(1.6)"><circle r="20" fill="#e8f5cc" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
     <text y="-22.5" text-anchor="middle" class="l" style="font-size:6px">N</text><text x="23" y="2" class="l" style="font-size:6px">O</text><text y="28.5" text-anchor="middle" class="l" style="font-size:6px">Z</text><text x="-28" y="2" class="l" style="font-size:6px">W</text>
     <g id="windpijl" style="display:none"><path d="M0,-17 L4.5,-6 L0,-9 L-4.5,-6 Z M0,-9 L0,15" fill="var(--run)" stroke="var(--run)" stroke-width="1.4" stroke-linejoin="round"/></g></g>
   ${I("wind",162,414)}<text class="l" x="218" y="414" text-anchor="end">Wind</text><text class="v" id="v_wind" x="218" y="438" text-anchor="end" style="font-size:18px">–</text><text class="l" id="v_windr" x="218" y="456" text-anchor="end">–</text>
@@ -320,8 +339,8 @@ const drawSpark=(id,pts,x0,y0,w,h,cls,sv)=>{ const g=document.getElementById(id)
   const pl=pts.map(([t,v])=>X(t)+","+Y(v)).join(" ");
   g.innerHTML=`<line x1="${x0}" y1="${y0+h}" x2="${x0+wl}" y2="${y0+h}" stroke="var(--line)"/><line x1="${X(d0.getTime()+432e5)}" y1="${y0}" x2="${X(d0.getTime()+432e5)}" y2="${y0+h}" stroke="var(--line)" stroke-dasharray="2 3"/>`
    +`<polygon points="${X(pts[0][0])},${y0+h} ${pl} ${X(pts[pts.length-1][0])},${y0+h}" fill="url(#spf)"/>`
-   +`<polyline points="${pl}" fill="none" stroke="#f0a040" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 2px #f0a04088)"/>`
-   +(sv!=null?`<line x1="${x0}" x2="${x0+wl}" y1="${Y(sv)}" y2="${Y(sv)}" stroke="#ffd27a" stroke-dasharray="4 3" opacity=".8"/>`:"")+(h>=40&&!TAB?[0,6,12,18,24].map(u=>`<text x="${X(d0.getTime()+u*36e5)}" y="${y0+h+9}" text-anchor="middle" class="${cls}" style="font-size:7.5px">${String(u).padStart(2,"0")}</text>`).join(""):"")+`<text x="${x0+w}" y="${y0+8}" text-anchor="end" class="${cls}" style="font-size:9px">${f1(hi)}°</text><text x="${x0+w}" y="${y0+h}" text-anchor="end" class="${cls}" style="font-size:9px">${f1(lo)}°</text>`; };
+   +`<polyline points="${pl}" fill="none" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" style="filter:drop-shadow(0 0 2px #f0a04088)"/>`
+   +(sv!=null?`<line x1="${x0}" x2="${x0+wl}" y1="${Y(sv)}" y2="${Y(sv)}" stroke="#14290f" stroke-dasharray="4 3" opacity=".8"/>`:"")+(h>=40&&!TAB?[0,6,12,18,24].map(u=>`<text x="${X(d0.getTime()+u*36e5)}" y="${y0+h+9}" text-anchor="middle" class="${cls}" style="font-size:7.5px">${String(u).padStart(2,"0")}</text>`).join(""):"")+`<text x="${x0+w}" y="${y0+8}" text-anchor="end" class="${cls}" style="font-size:9px">${f1(hi)}°</text><text x="${x0+w}" y="${y0+h}" text-anchor="end" class="${cls}" style="font-size:9px">${f1(lo)}°</text>`; };
 let SP=null, spAt=0;
 async function loadSpark(g){ if(Date.now()-spAt<300e3) return; spAt=Date.now(); const out={};
   for(const [k,id] of [["w","cda9cb4d-262d-457a-9d8c-179fa7546e70"],["b","70683655-c740-476e-aa47-49b8357df769"]]){
@@ -336,13 +355,13 @@ const verwVandaag = v => { const H=BM.H; const b = v.tMinV!=null&&v.tMaxV!=null 
   const ws=v.wind!=null?v.wind/3.6:0, cop=BM.cop(b), dag=Math.max(0,H*Math.max(0,20-b)*(1+BM.wind*ws)*24/1000-5)/cop, d0=new Date(); d0.setHours(0,0,0,0);
   return { dag, nu: dag*Math.min(1,(Date.now()-d0)/864e5), b, schatting: v.tMinV==null }; };
 const verwRij = (v,K) => { const x=verwVandaag(v); if(!x) return ""; const g=K&&K.dag?K.dag[2]:null, ok=g==null||g<=x.nu*1.1;
-  return `<span title="Verwacht op ${nf(x.b,1)} °C buiten${x.schatting?" (huidige temp, schatting)":""}, zon niet meegerekend"><svg class="ti"><use href="#i-cal"/></svg>verwacht</span><b></b><b style="color:${ok?"var(--run)":"#ff8a5a"}">${nf(x.nu,1)}</b><b style="color:var(--dim);font-weight:400">dag ${nf(x.dag,1)}</b>`; };
+  return `<span title="Verwacht op ${nf(x.b,1)} °C buiten${x.schatting?" (huidige temp, schatting)":""}, zon niet meegerekend"><svg class="ti"><use href="#i-cal"/></svg>verwacht</span><b></b><b style="color:${ok?"var(--run)":"#c2410c"}">${nf(x.nu,1)}</b><b style="color:var(--dim);font-weight:400">dag ${nf(x.dag,1)}</b>`; };
 const volgRun = () => { const h=(new Date().getHours()+1)%24; return String(h).padStart(2,"0")+":00"; };
 let R11L=null, r11At=0;
 async function laadR11(force){ if(!force && Date.now()-r11At<300e3) return; r11At=Date.now(); const code=(()=>{try{return localStorage.getItem("schakelcode")}catch(e){return null}})(); if(!code) return;
-  try{ const r=await fetch("https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld/log?code="+encodeURIComponent(code),{cache:"no-store"}); if(!r.ok) return; const j=await r.json(); let a=j.log ?? j; if(typeof a==="string") a=JSON.parse(a||"[]");
-    window.__r11auto=(Array.isArray(a)?a:[]).some(x=>x&&x.c==="R11"&&/\(script\)|gehouden/.test(x.m||"")); if(window.__v&&window.__v4) window.__v4(); R11L=(Array.isArray(a)?a:[]).find(x=>x.c==="R11" && /->|→/.test(x.m||""))||null; window.__r11L=R11L; }catch(e){} }
-window.__laadR11=laadR11; window.__volgRun=volgRun; window.__planTxt=planTxt;
+  try{ const r=await fetch("https://66e2da050afdeb173aab82f0.connect.athom.com/api/app/nl.ka7.procesbeeld/log?code="+encodeURIComponent(code),{cache:"no-store"}); if(!r.ok) return; const j=await r.json(); let a=j.log ?? j; if(typeof a==="string") a=JSON.parse(a||"[]"); try{ window.__r11auto = a.some(e=>e&&e.c==="R11"&&/\(script\)|gehouden/.test(e.m||"")); }catch(e){}
+    R11L=(Array.isArray(a)?a:[]).find(x=>x.c==="R11" && /->|→/.test(x.m||""))||null; window.__r11L=R11L; }catch(e){} }
+window.__laadR11=laadR11; window.__volgRun=volgRun;
 window.__verwVandaag=verwVandaag; window.__kwhCalc=kwhCalc;
 let copSince = null; // COP-laag pas melden als het 300 s aanhoudt
 const drawDt = v => { for(const id of ["dttrend","dttrend2"]) drawDt1(v,$(id)); };
@@ -352,12 +371,12 @@ const drawDt1 = (v,B) => { if(!B) return; const T=v.dtTrend||window.__dtB; if(!T
   const X=t=>L+(t-t0)/(t1-t0)*(W-L-R), Y=y=>Tp+(hi-y)/(hi-lo)*(H-Tp-Bt);
   const lijn=(a,c)=>{ let d="",pen=false; a.forEach(([t,y])=>{ if(t<t0||y==null){pen=false;return;} d+=(pen?"L":"M")+X(t).toFixed(1)+","+Y(y).toFixed(1)+" "; pen=true; }); return `<path d="${d}" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"/>`; };
   let g=`<svg viewBox="0 0 ${W} ${H}">`; const st=hi-lo>8?2:1;
-  for(let y=lo;y<=hi;y+=st) g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${y===0?"#ffffff30":"#ffffff10"}"/><text x="${L-4}" y="${Y(y)+3}" text-anchor="end" style="font-size:9px;fill:var(--dim)">${y}</text>`;
-  if(5.5<=hi) g+=`<line x1="${L}" x2="${W-R}" y1="${Y(5.5)}" y2="${Y(5.5)}" stroke="#ff8a5a" stroke-dasharray="3 3" opacity=".6"/>`;
-  const h0=new Date(t0); h0.setMinutes(0,0,0); for(let t=+h0+36e5;t<t1;t+=36e5){ const h=new Date(t).getHours(); if(h%6) continue; g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-Bt}" stroke="#ffffff10"/><text x="${X(t)}" y="${H-4}" text-anchor="middle" style="font-size:9px;fill:var(--dim)">${String(h).padStart(2,"0")}</text>`; }
-  g+=lijn(T.w,"#3ddc97")+lijn(T.b,"#5ab0ff")+"</svg>";
+  for(let y=lo;y<=hi;y+=st) g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${y===0?"#1b220c30":"#1b220c14"}"/><text x="${L-4}" y="${Y(y)+3}" text-anchor="end" style="font-size:9px;fill:var(--dim)">${y}</text>`;
+  if(5.5<=hi) g+=`<line x1="${L}" x2="${W-R}" y1="${Y(5.5)}" y2="${Y(5.5)}" stroke="#c2410c" stroke-dasharray="3 3" opacity=".6"/>`;
+  const h0=new Date(t0); h0.setMinutes(0,0,0); for(let t=+h0+36e5;t<t1;t+=36e5){ const h=new Date(t).getHours(); if(h%6) continue; g+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-Bt}" stroke="#1b220c14"/><text x="${X(t)}" y="${H-4}" text-anchor="middle" style="font-size:9px;fill:var(--dim)">${String(h).padStart(2,"0")}</text>`; }
+  g+=lijn(T.w,"#14290f")+lijn(T.b,"#1d5fa8")+"</svg>";
   const nu=a=>{ const p=[...a].reverse().find(p=>p[1]!=null); return p&&t1-p[0]<9e5?nf(p[1])+" K":"pomp uit"; };
-  B.innerHTML=`<div class="kp"><span>ΔT vloer (aanvoer − retour)</span><i>24 uur</i></div>${g}<div class="lg"><span style="color:#3ddc97">━ Woning, nu <b>${nu(T.w)}</b></span><span style="color:#5ab0ff">━ Bijgebouw, nu <b>${nu(T.b)}</b></span><span style="color:#ff8a5a">┅ grens 5,5 K</span></div>`; };
+  B.innerHTML=`<div class="kp"><span>ΔT vloer (aanvoer − retour)</span><i>24 uur</i></div>${g}<div class="lg"><span style="color:#14290f">━ Woning, nu <b>${nu(T.w)}</b></span><span style="color:#1d5fa8">━ Bijgebouw, nu <b>${nu(T.b)}</b></span><span style="color:#c2410c">┅ grens 5,5 K</span></div>`; };
 window.__drawDt=drawDt;
 function render(s){
   window.__v = s && s.v || {};
@@ -395,9 +414,9 @@ function render(s){
   const k = [[hz?mode:(v.modus||"–"),"WP",v.defrost],[v.pTh!=null&&!v.defrost&&v.pTh>=0?nf(v.pTh,1)+" kW":"–","warmte"],[v.cop!=null&&hz&&!v.defrost&&v.cop>0?nf(v.cop,1):"–","COP"],[v.prijs!=null?"€"+nf(allIn(v.prijs),2):"–","prijs/kWh"]];
   $("kpis").innerHTML = k.map(([b,l,w]) => `<div class="kpi${w?" warn":""}"><b>${esc(b)}</b><span>${esc(l)}</span></div>`).join("");
   setT("v_modus", mode.charAt(0).toUpperCase()+mode.slice(1).toLowerCase()); $("c_modus").setAttribute("fill", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--dim)");
-  $("r_modus").setAttribute("stroke", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--line)"); $("r_modus").setAttribute("fill", v.defrost ? "#2a2110" : hz ? "#0f2a20" : "#0c1418");
-  $("r_modus").style.filter = v.defrost ? "drop-shadow(0 0 4px #ffb02088)" : hz ? "drop-shadow(0 0 4px #3ddc9788)" : "none";
-  $("v_modus").style.fill = v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--val)";
+  $("r_modus").setAttribute("stroke", v.defrost ? "var(--warn)" : hz ? "var(--run)" : "var(--line)"); $("r_modus").setAttribute("fill", v.defrost ? "#b45309" : hz ? "#1d5a1f" : "#e8f5cc"); $("r_modus").setAttribute("stroke","none");
+  $("r_modus").style.filter = "none";
+  $("v_modus").style.fill = v.defrost||hz ? "#ffffff" : "var(--val)"; $("c_modus").setAttribute("fill", v.defrost||hz ? "#ffffff" : "var(--dim)");
   $("fan").style.transformOrigin = "0 0"; $("fan").style.animation = hz ? "spin 1s linear infinite" : "none";
   setT("v_hz", v.compHz!=null ? nf(v.compHz,0)+" Hz" : "–");
   setT("v_pel", v.pEl!=null ? nf(v.pEl/1000,2) : "–");
@@ -428,17 +447,21 @@ function render(s){
     setT(`v_${p}dt`, on(pomp) && aan!=null && ret!=null ? nf(aan-ret)+" K" : "–");
     setT(`v_${p}q`, q!=null ? nf(q,2)+" kW" : "pomp uit");
     setT(`v_${p}pw`, pomp==null ? "–" : (pomp?"aan":"uit"));
-    $("m_p"+p).querySelectorAll("circle,path").forEach(e => { e.setAttribute("stroke", pomp?"var(--run)":"var(--dim)"); if(e.tagName==="circle") e.setAttribute("fill", pomp?"#123826":"#0a0f11"); }); $("m_p"+p).style.filter = pomp ? "drop-shadow(0 0 4px #3ddc9799)" : "none";
-    $("box_"+p).style.stroke = pomp ? "#3ddc9766" : ""; $("ic_"+p).style.stroke = pomp ? "var(--run)" : "";
+    $("m_p"+p).querySelectorAll("circle,path").forEach(e => { e.setAttribute("stroke", pomp?"var(--run)":"var(--dim)"); if(e.tagName==="circle") e.setAttribute("fill", pomp?"#e8f5cc":"#ffffffc8"); }); $("m_p"+p).style.filter = "none";
+    $("box_"+p).style.stroke = ""; $("ic_"+p).style.stroke = pomp ? "var(--run)" : "";
   }
   [["k3",v.klep3],["k4",v.klep4]].forEach(([id,o]) => $("k_"+id).querySelectorAll("path").forEach(e => e.setAttribute("stroke", o==null?"var(--dim)":o?"var(--run)":"var(--ink)")));
-  { const bot=v.tWpIn!=null?tcol(v.tWpIn):"#2bb3c0"; $("vg2").setAttribute("stop-color",bot); $("vat").style.filter="drop-shadow(0 0 6px #d4302a55)"; }
-  setT("v_t5", v.t5!=null ? nf(v.t5,0)+" °C" : "–"); setT("v_t5s", v.t5s!=null ? "set "+nf(v.t5s,0) : "set –");
+  { const bot=v.tWpIn!=null?tcol(v.tWpIn):"#0f766e"; $("vg2").setAttribute("stop-color",bot); $("vat").style.filter="none"; }
+  setT("v_t5", v.t5!=null ? nf(v.t5,0)+" °C" : "–");
+  { const g=$("vatschaal"); if(g){ const Y=t=>292-(t-40)/20*236, X=284; const ln=(t,c,l,dash)=>`<line x1="${X}" x2="${X+7}" y1="${Y(t)}" y2="${Y(t)}" stroke="${c}" stroke-width="1.6" ${dash?'stroke-dasharray="2 2"':''}/><text x="${X+9}" y="${Y(t)+3}" style="font:500 8px Inter,sans-serif;fill:${c}">${l}</text>`;
+    let h=ln(56,"#3d5a36","56 laad",1)+ln(50,"#b45309","50 WP")+ln(49,"#b91c1c","49 min");
+    if(v.t5!=null) h+=`<path d="M${X-1},${Y(v.t5)} l-5,-3.5 v7 z" fill="#14290f"/>`;
+    g.innerHTML=h; } } setT("v_t5s", v.t5s!=null ? "set "+nf(v.t5s,0) : "set –");
   { const be = v.blokEind ? new Date(v.blokEind) : null;
     if(be && !isNaN(be) && be > Date.now()){ setT("v_plan", "loopt tot "+hhmm(be)); if(!TAB) setT("v_plan", "tot "+hhmm(be)); setT("v_plant", v.planTemp!=null ? "laadt naar "+nf(v.planTemp,0)+" °C" : "laadt nu"); }
     else { setT("v_plan", planTxt(v.planStart)); setT("v_plant", v.planTemp!=null && v.planStart ? "naar "+nf(v.planTemp,0)+" °C" : ""); } }
   const wpRun = hz || (v.debiet||0) > 3, anyPump = on(v.pompW) || on(v.pompB);
-  const pipe = (id,t,flow,active=true) => { const p=$("p_"+id), f=$("f_"+id), c=active ? tcol(t) : "var(--pipe)"; p.style.stroke = c; p.style.filter = active && flow ? `drop-shadow(0 0 4px ${c})` : "none"; p.classList.toggle("off",!active); f.classList.toggle("on", !!(flow && active)); };
+  const pipe = (id,t,flow,active=true) => { const p=$("p_"+id), f=$("f_"+id), c=active ? tcol(t) : "var(--pipe)"; p.style.stroke = c; p.style.filter = "none"; p.classList.toggle("off",!active); f.classList.toggle("on", !!(flow && active)); };
   pipe("uit", v.tWpUit, wpRun); pipe("in", v.tWpIn, wpRun);
   pipe("vatout", v.tAanW, anyPump && v.klep3!==false, v.klep3!==false);
   pipe("retvat", v.tRetW, anyPump && v.klep4!==false, v.klep4!==false);
@@ -446,8 +469,8 @@ function render(s){
   pipe("aanB", v.tAanB, on(v.pompB)); pipe("retB", v.tRetB, on(v.pompB));
   const koel = v.modus==="Koelen";
   // V003: route in gebruik = blauw, doorgetrokken, met stromingspijltjes; anders grijs gestippeld
-  const blauw = (id,act) => { const p=$("p_"+id), f=$("f_"+id); p.setAttribute("opacity", act ? "1" : ".45"); p.style.stroke = act ? "#5ab0ff" : "var(--pipe)";
-    p.setAttribute("stroke-dasharray", act ? "none" : "4 4"); p.style.filter = act ? "drop-shadow(0 0 4px #5ab0ff)" : "none"; if(f) f.classList.toggle("on", act); };
+  const blauw = (id,act) => { const p=$("p_"+id), f=$("f_"+id); p.setAttribute("opacity", act ? "1" : ".45"); p.style.stroke = act ? "#1d5fa8" : "var(--pipe)";
+    p.setAttribute("stroke-dasharray", act ? "none" : "4 4"); p.style.filter = "none"; if(f) f.classList.toggle("on", act); };
   blauw("koel", koel && wpRun); blauw("routeA", v.klep4===false && anyPump);
   $("k_kv").querySelectorAll("path").forEach(e => e.setAttribute("stroke", v.modus==null ? "var(--dim)" : koel ? "var(--ink)" : "var(--run)"));
   setT("pt", v.prijs!=null ? "€ "+nf(allIn(v.prijs),2)+" /kWh" : "–");
@@ -458,7 +481,6 @@ function render(s){
       f.parentNode.insertBefore(g,f.nextSibling); }); };
   if(!window.__pijlTimer && !matchMedia("(prefers-reduced-motion: reduce)").matches) window.__pijlTimer=setInterval(()=>{ if(document.hidden) return; window.__fase=((window.__fase||0)+1)%16; window.__pijlen(); },110);
   window.__pijlen();
-  window.__v4S={s,al,hz,spk:SPk}; if(window.__v4) window.__v4();
   const sEl = $("src"); window.__ts = s.ts; const oud = !s.ts || Math.abs(Date.now()-s.ts) > 180000; if(!oud) window.__laatst = Date.now();
   sEl.textContent = (oud ? "verouderd · " : "live · ") + hhmm(s.ts); sEl.className = oud ? "oud" : "live";
 }
@@ -500,10 +522,10 @@ window.onHomeyReady = onHomeyReady;
 <div id="logpag"><div class="top"><b>Systeemlog</b><small id="logst">laden…</small></div><div class="filt" id="logfilt"></div><div id="loglijst"></div></div>
 <div id="benchpag"><div class="top"><b>Benchmark</b><small id="benchst">laden…</small></div><div id="dttrend2" class="dtk" hidden></div><div class="kwh" id="kwh2"></div><div id="benchin"><div class="leeg">Benchmark laden…</div></div></div>
 <div id="nav"><button id="nav_s" class="on">◫ Schema</button><button id="nav_b">▤ Benchmark</button><button id="nav_l">☰ Log</button></div>
-<div id="keyform" hidden style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font:15px -apple-system,Roboto,sans-serif;color:#d6e0e4;background:var(--bg)">
-  <b>Procesbeeld</b><p style="max-width:320px;color:#8a9ba3">Vul de code in (dezelfde als in de Lampen-app). Je hoeft dit maar één keer te doen.</p>
-  <input id="k_in" type="password" autocomplete="off" placeholder="code" style="font-size:18px;padding:10px 14px;border-radius:8px;border:1px solid #3a4b53;background:#0a0f11;color:#fff;width:min(320px,90vw)">
-  <button id="k_save" style="font:600 16px sans-serif;padding:10px 22px;border-radius:8px;border:0;background:#3ddc97;color:#000">Opslaan</button>
+<div id="keyform" hidden style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font:15px -apple-system,Roboto,sans-serif;color:#14290f;background:var(--bg)">
+  <b>Procesbeeld</b><p style="max-width:320px;color:#3d5a36">Vul de code in (dezelfde als in de Lampen-app). Je hoeft dit maar één keer te doen.</p>
+  <input id="k_in" type="password" autocomplete="off" placeholder="code" style="font-size:18px;padding:10px 14px;border-radius:8px;border:1px solid #3a4b53;background:#ffffffc8;color:#fff;width:min(320px,90vw)">
+  <button id="k_save" style="font:600 16px sans-serif;padding:10px 22px;border-radius:8px;border:0;background:#14290f;color:#000">Opslaan</button>
 </div>
 <script>
 (function(){
@@ -596,48 +618,48 @@ window.addEventListener("load",boot);
     const L=D[D.length-1], lg=gem(L), afw=(g,v)=>g==null||!v?null:(g/v-1)*100;
     const a=afw(lg,L.sv), dl=d=>d.slice(8,10)+"-"+d.slice(5,7);
     let h=""; { const v=window.__v||{}, x=window.__verwVandaag?window.__verwVandaag(v):null, K=window.__kwhCalc?window.__kwhCalc(v):null, g=K&&K.dag?K.dag[2]:null;
-      if(x){ const p=g==null||!x.nu?null:(g/x.nu-1)*100; h+=`<h3 class="vk">Vandaag tot nu</h3><div class="tg"><div><span>Gemeten</span><b>${f(g)}</b><small>kWh verwarmen</small></div><div><span>Verwacht tot nu</span><b>${f(x.nu)}</b><small>kWh · hele dag ${f(x.dag)}</small></div><div><span>Verschil</span><b style="color:${p==null?"var(--val)":p>10?"#ff8a5a":"var(--run)"}">${p==null?"–":(p>=0?"+":"")+f(p,0)+"%"}</b><small>op ${f(x.b)} °C${x.schatting?" (nu)":" (gem. vandaag)"}</small></div></div>`; } }
+      if(x){ const p=g==null||!x.nu?null:(g/x.nu-1)*100; h+=`<h3 class="vk">Vandaag tot nu</h3><div class="tg"><div><span>Gemeten</span><b>${f(g)}</b><small>kWh verwarmen</small></div><div><span>Verwacht tot nu</span><b>${f(x.nu)}</b><small>kWh · hele dag ${f(x.dag)}</small></div><div><span>Verschil</span><b style="color:${p==null?"var(--val)":p>10?"#c2410c":"var(--run)"}">${p==null?"–":(p>=0?"+":"")+f(p,0)+"%"}</b><small>op ${f(x.b)} °C${x.schatting?" (nu)":" (gem. vandaag)"}</small></div></div>`; } }
     { const dn=dagNaam(L.d); h+=dn==="Gisteren"?`<h3 class="vk">Gisteren</h3>`:`<h3 class="vk">Laatste volle dag</h3><div style="font-size:12px;color:var(--dim);margin:-4px 0 6px">${dn}. Gisteren wordt na 09:41 toegevoegd.</div>`; }
-    h+=`<div class="tg"><div><span>${dl(L.d)} gemeten</span><b>${f(lg)}</b><small>kWh verwarmen</small></div><div><span>Verwacht</span><b>${f(L.sv)}</b><small>kWh · ${f(L.H,0)} W/K</small></div><div><span>Verschil</span><b style="color:${a==null?"var(--val)":a>10?"#ff8a5a":"var(--run)"}">${a==null?"–":(a>=0?"+":"")+f(a,0)+"%"}</b><small>t.o.v. verwacht</small></div></div>`;
+    h+=`<div class="tg"><div><span>${dl(L.d)} gemeten</span><b>${f(lg)}</b><small>kWh verwarmen</small></div><div><span>Verwacht</span><b>${f(L.sv)}</b><small>kWh · ${f(L.H,0)} W/K</small></div><div><span>Verschil</span><b style="color:${a==null?"var(--val)":a>10?"#c2410c":"var(--run)"}">${a==null?"–":(a>=0?"+":"")+f(a,0)+"%"}</b><small>t.o.v. verwacht</small></div></div>`;
     { const L3=D.slice(-3), g3=L3.every(x=>gem(x)!=null&&x.sv!=null)?L3.reduce((s,x)=>s+gem(x),0):null, v3=g3==null?null:L3.reduce((s,x)=>s+x.sv,0), a3=afw(g3,v3);
-      if(g3!=null) h+=`<div class="tg"><div><span>3 dagen gemeten</span><b>${f(g3)}</b><small>${dl(L3[0].d)} t/m ${dl(L3[2].d)}</small></div><div><span>3 dagen verwacht</span><b>${f(v3)}</b><small>kWh, vloerlading middelt uit</small></div><div><span>Verschil</span><b style="color:${a3==null?"var(--val)":a3>10?"#ff8a5a":"var(--run)"}">${a3==null?"–":(a3>=0?"+":"")+f(a3,0)+"%"}</b><small>t.o.v. verwacht</small></div></div>`; }
+      if(g3!=null) h+=`<div class="tg"><div><span>3 dagen gemeten</span><b>${f(g3)}</b><small>${dl(L3[0].d)} t/m ${dl(L3[2].d)}</small></div><div><span>3 dagen verwacht</span><b>${f(v3)}</b><small>kWh, vloerlading middelt uit</small></div><div><span>Verschil</span><b style="color:${a3==null?"var(--val)":a3>10?"#c2410c":"var(--run)"}">${a3==null?"–":(a3>=0?"+":"")+f(a3,0)+"%"}</b><small>t.o.v. verwacht</small></div></div>`; }
     const T=document.documentElement.classList.contains("tab"), W=T?560:380,H=T?330:170,x0=26,y0=10,w=W-34,hh=H-40, mx=Math.max(5,...D.map(x=>Math.max(gem(x)||0,x.sv||0)))*1.1, bw=w/D.length, Y=v=>y0+hh-v/mx*hh;
     let g=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`; const st=mx>20?10:5;
-    for(let v=0;v<=mx;v+=st) g+=`<line x1="${x0}" y1="${Y(v)}" x2="${x0+w}" y2="${Y(v)}" stroke="#ffffff14"/><text x="${x0-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`;
-    const pts=[]; D.forEach((x,i)=>{ const cx=x0+bw*(i+.5), m=gem(x); if(m!=null){ const c=x.sv&&m>x.sv*1.1?"#ff8a5a":"#3ddc97"; g+=`<rect x="${cx-bw*.32}" y="${Y(m)}" width="${bw*.64}" height="${hh-(Y(m)-y0)}" rx="2" fill="${c}" opacity=".85"/>`; }
+    for(let v=0;v<=mx;v+=st) g+=`<line x1="${x0}" y1="${Y(v)}" x2="${x0+w}" y2="${Y(v)}" stroke="#1b220c1a"/><text x="${x0-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`;
+    const pts=[]; D.forEach((x,i)=>{ const cx=x0+bw*(i+.5), m=gem(x); if(m!=null){ const c=x.sv&&m>x.sv*1.1?"#c2410c":"#14290f"; g+=`<rect x="${cx-bw*.32}" y="${Y(m)}" width="${bw*.64}" height="${hh-(Y(m)-y0)}" rx="2" fill="${c}" opacity=".85"/>`; }
       if(x.sv!=null) pts.push(cx.toFixed(1)+","+Y(x.sv).toFixed(1)); if(i%Math.ceil(D.length/6)===0) g+=`<text x="${cx}" y="${H-12}" text-anchor="middle" class="ax">${dl(x.d)}</text>`; });
-    g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#5ab0ff" stroke-width="2.2" stroke-dasharray="5 3"/></svg>`;
+    g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="2.2" stroke-dasharray="5 3"/></svg>`;
     { const wf=d=>{ const m=+d.slice(5,7); return m>=4&&m<=9?0.8:(m===3||m===10)?1.0:1.1; }, G=(bdata.graaddagen||[]).slice(-30).map(x=>({...x,gd:x.gdw!=null?x.gdw:x.gd==null?null:Math.round(x.gd*wf(x.d)*10)/10})); if(G.length>=3){
       const T=document.documentElement.classList.contains("tab"), W=T?1120:380, H=T?300:200, x0=26, xr=W-30, y0=10, hh=H-46, w=xr-x0, bw=w/G.length;
       const mk=Math.ceil(Math.max(10,...G.map(x=>(x.kwh||0)+(x.sww||0)))/10)*10, mr=30, Y=v=>y0+hh-v/mk*hh, Yr=v=>y0+hh-v/mr*hh;
       let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`;
-      for(let v=0;v<=mk;v+=10) s+=`<line x1="${x0}" y1="${Y(v)}" x2="${xr}" y2="${Y(v)}" stroke="#ffffff14"/><text x="${x0-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`;
-      for(let v=0;v<=mr;v+=10) s+=`<text x="${xr+5}" y="${Yr(v)+4}" class="ax" style="fill:#5ab0ff">${v}</text>`;
+      for(let v=0;v<=mk;v+=10) s+=`<line x1="${x0}" y1="${Y(v)}" x2="${xr}" y2="${Y(v)}" stroke="#1b220c1a"/><text x="${x0-5}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}</text>`;
+      for(let v=0;v<=mr;v+=10) s+=`<text x="${xr+5}" y="${Yr(v)+4}" class="ax" style="fill:#1d5fa8">${v}</text>`;
       const gl=[], rl=[]; let pr=null;
       G.forEach((x,i)=>{ const cx=x0+bw*(i+.5), k=x.kwh||0, sw=x.sww||0;
-        s+=`<rect x="${cx-bw*.34}" y="${Y(k)}" width="${bw*.68}" height="${hh-(Y(k)-y0)}" fill="#7f8f86"/>`;
-        if(sw>0) s+=`<rect x="${cx-bw*.34}" y="${Y(k+sw)}" width="${bw*.68}" height="${Y(k)-Y(k+sw)}" fill="#c9d3cd"/>`;
+        s+=`<rect x="${cx-bw*.34}" y="${Y(k)}" width="${bw*.68}" height="${hh-(Y(k)-y0)}" fill="#3d5a36"/>`;
+        if(sw>0) s+=`<rect x="${cx-bw*.34}" y="${Y(k+sw)}" width="${bw*.68}" height="${Y(k)-Y(k+sw)}" fill="#14290f"/>`;
         if(x.gd!=null) gl.push(cx.toFixed(1)+","+Yr(x.gd).toFixed(1));
         if(x.r11!=null) rl.push((rl.length?"L":"M")+cx.toFixed(1)+","+Yr(x.r11).toFixed(1));
-        const vast=x.r11!=null; if(pr===false&&vast) s+=`<line x1="${cx-bw/2}" x2="${cx-bw/2}" y1="${y0}" y2="${y0+hh}" stroke="#ffffff55" stroke-dasharray="3 3"/><text x="${cx-bw/2+4}" y="${y0+10}" class="ax">vast R11 →</text>`; pr=vast;
+        const vast=x.r11!=null; if(pr===false&&vast) s+=`<line x1="${cx-bw/2}" x2="${cx-bw/2}" y1="${y0}" y2="${y0+hh}" stroke="#1b220c55" stroke-dasharray="3 3"/><text x="${cx-bw/2+4}" y="${y0+10}" class="ax">vast R11 →</text>`; pr=vast;
         const st=Math.ceil(G.length/(T?10:6)), la=i===G.length-1;
-        if(la){ s+=`<text x="${Math.min(cx,xr-14)}" y="${H-22}" text-anchor="middle" class="ax" style="fill:#ffd27a;font-weight:600">${dl(x.d)}</text><text x="${cx}" y="${Y(k+sw)-4}" text-anchor="middle" class="ax" style="fill:#ffd27a">${f(k+sw,1)}</text>`; s+=`<rect x="${cx-bw*.34}" y="${Y(k+sw)}" width="${bw*.68}" height="${hh-(Y(k+sw)-y0)}" fill="none" stroke="#ffd27a" stroke-width="1.2"/>`; }
+        if(la){ s+=`<text x="${Math.min(cx,xr-14)}" y="${H-22}" text-anchor="middle" class="ax" style="fill:#14290f;font-weight:600">${dl(x.d)}</text><text x="${cx}" y="${Y(k+sw)-4}" text-anchor="middle" class="ax" style="fill:#14290f">${f(k+sw,1)}</text>`; s+=`<rect x="${cx-bw*.34}" y="${Y(k+sw)}" width="${bw*.68}" height="${hh-(Y(k+sw)-y0)}" fill="none" stroke="#14290f" stroke-width="1.2"/>`; }
         else if(i%st===0&&(G.length-1-i)*bw>(T?40:34)) s+=`<text x="${cx}" y="${H-22}" text-anchor="middle" class="ax">${dl(x.d)}</text>`; });
-      s+=`<polyline points="${gl.join(" ")}" fill="none" stroke="#5ab0ff" stroke-width="2.2"/>`+(rl.length?`<path d="${rl.join(" ")}" fill="none" stroke="#ffb020" stroke-width="2" stroke-dasharray="4 3"/>`:"");
-      gl.forEach(p=>{ const [x,y]=p.split(","); s+=`<circle cx="${x}" cy="${y}" r="2.4" fill="#5ab0ff"/>`; });
-      s+=`<text x="${x0-5}" y="${H-6}" text-anchor="end" class="ax">kWh</text><text x="${W-2}" y="${H-6}" text-anchor="end" class="ax" style="fill:#5ab0ff">GD · °C</text></svg>`;
+      s+=`<polyline points="${gl.join(" ")}" fill="none" stroke="#1d5fa8" stroke-width="2.2"/>`+(rl.length?`<path d="${rl.join(" ")}" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>`:"");
+      gl.forEach(p=>{ const [x,y]=p.split(","); s+=`<circle cx="${x}" cy="${y}" r="2.4" fill="#1d5fa8"/>`; });
+      s+=`<text x="${x0-5}" y="${H-6}" text-anchor="end" class="ax">kWh</text><text x="${W-2}" y="${H-6}" text-anchor="end" class="ax" style="fill:#1d5fa8">GD · °C</text></svg>`;
       const sk=G.reduce((p,x)=>p+(x.kwh||0),0), sg=G.reduce((p,x)=>p+(x.gd||0),0);
-      h+=`<div class="k"><h3>Graaddagen en verbruik</h3><div style="font-size:12px;color:var(--dim);margin:-4px 0 6px">Gemiddeld ${f(sg?sk/sg:null,2)} kWh stroom voor verwarmen per gewogen graaddag, ${G.length} dagen vanaf ${dl(G[0].d)}.<br><b style="color:#ffd27a">Laatste dag ${dl(G.at(-1).d)}:</b> ${f(G.at(-1).kwh,1)} kWh verwarmen + ${f(G.at(-1).sww,1)} kWh SWW. Een dag komt erbij na 07:40 de volgende ochtend.</div>${s}<div class="lg"><span><i style="background:#7f8f86"></i>kWh verwarmen</span><span><i style="background:#c9d3cd"></i>kWh SWW</span><span><i style="background:#5ab0ff"></i>gewogen graaddagen (rechts, basis 18 °C, ×1,1 nov–feb)</span><span><i style="border-top:2px dashed #ffb020;height:0"></i>setpoint R11 (rechts, °C)</span></div></div>`; } }
-    h+=`<div class="bg"><div class="k"><h3>Sjakie: stroom verwarmen per dag</h3>${g}<div class="lg"><span><i style="background:#ff8a5a"></i>gemeten (groen = niet meer dan 10% boven verwacht)</span><span><i style="border-top:2px dashed #5ab0ff;height:0"></i>verwacht</span></div></div>`;
+      h+=`<div class="k"><h3>Graaddagen en verbruik</h3><div style="font-size:12px;color:var(--dim);margin:-4px 0 6px">Gemiddeld ${f(sg?sk/sg:null,2)} kWh stroom voor verwarmen per gewogen graaddag, ${G.length} dagen vanaf ${dl(G[0].d)}.<br><b style="color:#14290f">Laatste dag ${dl(G.at(-1).d)}:</b> ${f(G.at(-1).kwh,1)} kWh verwarmen + ${f(G.at(-1).sww,1)} kWh SWW. Een dag komt erbij na 07:40 de volgende ochtend.</div>${s}<div class="lg"><span><i style="background:#3d5a36"></i>kWh verwarmen</span><span><i style="background:#14290f"></i>kWh SWW</span><span><i style="background:#1d5fa8"></i>gewogen graaddagen (rechts, basis 18 °C, ×1,1 nov–feb)</span><span><i style="border-top:2px dashed #b45309;height:0"></i>setpoint R11 (rechts, °C)</span></div></div>`; } }
+    h+=`<div class="bg"><div class="k"><h3>Sjakie: stroom verwarmen per dag</h3>${g}<div class="lg"><span><i style="background:#c2410c"></i>gemeten (groen = niet meer dan 10% boven verwacht)</span><span><i style="border-top:2px dashed #1d5fa8;height:0"></i>verwacht</span></div></div>`;
     let wkc=""; { const Q=bdata.wkDiff; if(Q&&Q.v&&Q.v.some(x=>x!=null)){ const W=380,H=150,L=26,R=8,Tp=8,Bt=18, n=Q.v.length, t0=Q.t0, t1=Q.t0+(n-1)*Q.step, ok=Q.v.filter(x=>x!=null);
       let lo=Math.floor(Math.min(-1,...ok)*2)/2, hi=Math.ceil(Math.max(1,...ok)*2)/2; const X=t=>L+(t-t0)/Math.max(1,t1-t0)*(W-L-R), Y=y=>Tp+(hi-y)/(hi-lo)*(H-Tp-Bt);
       let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">`; const st=hi-lo>4?1:0.5;
-      for(let y=lo;y<=hi+1e-9;y+=st) s+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${Math.abs(y)<1e-9?"#ffffff40":"#ffffff10"}"/><text x="${L-4}" y="${Y(y)+3}" text-anchor="end" class="ax">${f(y,1)}</text>`;
-      const h0=new Date(t0); h0.setMinutes(0,0,0); for(let t=+h0+36e5;t<=t1;t+=36e5){ const hr=new Date(t).getHours(); if(hr%6) continue; s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-Bt}" stroke="#ffffff10"/><text x="${X(t)}" y="${H-4}" text-anchor="middle" class="ax">${String(hr).padStart(2,"0")}</text>`; }
+      for(let y=lo;y<=hi+1e-9;y+=st) s+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="${Math.abs(y)<1e-9?"#1b220c40":"#1b220c14"}"/><text x="${L-4}" y="${Y(y)+3}" text-anchor="end" class="ax">${f(y,1)}</text>`;
+      const h0=new Date(t0); h0.setMinutes(0,0,0); for(let t=+h0+36e5;t<=t1;t+=36e5){ const hr=new Date(t).getHours(); if(hr%6) continue; s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Tp}" y2="${H-Bt}" stroke="#1b220c14"/><text x="${X(t)}" y="${H-4}" text-anchor="middle" class="ax">${String(hr).padStart(2,"0")}</text>`; }
       let d="",pen=false; Q.v.forEach((y,i)=>{ if(y==null){pen=false;return;} d+=(pen?"L":"M")+X(t0+i*Q.step).toFixed(1)+","+Y(y).toFixed(1)+" "; pen=true; });
-      s+=`<path d="${d}" fill="none" stroke="#ffd27a" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+      s+=`<path d="${d}" fill="none" stroke="#14290f" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
       const nu=[...Q.v].reverse().find(x=>x!=null), gm=ok.reduce((a,b)=>a+b,0)/ok.length;
-      wkc=`<div class="k"><h3>Verschil woonkamervoelers</h3><div style="font-size:12px;color:var(--dim);margin:-4px 0 6px">A Woonkamer − A Woonkamer II, laatste 24 uur. Boven 0 = A warmer. Nu <b style="color:#ffd27a">${(nu>=0?"+":"")+f(nu,1)} K</b>, gemiddeld ${(gm>=0?"+":"")+f(gm,1)} K.</div>${s}</div>`; } }
+      wkc=`<div class="k"><h3>Verschil woonkamervoelers</h3><div style="font-size:12px;color:var(--dim);margin:-4px 0 6px">A Woonkamer − A Woonkamer II, laatste 24 uur. Boven 0 = A warmer. Nu <b style="color:#14290f">${(nu>=0?"+":"")+f(nu,1)} K</b>, gemiddeld ${(gm>=0?"+":"")+f(gm,1)} K.</div>${s}</div>`; } }
     h+=`<div style="display:flex;flex-direction:column;gap:10px;min-width:0">${wkc}<div class="k"><h3>Per dag</h3><table><tr><th>datum</th><th>buiten</th><th>zon</th><th>wind</th><th>verwacht</th><th>gemeten</th><th>verschil</th></tr>`+D.slice().reverse().map(x=>{ const m=gem(x), p=afw(m,x.sv); return `<tr><td>${dl(x.d)}</td><td>${f(x.buiten)}°</td><td>${f(x.zon,2)}</td><td>${f(x.wind)}</td><td>${f(x.sv)}</td><td class="${p==null?"":p>10?"hoog":"ok"}">${f(m)}</td><td>${p==null?"–":(p>=0?"+":"")+f(p,0)+"%"}</td></tr>`; }).join("")+`</table></div></div></div>`;
     h+=`<div class="noot">Gemeten = stroom van Sjakie voor verwarmen van woning en bijgebouw (totaal min SWW). Verwacht = 165 W/K × (20 °C − buiten) × (1 + 4% per m/s wind) − 5 kWh interne winst − 3 × zon (kWh/m²), gedeeld door de COP (3,0 + 0,12 × buiten, uit eigen metingen). Gefit op 25 nov-12 dec (13 dec). Een dag na een R11-stap wijkt vaak af doordat de vloer laadt of ontlaadt; kijk daarom ook naar de 3 dagen samen.</div>`;
     B.innerHTML=h; }
@@ -685,132 +707,10 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 })();
 </script>
 <script>
-// ===== v4.0 telefoonweergave (ontwerp Rik 17 dec) =====
-(function(){
-  const $=id=>document.getElementById(id), H=document.documentElement;
-  const V4CSS=`*{box-sizing:border-box;margin:0}button{border:0;background:none;padding:0}
-.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.top{display:flex;justify-content:space-between;align-items:center;padding:0 10px}
-.st{display:flex;align-items:center;gap:12px;font-weight:700;font-size:17px;color:#14290f}
-.dot{width:10px;height:10px;border-radius:50%;background:#3aa020;box-shadow:0 0 0 4px #3aa02022}
-.dot.uit{background:#8a9a80;box-shadow:0 0 0 4px #8a9a8022}.dot.warn{background:#e07a12;box-shadow:0 0 0 4px #e07a1226}
-.tijd{color:#3d5a36;font-size:14px}.tijd.oud{color:#c2410c;font-weight:600}
-.alarm{margin:8px 10px 0;display:flex;flex-wrap:wrap;gap:6px}.alarm span{background:#fde6c8;color:#8a3a06;font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 10px}
-.card{background:linear-gradient(180deg,#ffffffcc,#f6fbe8b3);border:1px solid #ffffffd0;border-radius:22px;box-shadow:0 10px 30px -12px #4d7a1a40,0 1px 0 #fff inset}
-.rooms{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.room{padding:11px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.rh{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#1b2e16}.rh .ic{color:#1d5a1f}
-.big{font-size:48px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:8px 0 12px;color:#0f2c0d;white-space:nowrap}
-.big sup{font-size:25px;font-weight:700;vertical-align:top;position:relative;top:2px;letter-spacing:0}
-.bar{position:relative;height:9px;border-radius:5px;background:#123b1214}
-.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#174a17,#2a6b22)}
-.bar u{position:absolute;top:-4px;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:#123b1266}
-.bar b{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:2px solid #1d5a1f;box-shadow:0 2px 6px #0003}
-.sub{display:flex;justify-content:space-between;gap:6px;white-space:nowrap;font-size:12px;margin-top:9px;color:#3d5a36}
-.wp{margin-top:10px;padding:12px 18px 11px}
-.wh{display:flex;align-items:center;gap:12px}
-.fan{width:34px;height:34px;border-radius:11px;background:#dcefc0;display:grid;place-items:center;color:#1d5a1f}
-.fan svg{width:24px;height:24px}.fan.draait svg{animation:spin 1.2s linear infinite}
-.wh .t{font-size:18px;font-weight:700;color:#14290f;flex:1}
-.chip{display:flex;align-items:center;gap:7px;background:linear-gradient(180deg,#22632a,#174a17);color:#fff;font-size:14px;font-weight:700;border-radius:99px;padding:8px 13px;box-shadow:0 4px 10px -4px #174a1788;white-space:nowrap}
-.chip.uit{background:#dcefc0;color:#1d3a18;box-shadow:none;font-weight:600}.chip.warn{background:#e07a12}
-.chip .ic{width:17px;height:17px}
-svg.fl{display:block;width:100%;margin:-4px 0 -2px}svg text{font-family:Inter,-apple-system,Roboto,sans-serif;font-feature-settings:"tnum" 1}
-.kpi{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #123b1214;padding-top:8px}
-.kpi>div{padding-left:14px;border-left:1px solid #123b1214}.kpi>div:first-child{border:0;padding-left:4px}
-.kl{display:flex;align-items:center;gap:6px;font-size:12px;color:#2b3f26}.kl .ic{width:18px;height:18px}
-.kv{font-size:24px;font-weight:800;letter-spacing:-.04em;color:#0f2c0d;margin-top:3px;white-space:nowrap}.kv small{font-size:17px;font-weight:700;letter-spacing:0;margin-left:3px}
-.facts{margin:4px 8px 0}
-.facts>div{display:flex;align-items:center;gap:16px;padding:7px 2px;border-bottom:1px solid #123b1214;font-size:14px}
-.facts>div:last-child{border:0}.facts .ic{color:#1d3a18}
-.facts .k{flex:1;color:#1b2e16;white-space:nowrap}.facts .v{font-weight:500;color:#14290f;text-align:right}
-.facts #hit_r11 *{pointer-events:none}.facts #hit_r11{cursor:pointer}
-.trend{margin-top:8px;padding:10px 16px 6px}.trend .th{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;gap:8px;font-size:13px;color:#3d5a36}.trend .th b{font-size:14px;color:#14290f;font-weight:700}.trend .lg{display:flex;gap:14px;font-size:12px}.trend .lg i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}.trend svg{display:block;width:100%;margin-top:4px}.ver{margin-top:auto;padding-top:6px;text-align:center;font-size:10.5px;color:#3d5a3680}`;
-  const nf=(x,d=1)=>(x==null||isNaN(x))?"–":Number(x).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
-  const sg=x=>x==null||isNaN(x)?"–":(x>0?"+":x<0?"−":"")+nf(Math.abs(x));
-  const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const I={house:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',bldg:'<path d="M3 10l9-6 9 6v10H3z"/><path d="M7 20v-7h10v7M7 16h10"/>',
-    puls:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',slid:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
-    drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',bars:'<path d="M5 20v-6M10 20V9M15 20v-9M20 20V5"/>',euro:'<path d="M17 6.5A7 7 0 1 0 17 17.5M4 10h9M4 14h9"/>',
-    layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>'};
-  const ic=(n,st="")=>`<svg class="ic" viewBox="0 0 24 24" style="${st}">${I[n]}</svg>`;
-  const FAN='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6" fill="currentColor"/><path fill="currentColor" d="M12 12C10 8 9.5 3.5 13.5 2.5 17 1.8 17.5 7 12 12zM12 12c4.4-.4 8.8 1.2 8.3 5.3-.5 3.5-5.5 2.4-8.3-5.3zM12 12c-2.4 3.7-6.4 6-9.2 3-2.3-2.7 1.9-5.8 9.2-3z"/></svg>';
-  const BOLT='<svg class="ic" viewBox="0 0 24 24" style="color:#1d5a1f"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor" stroke="none"/></svg>';
-  const FLAME='<svg class="ic" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.6-2.6-5.6-3.6-8.4-.4 1.8-1.4 3-2.5 3.4C13.4 7 12 4 9.5 2c.3 3-1.3 5-2.7 6.8C5.7 10.3 5 12 5 15.4 5 19.3 8 22 12 22z" fill="#f26a1b" stroke="none"/><path d="M12 22c1.9 0 3.3-1.3 3.3-3.2 0-1.8-1.2-2.8-1.7-4.2-.6 1-1.4 1.5-2.1 1.6-.2-1.3-.9-2.3-1.9-3.1.1 1.4-.6 2.4-1.1 3.3-.4.7-.7 1.5-.7 2.4C8 20.7 10 22 12 22z" fill="#fdbf2d" stroke="none"/></svg>';
-  const kaart=(g,naam,icon,k,streef,vloer)=>{ const lo=17,hi=23,p=t=>Math.max(0,Math.min(100,(t-lo)/(hi-lo)*100));
-    return `<button class="card room spchip" data-g="${g}"><div class="rh">${ic(icon)}${naam}</div><div class="big">${k!=null?nf(k)+"<sup>°</sup>":"–"}</div>
-      <div class="bar">${k!=null?`<i style="width:${p(k)}%"></i>`:""}${streef!=null?`<u style="left:${p(streef)}%"></u>`:""}${k!=null?`<b style="left:${p(k)}%"></b>`:""}</div>
-      <div class="sub"><span>streef ${streef!=null?nf(streef):"–"}</span><span>vloer ${vloer!=null?nf(vloer)+"°":"–"}</span></div></button>`; };
-  window.__v4=()=>{ if(!H.classList.contains("v4")) return; const S=window.__v4S; if(!S) return; const {s,al,hz,spk}=S, v=s.v||{}, on=x=>x===true, HOST=$("v4"); if(!HOST) return; const E=HOST.shadowRoot||(()=>{ const r=HOST.attachShadow({mode:"open"}); r.addEventListener("click",e=>{ const c=e.target.closest(".spchip"); if(c){ const m=document.querySelector('#mimic .spchip[data-g="'+c.dataset.g+'"]'); if(m) m.dispatchEvent(new MouseEvent("click",{bubbles:true})); return; } if(e.target.closest("#hit_r11")){ const h=document.querySelector("#mimic #hit_r11"); if(h) h.dispatchEvent(new MouseEvent("click",{bubbles:true})); } }); return r; })();
-    const sww=on(v.sww), def=!!v.defrost, koel=v.modus==="Koelen";
-    const wat=def?"ontdooit":sww?"laadt de boiler":koel&&hz?"koelt":hz?"verwarmt":"staat stand-by";
-    const oud=!s.ts||Math.abs(Date.now()-s.ts)>180000, tijd=s.ts?new Date(s.ts).toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"}):"–";
-    const sb=!hz&&!def&&!sww, m=v.tWpIn!=null&&v.setp!=null?v.tWpIn-(v.setp-4)+0.3:null;
-    const chip=def?`<div class="chip warn">${ic("snow")}ontdooien</div>`:hz?`<div class="chip">${ic("puls")}${nf(v.compHz,0)} Hz</div>`:`<div class="chip uit">${m!=null&&sb?"start over "+nf(Math.max(0,m))+" K":"uit"}</div>`;
-    const wpRun=hz||(v.debiet||0)>3, pmp=on(v.pompW)||on(v.pompB), HOT="#ec5518", RET="#5f8f2a", GR="#123b1233";
-    const heat=hz||sww||def, vw=v.tAanW!=null&&v.tRetW!=null&&v.tAanW-v.tRetW>0.5, cl=a=>a?HOT:GR, cr=a=>a?RET:GR;
-    const vat=v.t5, Y=t=>8+(60-Math.max(40,Math.min(60,t)))/20*134, lt=v.planTemp>40?v.planTemp:56;
-    const tk=(t,c,l,d)=>`<line x1="194" x2="201" y1="${Y(t)}" y2="${Y(t)}" stroke="${c}" stroke-width="1.6" ${d?'stroke-dasharray="2 2"':''}/>`+(l?`<text x="204" y="${Y(t)+3.5}" font-size="10.5" fill="${c}">${l}</text>`:"");
-    const fl=`<svg class="fl" viewBox="0 0 340 150"><defs>
-      <linearGradient id="v4vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e83a12"/><stop offset=".3" stop-color="#f57a1c"/><stop offset=".55" stop-color="#f3d23a"/><stop offset=".75" stop-color="#d9f0a0"/><stop offset="1" stop-color="#f2fae0"/></linearGradient>
-      <radialGradient id="v4nd" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fbffe9"/><stop offset=".7" stop-color="#e6f6b4"/><stop offset="1" stop-color="#d4ee8c"/></radialGradient>
-      <filter id="v4gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
-      ${wpRun&&heat?`<path d="M55 52 H170" stroke="#ff7a2a" stroke-width="7" opacity=".25" filter="url(#v4gl)"/>`:""}${pmp&&vw?`<path d="M170 52 H285" stroke="#ff7a2a" stroke-width="7" opacity=".25" filter="url(#v4gl)"/>`:""}
-      <path d="M55 52 H170" stroke="${cl(wpRun&&heat)}" stroke-width="3.5" stroke-linecap="round"/><path d="M170 52 H285" stroke="${cl(pmp&&vw)}" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M55 112 H170" stroke="${cr(wpRun&&heat)}" stroke-width="3.5" stroke-linecap="round"/><path d="M170 112 H285" stroke="${cr(pmp&&vw)}" stroke-width="3.5" stroke-linecap="round"/>
-      ${wpRun?`<path d="M102 46 l7 6 -7 6" stroke="#e24a14" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M112 106 l-7 6 7 6" stroke="#4c7a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:""}
-      ${pmp?`<path d="M252 46 l7 6 -7 6" stroke="#e24a14" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M262 106 l-7 6 7 6" stroke="#4c7a22" stroke-width="2.2" fill="none" stroke-linecap="round"/>`:""}
-      <ellipse cx="170" cy="130" rx="26" ry="10" fill="#9be04a" opacity=".45" filter="url(#v4gl)"/>
-      <rect x="148" y="8" width="44" height="134" rx="22" fill="url(#v4vg)" stroke="#0f2c0d" stroke-width="2"/>
-      <text x="170" y="36" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${vat!=null?nf(vat,0)+"°":"–"}</text>
-      ${tk(lt,"#2b3f26",nf(lt,0),1)}${tk(50,"#b45309","50 · 49")}${tk(49,"#b91c1c","")}
-      ${vat!=null?`<path d="M147 ${Y(vat)} l-6 -4 v8 z" fill="#0f2c0d"/>`:""}
-      <g font-size="12.5" font-weight="700" fill="#14290f"><text x="96" y="40" text-anchor="middle">${v.tWpUit!=null?nf(v.tWpUit)+"°":"–"}</text><text x="242" y="40" text-anchor="middle">${v.tAanW!=null?nf(v.tAanW)+"°":"–"}</text></g>
-      <g font-size="12.5" font-weight="500" fill="#2b3f26"><text x="96" y="137" text-anchor="middle">${v.tWpIn!=null?nf(v.tWpIn)+"°":"–"}</text><text x="252" y="137" text-anchor="middle">${v.tRetW!=null?nf(v.tRetW)+"°":"–"}</text></g>
-      <circle cx="54" cy="82" r="28" fill="#c9ea7a" opacity=".6" filter="url(#v4gl)"/><circle cx="54" cy="82" r="26" fill="url(#v4nd)"/><text x="54" y="87" text-anchor="middle" font-size="15" font-weight="800" fill="#14290f">WP</text>
-      <circle cx="286" cy="82" r="28" fill="#c9ea7a" opacity=".6" filter="url(#v4gl)"/><circle cx="286" cy="82" r="26" fill="url(#v4nd)"/><text x="286" y="87" text-anchor="middle" font-size="14" font-weight="800" fill="#14290f">vloer</text></svg>`;
-    const pth=v.pTh!=null&&!def&&v.pTh>=0?v.pTh:null, cop=v.cop!=null&&hz&&!def&&v.cop>0?v.cop:null;
-    const wr=v.windDir!=null&&!isNaN(v.windDir)?" "+["N","NO","O","ZO","Z","ZW","W","NW"][Math.round(((+v.windDir%360)+360)%360/45)%8]:"";
-    const reg=v.curve==null?"–":v.curve?"stooklijn":(window.__r11auto?"auto":"vast")+(v.setp!=null?" · setpoint "+nf(v.setp,0)+"°":"");
-    let boil; { const be=v.blokEind?new Date(v.blokEind):null; const pt=window.__planTxt?window.__planTxt(v.planStart):"–";
-      boil = sww ? "laadt nu"+(v.t5s!=null?" · set "+nf(v.t5s,0)+"°":"") : be&&!isNaN(be)&&be>Date.now() ? "laadt tot "+be.toLocaleTimeString("nl-NL",{hour:"2-digit",minute:"2-digit"})+(v.planTemp!=null?" naar "+nf(v.planTemp,0)+"°":"") : pt+(v.planTemp>40&&v.planStart?" naar "+nf(v.planTemp,0)+"°":""); }
-    const K=window.__kwhCalc?window.__kwhCalc(v):null, eur=v.eurDagWP, kw=K&&K.dag?K.dag[0]:null;
-    const prijs=v.prijs!=null?(v.prijs+0.11)*1.21:null;
-
-    const trend=(()=>{ const W=(spk&&spk.w)||[], B=(spk&&spk.b)||[]; const all=[...W,...B].filter(p=>p&&p[1]!=null); if(all.length<4) return "";
-      const t1=Date.now(), t0=t1-864e5, sw=v.streefW, sb=v.streefB; const ys=[...all.map(p=>p[1]),sw,sb].filter(x=>x!=null);
-      let lo=Math.floor(Math.min(...ys)*2)/2-.25, hi=Math.ceil(Math.max(...ys)*2)/2+.25; const VW=340,VH=70,L=26,Rr=4,T=4,Bt=16;
-      const X=t=>L+(t-t0)/(t1-t0)*(VW-L-Rr), Y=y=>T+(hi-y)/(hi-lo)*(VH-T-Bt);
-      const ln=(a,c)=>{ let d="",pen=false; a.forEach(p=>{ if(!p||p[0]<t0||p[1]==null){pen=false;return;} d+=(pen?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1); pen=true; }); return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`; };
-      let g=`<svg viewBox="0 0 ${VW} ${VH}">`;
-      [lo+.25,hi-.25].forEach(y=>{ g+=`<line x1="${L}" x2="${VW-Rr}" y1="${Y(y)}" y2="${Y(y)}" stroke="#123b1214"/><text x="${L-5}" y="${Y(y)+3.5}" text-anchor="end" font-size="9.5" fill="#3d5a36">${nf(y)}</text>`; });
-      const h0=new Date(t0); h0.setMinutes(0,0,0); for(let t=+h0+36e5;t<=t1;t+=36e5){ const hr=new Date(t).getHours(); if(hr%6) continue; g+=`<text x="${X(t)}" y="${VH-3}" text-anchor="middle" font-size="9.5" fill="#3d5a36">${String(hr).padStart(2,"0")}</text>`; }
-      if(sw!=null) g+=`<line x1="${L}" x2="${VW-Rr}" y1="${Y(sw)}" y2="${Y(sw)}" stroke="#1d5a1f" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>`;
-      if(sb!=null) g+=`<line x1="${L}" x2="${VW-Rr}" y1="${Y(sb)}" y2="${Y(sb)}" stroke="#1d5fa8" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>`;
-      g+=ln(B,"#1d5fa8")+ln(W,"#1d5a1f")+"</svg>";
-      return `<div class="card trend"><div class="th"><b>Kamers · 24 uur</b><span class="lg"><span><i style="background:#1d5a1f"></i>woning</span><span><i style="background:#1d5fa8"></i>bijgebouw</span><span style="opacity:.75">┄ streef</span></span></div>${g}</div>`; })();
-    const ver=(document.getElementById("v_live")||{}).textContent||"";
-    E.innerHTML=`<style>${V4CSS}</style><div class="top"><div class="st"><span class="dot${al.length?" warn":hz||def||sww?"":" uit"}"></span>Sjakie ${wat}</div><div class="tijd${oud?" oud":""}">${oud?"verouderd · ":""}${tijd}</div></div>
-      ${al.length?`<div class="alarm">${al.map(a=>`<span>${esc(a)}</span>`).join("")}</div>`:""}
-      <div class="rooms">${kaart("w","Woning","house",v.tKamerW,v.streefW,v.tAanW)}${kaart("b","Bijgebouw","bldg",v.tKamerB,v.streefB,v.tAanB)}</div>
-      <div class="card wp"><div class="wh"><div class="fan${hz?" draait":""}">${FAN}</div><div class="t">Warmtepomp</div>${chip}</div>${fl}
-        <div class="kpi"><div><div class="kl">${BOLT}Stroom</div><div class="kv">${v.pEl!=null?nf(v.pEl/1000,2)+"<small>kW</small>":"–"}</div></div>
-        <div><div class="kl">${FLAME}Warmte</div><div class="kv">${pth!=null?nf(pth,2)+"<small>kW</small>":"–"}</div></div>
-        <div><div class="kl">${ic("layers")}COP</div><div class="kv">${cop!=null?nf(cop,1):"–"}</div></div></div></div>
-      <div class="facts">
-        <div>${ic("cloud")}<span class="k">Buiten</span><span class="v">${sg(v.tBuiten)} °C${v.wind!=null?" · wind "+nf(v.wind,0)+" km/u"+wr:""}</span></div>
-        <div id="hit_r11">${ic("slid")}<span class="k">Regeling</span><span class="v">${esc(reg)} <span style="opacity:.6">ⓘ</span></span></div>
-        <div>${ic("drop")}<span class="k">Boiler</span><span class="v">${esc(boil)}</span></div>
-        <div>${ic("bars")}<span class="k">Vandaag</span><span class="v">${kw!=null?nf(kw)+" kWh":"–"}${eur!=null?" · € "+nf(eur,2):""}${prijs!=null?` <span style="opacity:.65">· nu € ${nf(prijs,2)}</span>`:""}</span></div>
-      </div>${trend}`;
-    const fit=()=>{ const n=document.getElementById("nav"), t=E.querySelector(".trend"); if(!n||!t) return; let z=1; HOST.style.zoom=""; for(let i=0;i<4;i++){ const top=HOST.getBoundingClientRect().top, bot=t.getBoundingClientRect().bottom+6, lim=n.getBoundingClientRect().top; if(bot<=lim||lim-top<200) break; z=Math.max(.7,z*(lim-top)/(bot-top)); HOST.style.zoom=z.toFixed(3); } }; requestAnimationFrame(fit); if(!window.__v4fit){ window.__v4fit=1; document.fonts&&document.fonts.ready.then(()=>window.__v4&&window.__v4()); addEventListener("resize",()=>window.__v4&&window.__v4()); } };
-})();
-</script>
-<script>
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.1.1 tablet · ":"v4.1.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#ff8a5a" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.0 tablet · ":"v4.2.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
