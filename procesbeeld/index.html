@@ -227,12 +227,12 @@ function build(){
     ${row(x,588,"Aanvoer","v_"+k+"aan","heat")}${row(x,606,"Retour","v_"+k+"ret","back")}${row(x,624,"ΔT vloer","v_"+k+"dt","delta")}`;
   $("mimic").innerHTML = `
   ${DEFS}
-  ${P("retvat","M180,404 L180,384 L312,384 L312,236 L282,236")}
-  <path id="p_koel" d="M200,126 L200,40 L350,40 L350,228 L342,228" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M200,126 L200,40 L350,40 L350,228 L342,228"/>
-  <path id="p_routeA" d="M196,375 L196,242" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M196,375 L196,242"/>
-  ${P("uit","M146,135 L214,135")}
-  ${P("in","M214,236 L146,236")}
-  ${P("vatout","M282,135 L338,135 L338,366")}
+  ${P("retvat","M180,404 L180,384 L312,384 L312,224 L282,224")}
+  <path id="p_koel" d="M200,114 L200,40 L350,40 L350,216 L342,216" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M200,114 L200,40 L350,40 L350,216 L342,216"/>
+  <path id="p_routeA" d="M196,375 L196,230" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M196,375 L196,230"/>
+  ${P("uit","M146,123 L214,123")}
+  ${P("in","M214,224 L146,224")}
+  ${P("vatout","M282,123 L338,123 L338,366")}
   ${P("aanW","M338,366 L30,366 L30,452")}
   ${P("aanB","M338,366 L338,452")}
   ${P("retW","M154,452 L154,404 L180,404")}
@@ -247,16 +247,16 @@ function build(){
   ${[["Elektrisch","pel","kW","#b45309"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#14290f"]].map(([l,id,u,c],i)=>`<rect x="${10+i*44}" y="30" width="42" height="44" rx="9" fill="#e8f5cc" stroke="none"/><text x="${31+i*44}" y="43" text-anchor="middle" class="l" style="font-size:8.5px;fill:var(--dim)">${l}</text><text id="v_${id}" x="${31+i*44}" y="61" text-anchor="middle" style="font:700 14px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${31+i*44}" y="70" text-anchor="middle" class="l" style="font-size:7.5px">${u}</text>`).join("")}
   ${[["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="12" y1="${109+i*32}" x2="138" y2="${109+i*32}"/>${I(ic,12,129+i*32)}<text class="l" x="27" y="${129+i*32}">${l}</text><text class="v" id="v_${id}" x="138" y="${129+i*32}" text-anchor="end">–</text>`).join("")}<line class="sepl" x1="12" y1="205" x2="138" y2="205"/>
   ${I("check",12,225)}<text class="l" x="27" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
-  ${tag(154,84,"wpuit","T uit")}
+  <g transform="translate(0,-12)">${tag(154,84,"wpuit","T uit")}
   ${tag(154,208,"wpin","T in")}
   <!-- vat -->
   <rect id="vat" x="214" y="56" width="68" height="236" rx="30" fill="url(#vg)" stroke="none"/>
   <rect x="216" y="58" width="64" height="232" rx="28" fill="url(#vgl)" pointer-events="none"/>
     <text class="l" x="248" y="92" text-anchor="middle" style="fill:#e8eef0">SWW</text><text class="l" x="248" y="250" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font-size:9px">WPstart = 0</text><text class="v" id="v_dvat" x="248" y="268" text-anchor="middle" style="fill:#e8eef0;paint-order:stroke;stroke:#0008;stroke-width:3px;font:700 14px -apple-system,Roboto,sans-serif">–</text><text class="v" id="v_t5" x="248" y="112" text-anchor="middle" style="font:700 17px -apple-system,Roboto,sans-serif;paint-order:stroke;stroke:#0006;stroke-width:3px">–</text><text class="l" id="v_t5s" x="248" y="128" text-anchor="middle" style="fill:#e8eef0">set –</text>
   <g id="vatschaal"></g><rect class="box" x="199" y="298" width="99" height="60" rx="9"/>
-  ${I("cal",205,314)}<text class="l" x="220" y="313">Boilerrun</text><text class="v" id="v_plan" x="205" y="330" style="font-size:12px">–</text><text class="l" id="v_plant" x="205" y="348">–</text>
+  ${I("cal",205,314)}<text class="l" x="220" y="313">Boilerrun</text><text class="v" id="v_plan" x="205" y="330" style="font-size:12px">–</text><text class="l" id="v_plant" x="205" y="348">–</text></g>
   ${valve("k3",338,170,90)}
-  <g id="k_kv" transform="translate(200,135)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#ffffffc8" stroke="var(--ink)" stroke-width="1.6"/></g>
+  <g id="k_kv" transform="translate(200,123)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#ffffffc8" stroke="var(--ink)" stroke-width="1.6"/></g>
   
   <g id="k_k4" transform="translate(196,384) rotate(-90)"><path d="M-7,-9 L0,0 L7,-9 Z M-7,9 L0,0 L7,9 Z M9,-7 L0,0 L9,7 Z" fill="#ffffffc8" stroke="var(--ink)" stroke-width="1.6"/></g>
   <!-- buiten -->
@@ -712,7 +712,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.5 tablet · ":"v4.2.5 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.6 tablet · ":"v4.2.6 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
