@@ -145,7 +145,7 @@ html.v4 #logpag .c{font-weight:700;border-radius:99px;padding:2px 9px}
 html.v4 .c-SWW{background:#fde2d4;color:#b3330c}html.v4 .c-R11{background:#dcefc0;color:#1d5a1f}html.v4 .c-Pomp{background:#dbe8f7;color:#1d5fa8}html.v4 .c-Wijziging{background:#e8ece0;color:#3d4a36}
 html.v4 .c-Modbus,html.v4 .c-Vangnet{background:#fdebc8;color:#8a4a06}html.v4 .c-Stooklijn,html.v4 .c-WP{background:#ece1f5;color:#6b3a9a}html.v4 .c-Bediening{background:#e3f4b8;color:#2f5a14}
 html.v4 #benchst,html.v4 #logst{color:var(--dim)!important}
-html.v4 #spsheet .sh,html.v4 #r11pop .sh{background:#f6fbe8;border:0;color:#14290f;font-family:Inter,-apple-system,Roboto,sans-serif}
+html.v4 #spsheet .sh,html.v4 #r11pop .sh{background:#f6fbe8!important;border:0;color:#14290f;font-family:Inter,-apple-system,Roboto,sans-serif}
 html.v4 #spsheet .kop span,html.v4 #spsheet .lbl,html.v4 #spsheet .gr,html.v4 #r11pop .kop span,html.v4 #r11pop .lbl{color:#3d5a36}
 html.v4 #spsheet .knop button{background:#fff;border-color:#123b1222;color:#14290f}html.v4 #sp_waarde{color:#14290f;font-family:Inter,sans-serif}
 html.v4 #spsheet .info{background:#e3f4b8;color:#14290f}html.v4 #r11pop .info{color:#14290f}html.v4 #spsheet .grip,html.v4 #r11pop .grip{background:#123b1230}
@@ -518,7 +518,7 @@ window.onHomeyReady = onHomeyReady;
 <div class="gr"><span>min 17 °C</span><span>stap 0,5</span><span>max 22 °C</span></div>
 <div id="sp_info" class="info"></div>
 <button id="sp_dicht" class="dicht">Sluiten</button></div></div>
-<div id="r11pop"><div class="sh"><div class="grip"></div><div class="kop"><b>Setpoint R11</b><span id="r11_nu"></span></div><div id="r11_txt" class="info" style="text-align:left;line-height:1.45;margin:12px 0"></div><div id="r11_volg" class="lbl" style="text-align:left"></div><button id="r11_dicht" class="dicht">Sluiten</button></div></div>
+<div id="r11pop"><div class="sh"><div class="grip"></div><div class="kop"><b>Setpoint R11</b><span id="r11_nu"></span></div><div id="r11_txt" class="info" style="text-align:left;line-height:1.45;margin:12px 0"></div><div id="r11_calc" class="info" style="text-align:left;line-height:1.45;margin:0 0 12px"></div><div id="r11_volg" class="lbl" style="text-align:left"></div><button id="r11_dicht" class="dicht">Sluiten</button></div></div>
 <div id="logpag"><div class="top"><b>Systeemlog</b><small id="logst">laden…</small></div><div class="filt" id="logfilt"></div><div id="loglijst"></div></div>
 <div id="benchpag"><div class="top"><b>Benchmark</b><small id="benchst">laden…</small></div><div id="dttrend2" class="dtk" hidden></div><div class="kwh" id="kwh2"></div><div id="benchin"><div class="leeg">Benchmark laden…</div></div></div>
 <div id="nav"><button id="nav_s" class="on">◫ Schema</button><button id="nav_b">▤ Benchmark</button><button id="nav_l">☰ Log</button></div>
@@ -579,9 +579,11 @@ window.addEventListener("load",boot);
 // ---- V015: reden laatste R11-wijziging (uit systeemlog) + volgende regelrun ----
 (function(){ const P=document.getElementById("r11pop");
   const open=async(retry=true)=>{ const v=window.__v||{}; document.getElementById("r11_nu").textContent = v.setp!=null ? "nu "+String(v.setp).replace(".",",")+" °C" : "";
-    document.getElementById("r11_txt").textContent = window.__r11L ? window.__r11L.t.slice(11,16)+" "+(window.__r11L.t.slice(0,10)===new Date().toLocaleDateString("sv-SE")?"vandaag":window.__r11L.t.slice(8,10)+"-"+window.__r11L.t.slice(5,7))+": "+window.__r11L.m : "Reden laden…";
+    document.getElementById("r11_txt").textContent = window.__r11L ? "Laatste wijziging "+window.__r11L.t.slice(11,16)+" "+(window.__r11L.t.slice(0,10)===new Date().toLocaleDateString("sv-SE")?"vandaag":window.__r11L.t.slice(8,10)+"-"+window.__r11L.t.slice(5,7))+": "+window.__r11L.m : "Reden laden…";
+    { const c=document.getElementById("r11_calc"), b=v.r11calc ? String(v.r11calc) : "", m=b.match(/^(\d\d)\/(\d\d) (\d\d:\d\d) (.*)$/);
+      c.hidden=!b; c.textContent = !b ? "" : m ? "Laatst gerekend "+m[3]+" "+(m[1]===String(new Date().getDate()).padStart(2,"0")?"vandaag":m[1]+"-"+m[2])+": "+m[4] : "Laatst gerekend: "+b; }
     document.getElementById("r11_volg").textContent = v.curve ? "Stooklijn van de warmtepomp regelt." : "Volgende regelrun: "+window.__volgRun()+" (het script rekent elk heel uur).";
-    P.classList.add("open"); if(!window.__r11L && retry){ await window.__laadR11(true); if(P.classList.contains("open")) open(false); } else if(!window.__r11L) document.getElementById("r11_txt").textContent="Geen R11-wijziging in het systeemlog gevonden."; };
+    P.classList.add("open"); if(!window.__r11L && retry){ await window.__laadR11(true); if(P.classList.contains("open")) open(false); } else if(!window.__r11L) document.getElementById("r11_txt").textContent="Geen R11-wijziging in het systeemlog gevonden (laatste dagen)."; };
   document.addEventListener("click",e=>{ if(e.target && e.target.id==="hit_r11") open(); });
   document.getElementById("r11_dicht").onclick=()=>P.classList.remove("open"); P.onclick=e=>{ if(e.target===P) P.classList.remove("open"); };
   window.__laadR11(); setInterval(()=>{ if(!document.hidden) window.__laadR11(); },300e3); })();
@@ -710,7 +712,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.0 tablet · ":"v4.2.0 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.1 tablet · ":"v4.2.1 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
