@@ -124,7 +124,7 @@ html.v4 #benchpag td,html.v4 #kwh2 b,html.v4 #logpag time{font-family:Inter,sans
 html.v4 #benchpag td{border-top-color:#123b1214}html.v4 #kwh2>*{border-bottom-color:#123b1214;color:var(--dim)}html.v4 #kwh2 b{color:var(--val)}html.v4 #kwh2 b.t{color:#2f7d22}html.v4 #kwh2 .sep{border-top-color:#123b1233}
 html.v4 #kwh2 .kop,html.v4 #dttrend2 .kp{color:var(--val);font-size:14px}html.v4 #kwh2 svg.ti{stroke:var(--dim)}
 html.v4 #benchpag #prijstegel{background:linear-gradient(180deg,#22632a,#174a17)!important;border:0!important;box-shadow:0 8px 18px -10px #174a17aa!important;color:#e9f7c6!important;border-radius:20px!important;padding:12px 18px!important}
-html.v4 #benchpag #prijstegel svg.ti{stroke:#e9f7c6}html.v4 #pt{color:#fff!important;border-left-color:#ffffff40!important}
+html.v4 #benchpag #prijstegel svg.ti{stroke:#e9f7c6}html.v4 #benchpag #pt{color:#fff!important;border-left-color:#ffffff40!important}html.v4 #pt{color:#14290f!important;border-left-color:#1b220c22!important}
 html.v4 #benchpag svg line[stroke="#ffffff14"],html.v4 #benchpag svg line[stroke="#ffffff10"],html.v4 #dttrend2 line[stroke="#ffffff14"],html.v4 #dttrend2 line[stroke="#ffffff10"]{stroke:#123b1214}
 html.v4 #benchpag svg line[stroke="#ffffff40"],html.v4 #benchpag svg line[stroke="#ffffff55"],html.v4 #dttrend2 line[stroke="#ffffff40"]{stroke:#123b1240}
 html.v4 #benchpag [stroke="#3ddc97"]{stroke:#2f7d22}html.v4 #benchpag [fill="#3ddc97"]{fill:#6fae3a}
@@ -167,7 +167,7 @@ html.tab .kwh{grid-column:2;grid-row:1;width:auto!important;margin:0;align-self:
 html.tab .kwh>*{padding:6px 3px;display:flex;align-items:center;justify-content:flex-end;white-space:nowrap}html.tab .kwh>span{justify-content:flex-start}
 html.tab .kwh .kop{font-size:17px;padding-bottom:10px}html.tab .kwh b{font-size:16px}html.tab .kwh svg.ti{width:17px;height:17px;margin-right:8px}
 html.tab #prijstegel{grid-column:2;grid-row:2;width:auto!important;max-width:none!important;margin:0!important;flex-direction:column;align-items:flex-start!important;gap:4px;padding:16px 18px!important;border-radius:12px!important;font-size:15px!important}
-html.tab #pt{border-left:none!important;padding-left:0!important;font-size:40px!important;white-space:nowrap}
+html.tab #pt{color:#14290f!important;border-left:none!important;padding-left:0!important;font-size:40px!important;white-space:nowrap}
 html.tab #msg{position:fixed;left:16px;bottom:8px}
 #dttrend,#dttrend2{align-self:center;width:100%;max-width:364px;margin-top:6px;box-sizing:border-box;background:linear-gradient(#ffffffc8,#ffffffc8);border:1px solid #1b220c22;border-radius:9px;padding:6px 8px 4px}
 #dttrend .kp,#dttrend2 .kp{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--val);font-weight:700}#dttrend .kp i,#dttrend2 .kp i{font-style:normal;font-weight:400;color:var(--dim);font-size:11px}
@@ -712,7 +712,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.4 tablet · ":"v4.2.4 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.5 tablet · ":"v4.2.5 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
