@@ -285,21 +285,21 @@ function buildTab(){
   const tag = (x,y,id,l) => `<text class="l" x="${x}" y="${y-6}">${l}</text><rect class="tag" x="${x}" y="${y}" width="58" height="24" rx="8"/><text class="v" id="v_${id}" x="${x+52}" y="${y+17}" text-anchor="end">–</text>`;
   const v3 = (id,x,y) => `<g id="k_${id}" transform="translate(${x},${y}) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.6"/></g>`;
   const pump = (id,x,y) => `<g id="m_${id}" transform="translate(${x},${y}) rotate(180)"><circle r="13" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.9"/><path d="M-6,-10 L10,0 L-6,10" fill="none" stroke="var(--ink)" stroke-width="1.9"/></g>`;
-  const bld = (k,y,name,flow) => `<rect class="box" id="box_${k}" x="520" y="${y}" width="276" height="314" rx="12"/>
+  const bld = (k,y,name,flow,h=314) => `<rect class="box" id="box_${k}" x="520" y="${y}" width="276" height="${h}" rx="12"/>
     <use href="#i-${k==="w"?"house":"bldg"}" class="ic" id="ic_${k}" x="534" y="${y+12}" width="19" height="19"/><text class="h" x="560" y="${y+28}">${name}</text><text class="l" x="784" y="${y+28}" text-anchor="end"><tspan id="v_pm${k}" style="fill:var(--run)"></tspan>${flow} l/min</text>
     <text class="big" id="v_${k}kamer" x="534" y="${y+76}">–</text><text class="l" id="v_${k}rv" x="534" y="${y+97}">kamer</text>
     ${[0,6,12,18,24].map(h=>`<line x1="${534+h/24*220}" y1="${y+112}" x2="${534+h/24*220}" y2="${y+204}" stroke="#1b220c14"/><text x="${534+h/24*220}" y="${y+217}" text-anchor="middle" class="l" style="font-size:10px">${String(h).padStart(2,"0")}</text>`).join("")}
     <text class="l" x="784" y="${y+50}" text-anchor="end" style="font-size:11px">gewenst</text><g class="spchip" data-g="${k}" style="cursor:pointer"><rect x="700" y="${y+58}" width="84" height="34" rx="17" fill="#1b220c14" stroke="none"/><text id="v_${k}streef" x="742" y="${y+81}" text-anchor="middle" style="font:700 18px -apple-system,Roboto,sans-serif;fill:#14290f">–</text></g>
     <g id="sp_${k}"></g>
-    ${row(534,y+246,250,"heat","Aanvoer","v_"+k+"aan")}${row(534,y+272,250,"back","Retour","v_"+k+"ret")}${row(534,y+298,250,"delta","ΔT vloer","v_"+k+"dt",false)}`;
-  $("mimic").setAttribute("viewBox","0 -16 800 706");
+    ${row(534,y+h-68,250,"heat","Aanvoer","v_"+k+"aan")}${row(534,y+h-42,250,"back","Retour","v_"+k+"ret")}${row(534,y+h-16,250,"delta","ΔT vloer","v_"+k+"dt",false)}`;
+  $("mimic").setAttribute("viewBox","0 2 800 684");
   $("mimic").innerHTML = `${DEFS}
   <path id="p_koel" d="M268,141 L268,18 L440,18 L440,141" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_koel" class="flow" d="M268,141 L268,18 L440,18 L440,141"/>
   <path id="p_routeA" d="M430,339 L430,450 L270,450 L270,339" fill="none" stroke="var(--pipe)" stroke-width="3" stroke-dasharray="4 4" opacity=".45"/><path id="f_routeA" class="flow" d="M430,339 L430,450 L270,450 L270,339"/>
   ${P("uit","M230,150 L300,150")}${P("in","M300,330 L230,330")}
-  ${P("vatout","M380,150 L460,150")}${P("aanW","M460,150 L460,80 L520,80")}${P("aanB","M460,150 L460,430 L520,430")}
-  ${P("retW","M520,300 L490,300 L490,330")}${P("retB","M520,640 L490,640 L490,330")}${P("retvat","M490,330 L380,330")}
-  <text class="l" id="v_live" x="796" y="-4" text-anchor="end" style="font-size:11px">laden…</text>
+  ${P("vatout","M380,150 L460,150")}${P("aanW","M460,150 L460,80 L520,80")}${P("aanB","M460,150 L460,426 L520,426")}
+  ${P("retW","M520,300 L490,300 L490,330")}${P("retB","M520,636 L490,636 L490,330")}${P("retvat","M490,330 L380,330")}
+  <text class="l" id="v_live" x="375" y="680" text-anchor="middle" style="font-size:11px">laden…</text>
   <rect class="box" x="4" y="4" width="226" height="330" rx="12"/><text class="h" x="16" y="30">Sjakie</text>
   <g transform="translate(208,24)"><circle r="12" fill="none" stroke="var(--line)" stroke-width="1.6"/><g id="fan"><path d="M0,0 L0,-9 A9,9 0 0 1 7.5,-5 Z M0,0 L8,4.5 A9,9 0 0 1 0,9 Z M0,0 L-8,4.5 A9,9 0 0 1 -7.5,-5 Z" fill="var(--dim)"/></g></g>
   ${[["Elektrisch","pel","kW","#b45309"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#14290f"]].map(([l,id,u,c],i)=>`<rect x="${14+i*70}" y="44" width="66" height="66" rx="9" fill="#e8f5cc" stroke="#1b220c22"/><text x="${47+i*70}" y="61" text-anchor="middle" class="l" style="font-size:11px;fill:${c}">${l}</text><text id="v_${id}" x="${47+i*70}" y="87" text-anchor="middle" style="font:700 22px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${47+i*70}" y="102" text-anchor="middle" class="l" style="font-size:10px">${u}</text>`).join("")}
@@ -313,7 +313,7 @@ function buildTab(){
   ${v3("kv",268,150)}
   <g id="k_k3" transform="translate(420,150)"><path d="M-12,-9 L12,9 L12,-9 L-12,9 Z" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.9"/></g>
   <g id="k_k4" transform="translate(430,330) rotate(180) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.6"/></g>
-  ${pump("pw",506,300)}${pump("pb",506,640)}<rect id="hit_r11" x="4" y="243" width="226" height="43" fill="transparent" style="cursor:pointer"/>
+  ${pump("pw",506,300)}${pump("pb",506,636)}<rect id="hit_r11" x="4" y="243" width="226" height="43" fill="transparent" style="cursor:pointer"/>
   <rect class="box" x="4" y="348" width="226" height="226" rx="12"/><text class="h" x="16" y="374">Buiten</text><text class="v" id="v_buiten" x="218" y="374" text-anchor="end" style="font-size:19px">–</text>
   <g transform="translate(62,436) scale(1.6)"><circle r="20" fill="#e8f5cc" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
     <text y="-22.5" text-anchor="middle" class="l" style="font-size:6px">N</text><text x="23" y="2" class="l" style="font-size:6px">O</text><text y="28.5" text-anchor="middle" class="l" style="font-size:6px">Z</text><text x="-28" y="2" class="l" style="font-size:6px">W</text>
@@ -321,7 +321,7 @@ function buildTab(){
   ${I("wind",162,414)}<text class="l" x="218" y="414" text-anchor="end">Wind</text><text class="v" id="v_wind" x="218" y="438" text-anchor="end" style="font-size:18px">–</text><text class="l" id="v_windr" x="218" y="456" text-anchor="end">–</text>
   ${row(14,504,204,"therm","Airwell T4","v_t4")}${row(14,530,204,"cloud","Bewolking","v_cloud")}
   <rect class="box" x="4" y="588" width="226" height="96" rx="12"/>${I("cal",16,616)}<text class="l" x="38" y="616">Boilerrun</text><text class="v" id="v_plan" x="16" y="644" style="font-size:17px">–</text><text class="l" id="v_plant" x="16" y="668">–</text>
-  ${bld("w",4,"Woning",10)}${bld("b",352,"Bijgebouw",9)}`;
+  ${bld("w",4,"Woning",10,330)}${bld("b",348,"Bijgebouw",9,336)}`;
 }
 
 const setT = (id,t) => { const e=$(id); if(e) e.textContent = t; };
@@ -381,7 +381,7 @@ window.__drawDt=drawDt;
 function render(s){
   window.__v = s && s.v || {};
   const v = s.v || {}, on = x => x === true;
-  const SPk = v.spark || SP; if(TAB){ drawSpark("sp_w", SPk&&SPk.w, 534, 116, 250, 88, "l", v.streefW); drawSpark("sp_b", SPk&&SPk.b, 534, 464, 250, 88, "l", v.streefB); } else { drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 60, "l", v.streefW); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 60, "l", v.streefB); }
+  const SPk = v.spark || SP; if(TAB){ drawSpark("sp_w", SPk&&SPk.w, 534, 116, 250, 88, "l", v.streefW); drawSpark("sp_b", SPk&&SPk.b, 534, 460, 250, 88, "l", v.streefB); } else { drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 60, "l", v.streefW); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 60, "l", v.streefB); }
   const hz = (v.compHz||0) > 0;
   drawDt(v);
   if($("kwh")){ const K=kwhCalc(v), c=x=>x==null?"–":nf(x,1);
@@ -712,7 +712,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.6 tablet · ":"v4.2.6 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.7 tablet · ":"v4.2.7 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
