@@ -378,6 +378,12 @@ const drawDt1 = (v,B) => { if(!B) return; const T=v.dtTrend||window.__dtB; if(!T
   const nu=a=>{ const p=[...a].reverse().find(p=>p[1]!=null); return p&&t1-p[0]<9e5?nf(p[1])+" K":"pomp uit"; };
   B.innerHTML=`<div class="kp"><span>ΔT vloer (aanvoer − retour)</span><i>24 uur</i></div>${g}<div class="lg"><span style="color:#2f7d22">━ Woning, nu <b>${nu(T.w)}</b></span><span style="color:#1d5fa8">━ Bijgebouw, nu <b>${nu(T.b)}</b></span><span style="color:#c2410c">┅ grens 5,5 K</span></div>`; };
 window.__drawDt=drawDt;
+function alignTab(){ try{ const m=$("mimic"), k=$("kwh"), pt=$("prijstegel"), dt=$("dttrend"); if(!m||!k||!pt||!dt) return; const c=m.getScreenCTM(); if(!c) return; const Y=v=>c.d*v+c.f;
+  k.style.marginTop=""; pt.style.minHeight=""; dt.style.marginTop="";
+  const dk=Y(4)-k.getBoundingClientRect().top; if(Math.abs(dk)<40) k.style.marginTop=dk+"px";
+  const pr=pt.getBoundingClientRect(), hp=Y(334)-pr.top; if(hp>pr.height) pt.style.minHeight=hp+"px";
+  const dd=Y(348)-dt.getBoundingClientRect().top; if(dd>0) dt.style.marginTop=dd+"px"; }catch(e){} }
+if(TAB){ addEventListener("resize",()=>requestAnimationFrame(alignTab)); addEventListener("load",()=>setTimeout(alignTab,300)); setInterval(alignTab,5000); }
 function render(s){
   window.__v = s && s.v || {};
   const v = s.v || {}, on = x => x === true;
@@ -520,7 +526,7 @@ window.onHomeyReady = onHomeyReady;
 <button id="sp_dicht" class="dicht">Sluiten</button></div></div>
 <div id="r11pop"><div class="sh"><div class="grip"></div><div class="kop"><b>Setpoint R11</b><span id="r11_nu"></span></div><div id="r11_txt" class="info" style="text-align:left;line-height:1.45;margin:12px 0"></div><div id="r11_calc" class="info" style="text-align:left;line-height:1.45;margin:0 0 12px"></div><div id="r11_volg" class="lbl" style="text-align:left"></div><button id="r11_dicht" class="dicht">Sluiten</button></div></div>
 <div id="logpag"><div class="top"><b>Systeemlog</b><small id="logst">laden…</small></div><div class="filt" id="logfilt"></div><div id="loglijst"></div></div>
-<div id="benchpag"><div class="top"><b>Benchmark</b><small id="benchst">laden…</small></div><div id="dttrend2" class="dtk" hidden></div><div class="kwh" id="kwh2"></div><div id="benchin"><div class="leeg">Benchmark laden…</div></div></div>
+<div id="benchpag"><div class="top"><b>Benchmark</b><small id="benchst">laden…</small></div><div class="kwh" id="kwh2"></div><div id="benchin"><div class="leeg">Benchmark laden…</div></div><div id="dttrend2" class="dtk" hidden></div></div>
 <div id="nav"><button id="nav_s" class="on">◫ Schema</button><button id="nav_b">▤ Benchmark</button><button id="nav_l">☰ Log</button></div>
 <div id="keyform" hidden style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;font:15px -apple-system,Roboto,sans-serif;color:#14290f;background:var(--bg)">
   <b>Procesbeeld</b><p style="max-width:320px;color:#3d5a36">Vul de code in (dezelfde als in de Lampen-app). Je hoeft dit maar één keer te doen.</p>
@@ -712,7 +718,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.7 tablet · ":"v4.2.7 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.8 tablet · ":"v4.2.8 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
