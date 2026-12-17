@@ -245,7 +245,7 @@ function build(){
   ${I("mod",12,99)}<text class="l" x="27" y="99">Modus</text><rect id="r_modus" x="65" y="86" width="73" height="18" rx="9" fill="#e8f5cc" stroke="var(--line)" stroke-width="1.2"/>
   <circle id="c_modus" cx="72.5" cy="95" r="2.5" fill="var(--run)"/><text id="v_modus" x="79" y="98.5" style="font:600 9.5px -apple-system,Roboto,sans-serif">–</text>
   ${[["Elektrisch","pel","kW","#b45309"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#14290f"]].map(([l,id,u,c],i)=>`<rect x="${10+i*44}" y="30" width="42" height="44" rx="9" fill="#e8f5cc" stroke="none"/><text x="${31+i*44}" y="43" text-anchor="middle" class="l" style="font-size:8.5px;fill:var(--dim)">${l}</text><text id="v_${id}" x="${31+i*44}" y="61" text-anchor="middle" style="font:700 14px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${31+i*44}" y="70" text-anchor="middle" class="l" style="font-size:7.5px">${u}</text>`).join("")}
-  ${[["Compressor","hz","comp"],["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="12" y1="${109+i*24}" x2="138" y2="${109+i*24}"/>${I(ic,12,125+i*24)}<text class="l" x="27" y="${125+i*24}">${l}</text><text class="v" id="v_${id}" x="138" y="${125+i*24}" text-anchor="end">–</text>`).join("")}<line class="sepl" x1="12" y1="205" x2="138" y2="205"/>
+  ${[["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="12" y1="${109+i*32}" x2="138" y2="${109+i*32}"/>${I(ic,12,129+i*32)}<text class="l" x="27" y="${129+i*32}">${l}</text><text class="v" id="v_${id}" x="138" y="${129+i*32}" text-anchor="end">–</text>`).join("")}<line class="sepl" x1="12" y1="205" x2="138" y2="205"/>
   ${I("check",12,225)}<text class="l" x="27" y="225">Status</text><circle id="c_stat" cx="128" cy="221" r="4" fill="var(--dim)"/><text class="v" id="v_stat" x="138" y="225" text-anchor="end">–</text>
   ${tag(154,84,"wpuit","T uit")}
   ${tag(154,208,"wpin","T in")}
@@ -275,7 +275,7 @@ function build(){
   <g transform="translate(0,20)">${bld("w",4,"Woning",10)}
   ${bld("b",188,"Bijgebouw",9)}</g>
   ${pump("pw",154,429)}${pump("pb",210,429)}<text class="l" x="141" y="426" text-anchor="end" style="font-size:8px">pomp</text><text class="l" id="v_pmw" x="141" y="437" text-anchor="end" style="font-size:9.5px"></text><text class="l" x="223" y="426" style="font-size:8px">pomp</text><text class="l" id="v_pmb" x="223" y="437" style="font-size:9.5px"></text>
-  <rect id="hit_r11" x="4" y="158" width="142" height="46" fill="transparent" style="cursor:pointer"/>`;
+  <rect id="hit_r11" x="4" y="173" width="142" height="32" fill="transparent" style="cursor:pointer"/>`;
 }
 
 function buildTab(){
@@ -305,7 +305,7 @@ function buildTab(){
   ${[["Elektrisch","pel","kW","#b45309"],["Warmte","pth","kW","#f0703c"],["COP","cop","","#14290f"]].map(([l,id,u,c],i)=>`<rect x="${14+i*70}" y="44" width="66" height="66" rx="9" fill="#e8f5cc" stroke="#1b220c22"/><text x="${47+i*70}" y="61" text-anchor="middle" class="l" style="font-size:11px;fill:${c}">${l}</text><text id="v_${id}" x="${47+i*70}" y="87" text-anchor="middle" style="font:700 22px -apple-system,Roboto,sans-serif;fill:var(--val)">–</text><text x="${47+i*70}" y="102" text-anchor="middle" class="l" style="font-size:10px">${u}</text>`).join("")}
   ${I("mod",14,140)}<text class="l" x="35" y="140">Modus</text><rect id="r_modus" x="118" y="124" width="100" height="22" rx="11" fill="#e8f5cc" stroke="var(--line)" stroke-width="1.2"/>
   <circle id="c_modus" cx="129" cy="135" r="3" fill="var(--run)"/><text id="v_modus" x="137" y="139.5" style="font:600 12px -apple-system,Roboto,sans-serif">–</text>
-  ${[["Compressor","hz","comp"],["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="14" y1="${158+i*32}" x2="218" y2="${158+i*32}"/>`+row(14,180+i*32,204,ic,l,"v_"+id,false)).join("")}
+  ${[["Debiet","deb","drop"],["Setpoint","setp","target"],["Regeling","curve","sliders"]].map(([l,id,ic],i)=>`<line class="sepl" x1="14" y1="${158+i*128/3}" x2="218" y2="${158+i*128/3}"/>`+row(14,185+i*128/3,204,ic,l,"v_"+id,false)).join("")}
   <line class="sepl" x1="14" y1="286" x2="218" y2="286"/>${I("check",14,314)}<text class="l" x="35" y="314">Status</text><circle id="c_stat" cx="192" cy="309" r="5" fill="var(--dim)"/><text class="v" id="v_stat" x="218" y="314" text-anchor="end">–</text>
   ${tag(236,104,"wpuit","T uit")}${tag(236,284,"wpin","T in")}
   <rect id="vat" x="300" y="40" width="80" height="380" rx="38" fill="url(#vg)" stroke="none"/><rect x="302" y="42" width="76" height="376" rx="36" fill="url(#vgl)" pointer-events="none"/>
@@ -313,7 +313,7 @@ function buildTab(){
   ${v3("kv",268,150)}
   <g id="k_k3" transform="translate(420,150)"><path d="M-12,-9 L12,9 L12,-9 L-12,9 Z" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.9"/></g>
   <g id="k_k4" transform="translate(430,330) rotate(180) scale(1.15)"><path d="M-9,-7 L0,0 L-9,7 Z M9,-7 L0,0 L9,7 Z M-7,-9 L0,0 L7,-9 Z" fill="#e8f5cc" stroke="var(--ink)" stroke-width="1.6"/></g>
-  ${pump("pw",506,300)}${pump("pb",506,640)}<rect id="hit_r11" x="4" y="224" width="226" height="60" fill="transparent" style="cursor:pointer"/>
+  ${pump("pw",506,300)}${pump("pb",506,640)}<rect id="hit_r11" x="4" y="243" width="226" height="43" fill="transparent" style="cursor:pointer"/>
   <rect class="box" x="4" y="348" width="226" height="226" rx="12"/><text class="h" x="16" y="374">Buiten</text><text class="v" id="v_buiten" x="218" y="374" text-anchor="end" style="font-size:19px">–</text>
   <g transform="translate(62,436) scale(1.6)"><circle r="20" fill="#e8f5cc" stroke="var(--line)"/><circle r="13" fill="none" stroke="var(--line)" stroke-dasharray="1 3"/>
     <text y="-22.5" text-anchor="middle" class="l" style="font-size:6px">N</text><text x="23" y="2" class="l" style="font-size:6px">O</text><text y="28.5" text-anchor="middle" class="l" style="font-size:6px">Z</text><text x="-28" y="2" class="l" style="font-size:6px">W</text>
@@ -712,7 +712,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.3 tablet · ":"v4.2.3 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.4 tablet · ":"v4.2.4 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
