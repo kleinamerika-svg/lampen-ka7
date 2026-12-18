@@ -185,7 +185,7 @@ html.v4 #benchpag h3.vk+div:not(.tg){margin:0 14px 8px!important}
 html.v4 #benchpag .noot{margin:4px 14px}
 html.v4 #benchpag .tg{column-gap:8px;row-gap:0;grid-template-rows:auto auto 1fr}
 html.v4 #benchpag .tg>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;padding:12px!important}
-html.v4 #benchpag .tg span{align-self:end}
+html.v4 #benchpag .tg span{align-self:start}
 </style>
 <script>if(/[?&]wand\b/.test(location.search))document.documentElement.classList.add("wand");
 if(!document.documentElement.classList.contains("wand") && !matchMedia("(min-width: 900px) and (orientation: landscape)").matches){ document.documentElement.classList.add("v4"); document.querySelector('meta[name="theme-color"]').content="#eef9d4"; }</script>
@@ -731,7 +731,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.16 tablet · ":"v4.2.16 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.17 tablet · ":"v4.2.17 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
