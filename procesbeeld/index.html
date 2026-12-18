@@ -386,7 +386,7 @@ function alignTab(){ try{ const m=$("mimic"), k=$("kwh"), pt=$("prijstegel"), dt
   const dd=Y(348)-dt.getBoundingClientRect().top; if(dd>0) dt.style.marginTop=dd+"px"; }catch(e){} }
 if(TAB){ addEventListener("resize",()=>requestAnimationFrame(alignTab)); addEventListener("load",()=>setTimeout(alignTab,300)); setInterval(alignTab,5000); }
 function render(s){
-  window.__v = s && s.v || {};
+  window.__v = s && s.v || {}; if(window.__bteken && document.documentElement.classList.contains("bench")) try{ window.__bteken(); }catch(e){}
   const v = s.v || {}, on = x => x === true;
   const SPk = v.spark || SP; if(TAB){ drawSpark("sp_w", SPk&&SPk.w, 534, 116, 250, 88, "l", v.streefW); drawSpark("sp_b", SPk&&SPk.b, 534, 460, 250, 88, "l", v.streefB); } else { drawSpark("sp_w", SPk&&SPk.w, 12, 504, 152, 60, "l", v.streefW); drawSpark("sp_b", SPk&&SPk.b, 196, 504, 152, 60, "l", v.streefB); }
   const hz = (v.compHz||0) > 0;
@@ -618,6 +618,7 @@ window.addEventListener("load",boot);
   let bdata=null, bat=0;
   const f=(x,d=1)=>x==null||isNaN(x)?"–":Number(x).toLocaleString("nl-NL",{minimumFractionDigits:d,maximumFractionDigits:d});
   const gem=x=>x.stroomGem!=null?x.stroomGem:(x.wpTotaal!=null?x.wpTotaal-(x.swwKwh||0):null);
+  window.__bteken=()=>bteken();
   function bteken(){ const B=document.getElementById("benchin");
     if(bdata==null){ B.innerHTML=`<div class="leeg">Benchmark laden…</div>`; return; }
     if(bdata===false){ B.innerHTML=`<div class="leeg">De benchmark is nog niet beschikbaar.<br>De Homey-app moet hiervoor nog worden bijgewerkt.</div>`; return; }
@@ -719,7 +720,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.12 tablet · ":"v4.2.12 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.13 tablet · ":"v4.2.13 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
