@@ -669,7 +669,7 @@ window.addEventListener("load",boot);
       const nu=[...Q.v].reverse().find(x=>x!=null), gm=ok.reduce((a,b)=>a+b,0)/ok.length;
       wkc=`<div class="k"><h3>Verschil woonkamervoelers</h3><div style="font-size:12px;color:var(--dim);margin:-4px 0 6px">A Woonkamer − A Woonkamer II, laatste 24 uur. Boven 0 = A warmer. Nu <b style="color:#b45309">${(nu>=0?"+":"")+f(nu,1)} K</b>, gemiddeld ${(gm>=0?"+":"")+f(gm,1)} K.</div>${s}</div>`; } }
     h+=`<div style="display:flex;flex-direction:column;gap:10px;min-width:0">${wkc}</div></div>`;
-    h+=`<div class="noot">Gemeten = stroom van Sjakie voor verwarmen van woning en bijgebouw (totaal min SWW). Verwacht = 165 W/K × (20 °C − buiten) × (1 + 4% per m/s wind) − 5 kWh interne winst − 3 × zon (kWh/m²), gedeeld door de COP (3,0 + 0,12 × buiten, uit eigen metingen). Gefit op 25 nov-12 dec (13 dec). Een dag na een R11-stap wijkt vaak af doordat de vloer laadt of ontlaadt; kijk daarom ook naar de 3 dagen samen.</div>`;
+    h+=`<div class="noot">Gemeten = stroom van Sjakie voor verwarmen van woning en bijgebouw (totaal min SWW).<br>Verwacht = 165 W/K × (20 °C − buiten) × (1 + 4% per m/s wind) − 5 kWh interne winst − 3 × zon (kWh/m²), gedeeld door de COP (3,0 + 0,12 × buiten, uit eigen metingen).<br>Gefit op 25 nov-12 dec (13 dec).<br>Een dag na een R11-stap wijkt vaak af doordat de vloer laadt of ontlaadt; kijk daarom ook naar de 3 dagen samen.</div>`;
     B.innerHTML=h; document.querySelectorAll("#benchpag > .noot").forEach(e=>e.remove()); const nt=B.querySelector(".noot"); if(nt) document.getElementById("benchpag").appendChild(nt); }
   const BMX=window.__BM||{H:165,wind:0.04,zon:3,cop:b=>Math.max(2,Math.min(6,3.0+0.12*b))};
   async function blaad(force){ if(!force && Date.now()-bat<300e3) return; bat=Date.now(); const code=(()=>{try{return localStorage.getItem("schakelcode")}catch(e){return null}})(); if(!code) return;
@@ -718,7 +718,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.9 tablet · ":"v4.2.9 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.10 tablet · ":"v4.2.10 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
