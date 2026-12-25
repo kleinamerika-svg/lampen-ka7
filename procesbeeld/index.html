@@ -443,7 +443,7 @@ function render(s){
   setT("v_deb", v.debiet!=null ? nf(v.debiet,1)+" l/m" : "–");
   setT("v_setp", v.setp!=null ? nf(v.setp,0)+" °C" : "–");
   setT("v_curve", v.curve==null ? "–" : v.curve ? "stooklijn" : window.__r11auto ? "auto ⓘ" : "vast ⓘ");
-  { const pw = v.wBegrensd===true ? "15 min/u" : on(v.pompW) ? "continu" : v.pompW===false ? "uit" : "", pb = v.bContinu===true ? "continu" : v.bContinu===false ? "≥20 min/u" : "";
+  { const pw = v.wBegrensd===true ? "15 min/u" : on(v.pompW) ? "continu" : v.pompW===false ? "uit" : "", pb = v.bContinu===true ? "continu" : v.bContinu===false ? "≥15 min/u" : "";
     const zt=(id,t)=>{ const e=$(id); if(e) e.textContent = TAB ? (t ? t+" · " : "") : t; }; zt("v_pmw", v.wBegrensd==null&&TAB ? "" : pw); zt("v_pmb", pb); }
   setT("v_wpuit", v.tWpUit!=null ? nf(v.tWpUit)+"°" : "–");
   setT("v_wpin", v.tWpIn!=null ? nf(v.tWpIn)+"°" : "–");
@@ -731,7 +731,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
 // tabel even breed als het schema (viewBox x 4..356), ook als het schema door de hoogte smaller wordt
 (function(){ const fit=()=>{ const g=document.getElementById("mimic"), k=document.getElementById("kwh"); if(!g||!k) return; if(document.documentElement.classList.contains("tab")) return; const m=g.getScreenCTM(); if(!m) return;
   k.style.width=Math.round(352*m.a)+"px"; const pt=document.getElementById("prijstegel"); if(pt){ pt.style.width=k.style.width; pt.style.maxWidth="none"; } const dt=document.getElementById("dttrend"); if(dt){ dt.style.width=k.style.width; dt.style.maxWidth="none"; } }; addEventListener("resize",fit); new ResizeObserver(fit).observe(document.getElementById("mimic")); })();
-(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.17 tablet · ":"v4.2.17 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
+(function(){ const s=document.getElementById("src"); const f=()=>{ const l=document.getElementById("v_live"); if(!l) return; l.textContent=(document.documentElement.classList.contains("tab")?"v4.2.18 tablet · ":"v4.2.18 · ")+s.textContent; l.style.fill = s.className==="live" ? "var(--run)" : s.className==="oud" ? "#c2410c" : "var(--dim)"; };
   new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true,attributes:true}); setTimeout(f,0); })();
 </script>
 </body>
